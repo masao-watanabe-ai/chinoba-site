@@ -22,9 +22,9 @@ window.CS_DEMOS = [
     title: 'Asterion Plant Assurance Desk',
     description: 'Connects inspection evidence, open punch items, approval authority, and commissioning conditions in one traceable decision on whether a unit may begin cold commissioning.',
     tags: ['Decision Trace', 'Operations', 'Commissioning'],
-    poster: 'media/plant-assurance-coming-soon-en.jpg',
-    status: 'coming_soon',
-    youtube: { en: null, ja: null }
+    status: 'published',
+    linkOut: true, // thumbnail + links open YouTube in a new tab (no in-card embed)
+    youtube: { en: 'r2QFo_XeuFw', ja: '3yFI-yyvK3k' }
   },
   {
     slug: 'semantic-digital-twin',
