@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="570" viewBox="0 0 800 570" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">One containment proposal, three outcomes</title><desc id="d">A Containment Agent proposes to isolate an endpoint. A Trust Envelope checks identity, evidence, policy, authority, time and accountability. For a standard endpoint with sufficient evidence the outcome is Act: a limited 30-minute isolation. For a critical server without delegated authority the outcome is Ask: Human Approval Required. For an endpoint with insufficient evidence the outcome is Monitor: no isolation. Every branch is kept in one Decision Trace.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7db7ff"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b0b0b0"/></marker></defs>
+<rect width="800" height="570" fill="#0b0b0b"/>
+<text x="400" y="34" text-anchor="middle" fill="#8a8a8a" font-size="12" font-weight="600" letter-spacing="3">SAME PROPOSAL, THREE OUTCOMES</text>
+
+<rect x="20" y="150" width="170" height="170" rx="4" fill="#111111" stroke="#2a2a2a"/>
+<text x="105" y="184" text-anchor="middle" fill="#f5f5f5" font-size="15" font-weight="600">Containment Agent</text>
+<text x="105" y="214" text-anchor="middle" fill="#b0b0b0" font-size="12.5">Proposes: isolate</text>
+<text x="105" y="233" text-anchor="middle" fill="#b0b0b0" font-size="12.5">the endpoint, on an</text>
+<text x="105" y="252" text-anchor="middle" fill="#b0b0b0" font-size="12.5">attack hypothesis from</text>
+<text x="105" y="271" text-anchor="middle" fill="#b0b0b0" font-size="12.5">IdP, EDR, file-server</text>
+<text x="105" y="290" text-anchor="middle" fill="#b0b0b0" font-size="12.5">and endpoint evidence</text>
+
+<rect x="235" y="100" width="210" height="270" rx="4" fill="#0f1620" stroke="#7db7ff" stroke-width="1.3"/>
+<text x="340" y="134" text-anchor="middle" fill="#f5f5f5" font-size="15" font-weight="600">Trust Envelope</text>
+<text x="340" y="156" text-anchor="middle" fill="#8a8a8a" font-size="12">checked before execution</text>
+<text x="340" y="196" text-anchor="middle" fill="#b0b0b0" font-size="13">Identity</text>
+<text x="340" y="220" text-anchor="middle" fill="#b0b0b0" font-size="13">Evidence confidence</text>
+<text x="340" y="244" text-anchor="middle" fill="#b0b0b0" font-size="13">Policy (SEC-IR-4.2)</text>
+<text x="340" y="268" text-anchor="middle" fill="#b0b0b0" font-size="13">Delegated authority</text>
+<text x="340" y="292" text-anchor="middle" fill="#b0b0b0" font-size="13">Time validity</text>
+<text x="340" y="316" text-anchor="middle" fill="#b0b0b0" font-size="13">Accountable approver</text>
+<text x="340" y="346" text-anchor="middle" fill="#8a8a8a" font-size="12">+ asset criticality</text>
+
+<path d="M193,235 L232,235" stroke="#7db7ff" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<path d="M448,150 L508,110" stroke="#7db7ff" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+<path d="M448,235 L508,235" stroke="#b0b0b0" stroke-width="1.8" fill="none" stroke-dasharray="7 4" marker-end="url(#ag)"/>
+<path d="M448,320 L508,360" stroke="#8a8a8a" stroke-width="1.8" fill="none" stroke-dasharray="2 4" marker-end="url(#ag)"/>
+
+<rect x="515" y="62" width="275" height="96" rx="4" fill="#0f1620" stroke="#7db7ff" stroke-width="1.5"/>
+<text x="529" y="86" fill="#7db7ff" font-size="13" font-weight="700" letter-spacing="2">● ACT</text>
+<text x="529" y="108" fill="#f5f5f5" font-size="13" font-weight="600">FIN-LT-042 · criticality Medium</text>
+<text x="529" y="127" fill="#b0b0b0" font-size="12">Evidence high, authority delegated</text>
+<text x="529" y="146" fill="#b0b0b0" font-size="12">→ 30-minute limited isolation</text>
+
+<rect x="515" y="187" width="275" height="96" rx="4" fill="#111111" stroke="#b0b0b0" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="529" y="211" fill="#f5f5f5" font-size="13" font-weight="700" letter-spacing="2">◆ ASK</text>
+<text x="529" y="233" fill="#f5f5f5" font-size="13" font-weight="600">FIN-SRV-001 · criticality Critical</text>
+<text x="529" y="252" fill="#b0b0b0" font-size="12">Evidence strong, no delegated authority</text>
+<text x="529" y="271" fill="#b0b0b0" font-size="12">→ Human Approval Required (SOC lead)</text>
+
+<rect x="515" y="312" width="275" height="96" rx="4" fill="#111111" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="2 4"/>
+<text x="529" y="336" fill="#f5f5f5" font-size="13" font-weight="700" letter-spacing="2">○ MONITOR</text>
+<text x="529" y="358" fill="#f5f5f5" font-size="13" font-weight="600">HR-LT-018 · no encryption signs</text>
+<text x="529" y="377" fill="#b0b0b0" font-size="12">Evidence insufficient for isolation</text>
+<text x="529" y="396" fill="#b0b0b0" font-size="12">→ MFA re-auth, enhanced monitoring</text>
+
+<rect x="20" y="440" width="770" height="86" rx="4" fill="#111111" stroke="#2a2a2a"/>
+<text x="405" y="468" text-anchor="middle" fill="#f5f5f5" font-size="13" font-weight="600">One Decision Trace for all three branches (hash-chained)</text>
+<text x="405" y="492" text-anchor="middle" fill="#b0b0b0" font-size="12.5">Evidence used · policy version · authority check · who approved · action or escalation</text>
+<text x="405" y="512" text-anchor="middle" fill="#b0b0b0" font-size="12.5">continues through SOC review, credential reset, reimaging and recovery approval</text>
+<text x="405" y="552" text-anchor="middle" fill="#8a8a8a" font-size="12">Fictional demo scenario. Strong evidence is not execution authority.</text>
+</svg>

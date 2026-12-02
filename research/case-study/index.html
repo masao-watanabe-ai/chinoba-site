@@ -322,6 +322,27 @@
       .cs-steps li { grid-template-columns: 1fr; gap: 6px; }
     }
 
+    /* ---------- Worked cases ---------- */
+    .cs-table caption.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cs-stage-legend { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .cs-stage-legend li { font-size: 12px; letter-spacing: 0.5px; color: var(--fg-mute); border: 1px solid var(--line); padding: 4px 10px; border-radius: 2px; }
+    .cs-case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 5vw, 48px); }
+    .cs-case { border: 1px solid var(--line); background: var(--bg-elev); padding: 22px clamp(18px, 3vw, 26px) 24px; border-radius: 4px; min-width: 0; }
+    .cs-case .cs-stage { display: inline-block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    .cs-case h3 { margin: 0 0 14px; font-size: 18px; line-height: 1.4; color: var(--fg); }
+    .cs-case dl { margin: 0; }
+    .cs-case dt { margin: 14px 0 4px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-faint); }
+    .cs-case dd { margin: 0; font-size: 14px; line-height: 1.75; color: var(--fg-mute); overflow-wrap: anywhere; }
+    .cs-case .cs-more { margin: 16px 0 0; font-size: 13px; }
+    .cs-case .cs-more a { color: var(--accent); }
+    .cs-branches { list-style: none; margin: 0; padding: 0; }
+    .cs-branches li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    .cs-branches li:last-child { border-bottom: none; }
+    .cs-branches strong { color: var(--fg); }
+    .cs-case-note { margin: clamp(28px, 4vw, 40px) 0 0; max-width: 720px; font-size: 14px; line-height: 1.8; color: var(--fg-mute); }
+    .cs-case-note a { color: var(--accent); }
+    @media (max-width: 900px) { .cs-case-grid { grid-template-columns: 1fr; } }
+
     /* Lightbox: SVG diagrams keep a readable size and pan on small screens */
     .lightbox { overflow: auto; justify-content: flex-start; align-items: flex-start; }
     .lightbox img { margin: auto; }
@@ -1201,11 +1222,229 @@
     </div>
   </section>
 
+  <!-- ============ 09 WORKED CASES ============ -->
+  <section class="research-section" id="worked-cases" aria-labelledby="worked-cases-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">09 / Worked Cases</div>
+        <h2 id="worked-cases-h">Where a Recommendation Becomes an Action, a Handoff, or a Hold</h2>
+        <p class="section-lede">
+          Eight cases drawn from the demonstrations above and from
+          design examples, read as business decisions: what question was asked, what AI proposed, what a
+          person or rule checked, and which way the decision went.
+          Every figure quoted is a scenario value, not an operating result.
+        </p>
+        <ul class="cs-stage-legend" aria-label="Verification stages used on this page">
+          <li>Working demo · fictional or synthetic data</li>
+          <li>Design example · illustrative scenario</li>
+        </ul>
+      </div>
+
+      <p class="figure-lede">
+        The clearest branching is in the ransomware-containment demo.
+        The same proposal, <em>isolate this endpoint</em>, is acted on,
+        escalated, or declined depending on what the Trust Envelope
+        finds, and all three paths are kept in one Decision Trace.
+      </p>
+
+      <figure class="figure figure-wide figure-main">
+        <div class="figure-scroll">
+          <a class="figure-frame" href="/research/case-study/assets/cs-containment-branches.svg"
+             data-lightbox aria-label="Open the containment branches diagram">
+            <img src="/research/case-study/assets/cs-containment-branches.svg"
+                 alt="A Containment Agent proposes to isolate an endpoint. A Trust Envelope checks identity, evidence, policy, authority, time and accountability. Standard endpoint FIN-LT-042: Act, a 30-minute limited isolation. Critical server FIN-SRV-001: Ask, Human Approval Required. Endpoint HR-LT-018 with insufficient evidence: Monitor, no isolation. All three branches are recorded in one Decision Trace."
+                 width="800" height="570" loading="lazy">
+          </a>
+        </div>
+        <figcaption class="figure-caption">Fig. 15 — One Containment Proposal, Three Outcomes</figcaption>
+      </figure>
+
+      <div class="cs-case-grid">
+
+        <article class="cs-case" id="case-containment">
+          <span class="cs-stage">Working demo · fictional data</span>
+          <h3>Ransomware containment: may the agent isolate this device?</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>Signs of ransomware appear on a finance endpoint. Detection alone does not authorize isolation, which can itself stop work.</dd>
+            <dt>AI proposes</dt>
+            <dd>An attack hypothesis built from identity, EDR, file-server, and endpoint evidence with timestamps and target IDs, then a limited isolation.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Identity, evidence, policy (SEC-IR-4.2: automatic isolation up to 30 minutes, non-Critical assets, high-confidence encryption behavior), delegated authority, time validity, and the accountable approver.</dd>
+            <dt>Where it branched</dt>
+            <dd>
+              <ul class="cs-branches">
+                <li><strong>Act</strong> on FIN-LT-042: 30-minute limited isolation; the SOC is notified and a person owns extension and release.</li>
+                <li><strong>Ask</strong> on FIN-SRV-001: strong evidence, but a Critical asset outside delegated authority, so the SOC lead approves.</li>
+                <li><strong>Monitor</strong> on HR-LT-018: no encryption or lateral-movement signs, so MFA re-authentication and closer monitoring only.</li>
+              </ul>
+            </dd>
+            <dt>Learned, and still open</dt>
+            <dd>Strong evidence is not execution authority. Open items: evidence provenance and freshness, context-dependent delegation, an approver workspace that compares alternatives, short-lived execution capabilities, and who may see the trace.</dd>
+          </dl>
+          <p class="cs-more"><a href="/research/trust-infrastructure/#use-cases">Trust Infrastructure use cases →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-plant">
+          <span class="cs-stage">Working demo · fictional data</span>
+          <h3>Plant construction to Cold Commissioning: can the unit proceed?</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>Inspections are nearly complete but Punch items remain. Quality, engineering, safety, construction, and commissioning each hold part of the evidence and the authority.</dd>
+            <dt>AI proposes</dt>
+            <dd>Three comparable options (see the table below) built from an Evidence &amp; Readiness Dossier of eleven items, each with version, date, author, confidence, and access authority. It marks conditional transition as recommended; it does not choose.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Six roles with separate powers. Construction can submit a corrective-action plan but not approve it; the commissioning manager cannot permit without quality, technical, and safety approvals. Any Safety Blocker, such as an unverified ESD functional test or an unresolved major HAZOP item, stops both approval and conditional approval.</dd>
+            <dt>Where it branched</dt>
+            <dd>Approve with conditions, return for revision, or reject. Nine trace stages run from the decision request to Lessons Learned, with a verifiable hash chain.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>Results are not reduced to success or failure: remaining conditions, completed corrective actions, and items to track carry into the next review. Not for real plant, safety, or regulatory decisions.</dd>
+          </dl>
+          <p class="cs-more"><a href="#demos">Watch in the demonstrations →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-deal-desk">
+          <span class="cs-stage">Working demo · fictional data</span>
+          <h3>Enterprise deal terms: approve, revise, or hold?</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>A fictional retail customer asks for a 28% discount (projected gross margin 49.7% against a 55% threshold), 90-day payment, free implementation support, and an SLA exception.</dd>
+            <dt>AI proposes</dt>
+            <dd>Three deal structures. It recommends Option B: a 22% first-year discount returning to standard pricing from year two, 60-day payment, paid implementation, and the SLA exception routed to legal as a limited clause. Possible expansion to three locations is treated as a hypothesis, not a fact.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Rules, evidence-based estimates, and unresolved matters are shown separately. The business owner approves discount and strategic exceptions, finance approves payment terms, legal approves the SLA exception. Sales can revise and resubmit but not approve; out-of-authority approval is blocked.</dd>
+            <dt>Where it branched</dt>
+            <dd>Keep the request, approve conditionally, or move toward standard terms. The expansion hypothesis becomes an approval condition: confirm the customer’s intent.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>Collection, first-year gross profit, and adoption are recorded after execution and compared with the expectation. The options not executed have no observed outcome; their values are model reference values and are kept apart from actual results.</dd>
+          </dl>
+          <p class="cs-more"><a href="#demos">Watch in the demonstrations →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-retail">
+          <span class="cs-stage">Working demo · synthetic data</span>
+          <h3>Retail: which store action to try on a warmer Friday evening?</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>At an urban station store, beverage demand is rising and some SKUs near expiry. Placement, replenishment, waste prevention, and promotion share one store context.</dd>
+            <dt>AI proposes</dt>
+            <dd>Candidate actions from a contextual bandit, each with expected value, uncertainty, and estimated effect on sales, margin, stockouts, and waste. Well-evidenced actions (more facings, replenishment) are exploit; a near-expiry bundle is a small explore trial.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Guardrails: price floors, inventory, shelf life, brand policy, and caps on budget and markdown. Exploration is limited to selected stores and a short period.</dd>
+            <dt>Where it branched</dt>
+            <dd>Proposals that cross a boundary go to Human Review (accept, replace, or defer; reasons for overrides are recorded). Stale or unverifiable data is shown as Unknown and automation stops: Unknown is not Pass.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>Next-day and next-week results feed a reward that combines sales and margin with penalties for stockouts, waste, and excess markdown. The demo reports no real store results.</dd>
+          </dl>
+          <p class="cs-more"><a href="#demos">Watch in the demonstrations →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-ops-ai">
+          <span class="cs-stage">Working demo · fictional data</span>
+          <h3>Maintenance inquiries: answer, or hand over?</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>A shop-floor inquiry arrives, for example an injection molding machine whose oil temperature has risen to 65&nbsp;°C. Can operation continue?</dd>
+            <dt>AI proposes</dt>
+            <dd>Evidence from the equipment specification (upper limit), the maintenance manual (inspection method), and the internal standard (approval requirement), plus the items to check. It does not conclude that operation may continue.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Four response levels: L0 insufficient evidence, L1 general guidance, L2 decision support with condition checks, L3 high risk or approval required.</dd>
+            <dt>Where it branched</dt>
+            <dd>Threshold exceedance, continued operation, shutdown, restart, quality acceptance, expired calibration, part substitution, or safety terms fix L3 and route to an approver. Thin evidence fixes L0 and the AI does not answer. Approval and outcomes can only be recorded by a person.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>The handoff point, the missing information, and outdated documents are kept in the Decision Trace as knowledge for the next case. Not for real operational, quality, or shipment decisions.</dd>
+          </dl>
+          <p class="cs-more"><a href="#demos">Watch in the demonstrations →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-hr">
+          <span class="cs-stage">Working demo · synthetic data</span>
+          <h3>Hiring and placement: material for a conversation, not a score</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>How can AI support interviews while recruiters, hiring managers, and candidates keep the decision, and the basis can be traced afterward?</dd>
+            <dt>AI proposes</dt>
+            <dd>Evidence, hypotheses (for example a possible role fit), and interview questions that test each hypothesis. A hypothesis is never presented as a fact.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Missing or abstract evidence is labeled Unknown and routed to further confirmation or human review. Only anonymized, synthetic data is used.</dd>
+            <dt>Where it branched</dt>
+            <dd>The responsible reviewer decides after the conversation. Not following the AI suggestion, or placing the case on hold, is a valid outcome.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>Not yet role-specific in what counts as success; evidence quality, bias monitoring, review quality, and the post-hire learning loop remain at design stage. The demo makes no decisions about real people.</dd>
+          </dl>
+          <p class="cs-more"><a href="#demos">Watch in the demonstrations →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-loan-hold">
+          <span class="cs-stage">Design example · illustrative scenario</span>
+          <h3>Corporate loan: when departments disagree, the answer is a hold</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>Sales wants approval this month for a high-value client. Risk management sees heavy overseas-market dependence and weak resilience to exchange-rate moves. Compliance sees insufficient stress-test coverage, inconsistent ESG reporting, and incomplete cross-border exposure reporting.</dd>
+            <dt>AI proposes</dt>
+            <dd>The runtime detects the conflict rather than ranking a winner: risk score rising from 0.44 to 0.63, low consensus stability, and a revenue-versus-risk trade-off.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Boundary evaluation (financial exposure elevated, regulatory exposure moderate, organizational alignment low) triggers a Human Gate to executive review.</dd>
+            <dt>Where it branched</dt>
+            <dd>The reviewer places the loan on hold pending an FX stress test, scenario-based market analysis, regulatory reporting verification, and a large-exposure review. A hold is not a rejection.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>The reason trace is written to the ledger and later conflict-heavy cases can refer to it. Scores and dialogue are scripted scenario values, not model benchmarks.</dd>
+          </dl>
+          <p class="cs-more"><a href="https://deus-ex-machina-ism.com/en/organizational-conflict-in-financial-ai/" target="_blank" rel="noopener noreferrer">Read the financial-services essay →</a></p>
+        </article>
+
+        <article class="cs-case" id="case-gateway-prototype">
+          <span class="cs-stage">Working demo · prototype on a Gateway</span>
+          <h3>Business teams testing AI safely on Amazon Bedrock</h3>
+          <dl>
+            <dt>Business question</dt>
+            <dd>How can front-line teams run small AI experiments without each one rebuilding connectivity, access control, and logging?</dd>
+            <dt>AI proposes</dt>
+            <dd>Not a decision: a prototype path from a Brief to an implementation prompt, with user feedback returned into the next Brief.</dd>
+            <dt>Checked before acting</dt>
+            <dd>Business teams define the issue, scenario, out-of-scope cases, and evaluation. The system side holds the Enterprise AI Gateway, model connectivity, access control, usage history, and guardrails.</dd>
+            <dt>Where it branched</dt>
+            <dd>A two-to-four-week cycle ends in an explicit choice: scale, validate further, or stop, with a named person and review date.</dd>
+            <dt>Learned, and still open</dt>
+            <dd>A Gateway clarifies the boundary but does not by itself guarantee security. Data scope, log retention and viewing rights, and approval design still depend on how critical each process is.</dd>
+          </dl>
+          <p class="cs-more"><a href="#gateway">The Gateway as a boundary →</a> · <a href="#capability">Prototype as a learning device →</a></p>
+        </article>
+
+      </div>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Plant Assurance Desk option comparison (fictional scenario values)">
+        <table class="cs-table">
+          <caption class="visually-hidden">Plant Assurance Desk: three options compared (fictional scenario values)</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">Readiness</th><th scope="col">Schedule impact</th><th scope="col">Commissioning risk</th><th scope="col">Meaning</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A: Proceed unconditionally</th><td>76%</td><td>0 days</td><td>High</td><td>Fast, but leaves substantial uncertainty.</td></tr>
+            <tr><th scope="row">B: Proceed conditionally (AI recommended)</th><td>93%</td><td>+1 day</td><td>Low</td><td>Proceeds with conditions and corrective actions defined.</td></tr>
+            <tr><th scope="row">C: Hold all activities</th><td>95%</td><td>+9 days</td><td>Low</td><td>Minimizes risk at a significant schedule cost.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Swipe horizontally on narrow screens to see all columns.</p>
+
+      <p class="cs-case-note">
+        “AI recommended” marks material for comparison, not a correct
+        answer: people choose, and the rationale and approval are
+        recorded. How these cases rely on Decision Trace, Knowledge Flow,
+        Trust Infrastructure, and the Governance Boundary is set out on
+        their own pages:
+        <a href="/research/decision-trace-model/#use-cases">Decision Trace Model</a>,
+        <a href="/research/trust-infrastructure/#approval-binding">Trust Infrastructure</a>,
+        <a href="/research/knowledge-flow/#trace">Knowledge Flow</a>, and
+        <a href="/research/governance-boundary-systems/#boundary-map">Governance Boundary Systems</a>.
+      </p>
+    </div>
+  </section>
+
   <!-- ============ 04 RELATED ESSAYS ============ -->
   <section class="research-section" id="essays" aria-labelledby="essays-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">09 / Related Essays</div>
+        <div class="section-label">10 / Related Essays</div>
         <h2 id="essays-h">Reading Around Case Studies</h2>
         <p class="section-lede">
           Essays exploring how Chinoba's architectural principles are
@@ -1276,7 +1515,7 @@
   <section class="research-section" id="books" aria-labelledby="books-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">10 / Related Books</div>
+        <div class="section-label">11 / Related Books</div>
         <h2 id="books-h">Long-form Texts</h2>
         <p class="section-lede">
           Recommended reading. These books provide the architectural
@@ -1406,7 +1645,7 @@
   <section class="research-section" id="synthesis" aria-labelledby="synthesis-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">11 / Closing</div>
+        <div class="section-label">12 / Closing</div>
         <h2 id="synthesis-h">A Capability, Not a Project</h2>
       </div>
       <div class="two-col">
