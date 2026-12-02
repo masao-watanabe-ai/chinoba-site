@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<title id="t">Check again just before execution: act, ask, or stop</title><desc id="d">An approved action carries a signed approval with payload hash, scope, expiry, and approver. Just before execution the gateway checks five things: the payload hash matches the approved hash, the approval is unexpired and unused, authority is still valid, policy and evidence are still current, and the trace can be written. Three outcomes follow. Act, shown with a solid border: all checks pass, so the action runs once and the trace records the approved and executed hashes, the authority and policy versions, and the result. Ask, shown with a dashed border: the payload differs, the approval expired, or a human is required, so execution is held and the new payload is re-approved with a new hash, and the trace records the difference, why it was held, and who re-approved. Stop, shown with a dotted border: authority is revoked or expired, a boundary is crossed, required evidence is missing, or the trace cannot be written, so nothing executes, the system fails closed and escalates, and the trace records the reason, the rule version, and who was notified.</desc>
+<defs><marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#14305c"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#17808a"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<rect width="900" height="900" fill="#f6f8fb"/>
+<text x="450" y="46" font-size="28" fill="#14305c" font-weight="700" text-anchor="middle">Check again just before execution</text>
+
+<rect x="150" y="76" width="600" height="92" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="450" y="112" font-size="21" fill="#14305c" font-weight="700" text-anchor="middle">Approved action</text>
+<text x="450" y="142" font-size="17" fill="#5b6b83" text-anchor="middle">signed approval: payload hash · scope · expiry · approver</text>
+<line x1="450" y1="170" x2="450" y2="204" stroke="#14305c" stroke-width="3" marker-end="url(#an)"/>
+
+<rect x="90" y="208" width="720" height="206" rx="12" fill="#ffffff" stroke="#14305c" stroke-width="2.5"/>
+<text x="450" y="244" font-size="21" fill="#14305c" font-weight="700" text-anchor="middle">Gateway check at the moment of execution</text>
+<g font-size="18" fill="#1d2b45">
+<text x="130" y="278">1  Payload hash now = approved hash</text>
+<text x="130" y="305">2  Approval unexpired and not yet used</text>
+<text x="130" y="332">3  Authority still valid: not revoked, not expired</text>
+<text x="130" y="359">4  Policy version and evidence still current</text>
+<text x="130" y="386">5  The trace record can be written</text>
+</g>
+
+<line x1="165" y1="416" x2="165" y2="466" stroke="#17808a" stroke-width="3" marker-end="url(#ag)"/>
+<text x="182" y="446" font-size="17" fill="#17808a" font-weight="700">all pass</text>
+<line x1="450" y1="416" x2="450" y2="466" stroke="#b45309" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#aa)"/>
+<text x="467" y="446" font-size="17" fill="#b45309" font-weight="700">differs</text>
+<line x1="735" y1="416" x2="735" y2="466" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="1.5 6" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="752" y="446" font-size="17" fill="#c0392b" font-weight="700">invalid</text>
+
+<rect x="30" y="470" width="270" height="372" rx="12" fill="#ffffff" stroke="#17808a" stroke-width="3"/>
+<rect x="30" y="470" width="270" height="48" rx="12" fill="#17808a"/><rect x="30" y="496" width="270" height="22" fill="#17808a"/>
+<text x="165" y="503" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" letter-spacing="3">ACT</text>
+<text x="48" y="552" font-size="14" fill="#17808a" font-weight="700" letter-spacing="1.5">WHEN</text>
+<text x="48" y="576" font-size="17" fill="#1d2b45">All checks pass and</text>
+<text x="48" y="598" font-size="17" fill="#1d2b45">authority is valid</text>
+<text x="48" y="640" font-size="14" fill="#17808a" font-weight="700" letter-spacing="1.5">THEN</text>
+<text x="48" y="664" font-size="17" fill="#1d2b45">Run once through the</text>
+<text x="48" y="686" font-size="17" fill="#1d2b45">gateway; the approval</text>
+<text x="48" y="708" font-size="17" fill="#1d2b45">is marked as used</text>
+<text x="48" y="750" font-size="14" fill="#17808a" font-weight="700" letter-spacing="1.5">TRACE KEEPS</text>
+<text x="48" y="774" font-size="17" fill="#1d2b45">Approved hash = executed</text>
+<text x="48" y="796" font-size="17" fill="#1d2b45">hash · authority and policy</text>
+<text x="48" y="818" font-size="17" fill="#1d2b45">versions · the result</text>
+
+<rect x="315" y="470" width="270" height="372" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="3" stroke-dasharray="11 7"/>
+<rect x="316.5" y="471.5" width="267" height="46" rx="11" fill="#b45309"/><rect x="316.5" y="496" width="267" height="22" fill="#b45309"/>
+<text x="450" y="503" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" letter-spacing="3">ASK</text>
+<text x="333" y="552" font-size="14" fill="#b45309" font-weight="700" letter-spacing="1.5">WHEN</text>
+<text x="333" y="576" font-size="17" fill="#1d2b45">Payload differs, approval</text>
+<text x="333" y="598" font-size="17" fill="#1d2b45">expired, or this case needs</text>
+<text x="333" y="620" font-size="17" fill="#1d2b45">a human</text>
+<text x="333" y="662" font-size="14" fill="#b45309" font-weight="700" letter-spacing="1.5">THEN</text>
+<text x="333" y="686" font-size="17" fill="#1d2b45">Hold. Re-approve the new</text>
+<text x="333" y="708" font-size="17" fill="#1d2b45">payload: new hash, new</text>
+<text x="333" y="730" font-size="17" fill="#1d2b45">approval</text>
+<text x="333" y="768" font-size="14" fill="#b45309" font-weight="700" letter-spacing="1.5">TRACE KEEPS</text>
+<text x="333" y="792" font-size="17" fill="#1d2b45">The difference · why it was</text>
+<text x="333" y="814" font-size="17" fill="#1d2b45">held · who re-approved</text>
+
+<rect x="600" y="470" width="270" height="372" rx="12" fill="#ffffff" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="1.5 6" stroke-linecap="round"/>
+<rect x="601.5" y="471.5" width="267" height="46" rx="11" fill="#c0392b"/><rect x="601.5" y="496" width="267" height="22" fill="#c0392b"/>
+<text x="735" y="503" font-size="21" fill="#fff" font-weight="700" text-anchor="middle" letter-spacing="3">STOP</text>
+<text x="618" y="552" font-size="14" fill="#c0392b" font-weight="700" letter-spacing="1.5">WHEN</text>
+<text x="618" y="576" font-size="17" fill="#1d2b45">Authority revoked or</text>
+<text x="618" y="598" font-size="17" fill="#1d2b45">expired, a boundary is</text>
+<text x="618" y="620" font-size="17" fill="#1d2b45">crossed, evidence is</text>
+<text x="618" y="642" font-size="17" fill="#1d2b45">missing, or no trace</text>
+<text x="618" y="664" font-size="17" fill="#1d2b45">can be written</text>
+<text x="618" y="706" font-size="14" fill="#c0392b" font-weight="700" letter-spacing="1.5">THEN</text>
+<text x="618" y="730" font-size="17" fill="#1d2b45">Do not execute. Fail</text>
+<text x="618" y="752" font-size="17" fill="#1d2b45">closed and escalate</text>
+<text x="618" y="790" font-size="14" fill="#c0392b" font-weight="700" letter-spacing="1.5">TRACE KEEPS</text>
+<text x="618" y="814" font-size="17" fill="#1d2b45">Reason · rule version ·</text>
+<text x="618" y="836" font-size="17" fill="#1d2b45">who was notified</text>
+
+<text x="450" y="876" font-size="15" fill="#5b6b83" text-anchor="middle">Design pattern shown for illustration. It is not a description of a deployed system.</text>
+</svg>

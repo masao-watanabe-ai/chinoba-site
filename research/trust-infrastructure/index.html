@@ -373,6 +373,84 @@
       .usecase dt { margin-top: 12px; }
     }
 
+    /* ---------- Tables ---------- */
+    .table-wrap {
+      margin-top: clamp(28px, 4vw, 40px);
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .compare-table {
+      margin-top: 0;
+      border: 1px solid var(--line);
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 14px;
+    }
+    .compare-table th,
+    .compare-table td {
+      border: 1px solid var(--line);
+      padding: 12px 16px;
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .compare-table thead th {
+      background: var(--bg-elev);
+      color: var(--fg);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .compare-table tbody th {
+      color: var(--fg);
+      font-weight: 600;
+      background: var(--bg-elev);
+      min-width: 140px;
+    }
+    .compare-table tbody td {
+      color: var(--fg-mute);
+      min-width: 180px;
+    }
+    .table-note {
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: var(--fg-faint);
+      line-height: 1.7;
+      max-width: 760px;
+    }
+    .sub-lede {
+      max-width: 760px;
+      color: var(--fg-mute);
+      font-size: 15.5px;
+      line-height: 1.85;
+      margin: 14px 0 0;
+    }
+    .sub-head {
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--fg);
+      margin: clamp(48px, 6vw, 72px) 0 0;
+    }
+    @media (max-width: 720px) {
+      .compare-table, .compare-table tbody, .compare-table tr,
+      .compare-table th, .compare-table td { display: block; width: 100%; }
+      .compare-table thead { position: absolute; left: -9999px; }
+      .compare-table tbody tr { border-bottom: 1px solid var(--line); }
+      .compare-table tbody th, .compare-table tbody td { min-width: 0; border: 0; }
+      .compare-table tbody td { padding-top: 8px; }
+      .compare-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--fg-faint);
+        margin-bottom: 2px;
+      }
+    }
+
     /* Tall diagrams: keep them readable on small screens */
     .figure-tall .figure-frame img { background: #f6f8fb; }
     .figure-note {
@@ -433,6 +511,7 @@
         <a href="#principles">Principles</a>
         <a href="#architecture">Architecture</a>
         <a href="#approval-binding">Approval Binding</a>
+        <a href="#pre-execution">Act / Ask / Stop</a>
         <a href="#use-cases">Use cases</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#foundations">Foundations</a>
@@ -804,6 +883,52 @@
           </code>
         </div>
       </div>
+
+      <h3 class="sub-head" id="capability-authority">Capability Is Authority: Admitting a Skill or Tool</h3>
+      <p class="sub-lede">
+        Skills, MCP tools, plugins, and connectors give an agent new
+        reach: data it can read, destinations it can send to, packages it
+        runs, and instructions it interprets. Adding one is a grant of
+        authority at the Execution Boundary, not just an installation. A
+        Skill Trust Pipeline treats it that way, and does not try to prove
+        that a Skill is &ldquo;safe&rdquo;. It makes it possible to answer who
+        approved which version, for which environment, under which
+        permissions.
+      </p>
+
+      <div class="two-col" style="margin-top: clamp(32px,4vw,44px);">
+        <div class="col-text">
+          <h3>Four Inspections Before Adoption</h3>
+          <ul>
+            <li><strong>Permissions.</strong> What the Skill can actually do, written in a machine-readable Capability Manifest: read but not write, allowlisted domains only, sending always through a Human Gate. Reduced to the minimum the use needs.</li>
+            <li><strong>Data egress.</strong> Which data classes may leave, to which destinations, under which conditions, with what retention and retry behavior.</li>
+            <li><strong>Dependencies.</strong> Pinned versions and hashes, and which agent capability each dependency widens. An added HTTP client is a new outbound path.</li>
+            <li><strong>Prompt-injection resilience.</strong> Retrieved text cannot change tool permissions or be treated as an instruction, and high-risk steps reconfirm purpose, target, and evidence.</li>
+          </ul>
+        </div>
+        <div class="col-text">
+          <h3>Admission Is Conditional, Recorded, and Reopened</h3>
+          <p>
+            The result goes into a Skill Trust Ledger: identity and
+            version, manifest, data flows, dependencies, test results,
+            approver, scope, conditions, and expiry. Conditions can be
+            specific: development only; internal documents but not
+            personal data; named domains only; a Human Gate on every write;
+            a new review after 30 days or when a dependency changes.
+          </p>
+          <p>
+            The ledger is read at runtime. A Skill outside its approved
+            conditions is blocked, has its permissions reduced, or is routed
+            to a Human Gate. Re-review is triggered by changes to code,
+            prompts, configuration, or dependencies, by a new permission,
+            destination, or data class, by a high-risk execution alert, or
+            by expiry. A first version can be small: register owner,
+            purpose, environment, and version; write the manifest; collect
+            change diffs; run representative injection tests; record the
+            approval with its conditions and expiry.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -897,6 +1022,68 @@
         expiry immediately before executing. If the context has changed,
         the decision is made again.
       </p>
+
+      <h3 class="sub-head" id="pre-execution">Right Before Execution: Act, Ask, or Stop</h3>
+      <p class="sub-lede">
+        Binding answers what was approved. A second question arrives at the
+        moment of execution: is this still allowed to run? The gateway
+        checks the payload, the approval, the authority, the current
+        policy and evidence, and whether the record can be written. It then
+        makes one of three decisions, and each leaves its own record.
+      </p>
+
+      <figure class="figure figure-wide figure-standard figure-tall" style="margin-top: clamp(32px,4vw,44px);">
+        <a class="figure-frame" href="assets4/pre-execution-check.svg"
+           data-lightbox aria-label="Open the diagram of the check before execution">
+          <img src="assets4/pre-execution-check.svg" width="900" height="900"
+               alt="Flow diagram. An approved action with a signed approval enters a gateway check with five items: payload hash equals approved hash, approval unexpired and unused, authority still valid, policy and evidence current, and trace can be written. Three outcomes follow. Act, solid border: all checks pass, run once, and the trace keeps the approved and executed hashes, authority and policy versions, and the result. Ask, dashed border: the payload differs, the approval expired, or a human is required, so hold and re-approve the new payload, and the trace keeps the difference, why it was held, and who re-approved. Stop, dotted border: authority revoked or expired, a boundary crossed, evidence missing, or no trace can be written, so do not execute, fail closed and escalate, and the trace keeps the reason, rule version, and who was notified."
+               loading="lazy">
+        </a>
+        <figcaption class="figure-caption">Figure 4 — The same check ends in one of three outcomes: act (solid), ask (dashed), or stop (dotted). Every outcome writes to the trace, including the ones that do not execute. A design pattern for illustration, not a deployed system.</figcaption>
+      </figure>
+
+      <div class="two-col" style="margin-top: clamp(40px,5vw,56px);">
+        <div class="col-text">
+          <h3>Three States, Not Pass or Fail</h3>
+          <p>
+            Autonomy is not all or nothing. Each decision is act, ask, or
+            stop, and the choice does not rest on a model&rsquo;s confidence:
+            a confident answer can be wrong. It rests on whether the
+            decision satisfies limits defined in advance. A changed
+            recipient or amount sends the action back to a person, and
+            revoked authority ends it. In both cases the refusal is kept in
+            the trace next to the approvals that were granted.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Decision Law: Limits Written Before the Action</h3>
+          <p>
+            The rules the gateway enforces can be called a Decision Law: when
+            the AI may act, when it must ask, and when it must stop. A
+            verifier can check only the laws that were written, so a missing
+            rule is invisible. Exceptions, rejections at a Human Gate, near
+            misses, and audit findings should therefore feed back into the
+            law. Rule candidates that an AI extracts from documents are
+            reviewed and approved, with an owner, scope, validity period,
+            exceptions, and a way to verify them, before they are enforced.
+          </p>
+        </div>
+      </div>
+
+      <div class="usecases" style="margin-top: clamp(40px,5vw,56px);">
+        <article class="usecase">
+          <div class="kicker">Worked example &middot; Security and IT &middot; demonstration scenario</div>
+          <h3>Endpoint Containment on Signs of Ransomware</h3>
+          <dl>
+            <dt>Delegation</dt><dd>A containment agent may isolate a standard endpoint for up to 30 minutes under incident-response policy SEC-IR-4.2, only when high-confidence encryption behavior is detected and the asset is not Critical. Server shutdown, account deletion, and data destruction are out of scope.</dd>
+            <dt>Who approves</dt><dd>No prior approval for a standard endpoint; the SOC is notified afterward. For a Critical asset, the SOC lead approves after assessing impact. People decide extension, release, and recovery.</dd>
+            <dt class="is-gate">Checked before acting</dt><dd>Identity of the target, the agent, and the operator; the evidence behind the attack hypothesis; the applicable policy; whether the policy version and the delegated authority are valid at that moment; and who must be notified.</dd>
+            <dt>Outcomes</dt><dd><strong>Act:</strong> a standard finance laptop meets every condition and is isolated for 30 minutes. <strong>Ask:</strong> a finance-close server shows equally strong evidence, but the agent has no authority to isolate it automatically, so human approval is required. <strong>Stop:</strong> an HR laptop shows only an unusual sign-in, with no encryption or lateral movement, so the agent proposes MFA reauthentication and monitoring and does not isolate (monitor only).</dd>
+            <dt>Record kept</dt><dd>Evidence from identity, endpoint, and file-server logs with timestamps; policy version; delegated authority; the action or the escalation; and the recovery steps. Each record includes a hash of the previous one, which makes later alteration visible.</dd>
+            <dt>Still open</dt><dd>Scoring evidence confidence without collapsing it into one number; delegation that varies with time, blast radius, and reversibility; executing through short-lived, narrowly scoped capabilities; and deciding who may see the trace.</dd>
+          </dl>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -995,7 +1182,7 @@
                alt="Five rising steps showing the implementation roadmap: 1 Evidence, 2 Authority, 3 Approval Binding, 4 Controlled Execution, 5 Continuous Governance, with an arrow labeled Expand autonomy only as each stage is proven."
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Figure 4 — Five stages, each of which has to hold before autonomy widens.</figcaption>
+        <figcaption class="figure-caption">Figure 5 — Five stages, each of which has to hold before autonomy widens.</figcaption>
       </figure>
 
       <div class="field-runtime" aria-label="Implementation stages">
@@ -1190,6 +1377,33 @@ Evaluator × Target × Role × Goal
 × Constraint Set × Time Horizon</code>
         </div>
       </div>
+
+      <h3 class="sub-head" id="trust-state">Not a Supplier Score: A Trust State per Transaction</h3>
+      <p class="sub-lede">
+        The same point applies between companies. One rating per supplier
+        hides what decides a purchase order. A supplier can be reliable for
+        standard parts and still lack quality evidence for a new material.
+        A contract can be valid while the account manager&rsquo;s authority to
+        approve the order has expired. So the unit to evaluate is the
+        transaction: the current state of five relationships, namely company
+        and contract, contact and authority, item and quality evidence,
+        transaction and execution capability, and data and its intended use.
+        That state maps to a route.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table is-wrap" aria-label="Trust State and the route a transaction takes">
+          <thead>
+            <tr><th scope="col">Trust State</th><th scope="col">What is true</th><th scope="col">What the transaction may do</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Eligible for automated processing</th><td data-label="What is true">Required evidence, authority, constraints, and freshness are all in place.</td><td data-label="What the transaction may do">Continue through the standard flow: routine RFQs, quote comparison, orders within limits.</td></tr>
+            <tr><th scope="row">Conditionally eligible</th><td data-label="What is true">Some uncertainty or an extra condition remains.</td><td data-label="What the transaction may do">Continue with guardrails: an amount cap, restricted items, two quotes, or an added approver.</td></tr>
+            <tr><th scope="row">Review required</th><td data-label="What is true">Evidence or verification is insufficient, such as an expired certificate.</td><td data-label="What the transaction may do">Route to the responsible function, such as quality, legal, or finance, and request updated evidence.</td></tr>
+            <tr><th scope="row">Prohibited</th><td data-label="What is true">The contract is out of scope or expired, authority is exceeded, or a restriction applies.</td><td data-label="What the transaction may do">Stop or return. Send no drawings or specifications, and exclude the counterparty from this decision.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A design proposal, not a deployed system. Required freshness is not a flat &ldquo;within 90 days&rdquo;: it rises with transaction risk, size of change, and scope of impact. A stale certificate narrows what may be automated for this transaction. It does not make the supplier permanently unfit. A Transaction Trust Envelope groups these relationships, the authority chain, evidence references with verification times, unknowns, and the permitted action. The order or payment itself runs only after a guarded executor revalidates both the Trust State and the authority, as in the act, ask, or stop check above.</p>
     </div>
   </section>
 
@@ -1259,6 +1473,75 @@ Evaluator × Target × Role × Goal
         </a>
         <figcaption class="figure-caption">A trace records the full sequence from situation to result, not only the final action — the sequence is what makes a decision explainable and improvable later.</figcaption>
       </figure>
+
+      <div class="two-col" style="margin-top: clamp(40px,5vw,56px);">
+        <div class="col-text">
+          <h3>Record Decision Points, Not Every Action</h3>
+          <p>
+            Capturing everything does not scale in cost, privacy, or field
+            workload. Start with decision points: places where several
+            options exist and the choice changes responsibility, risk,
+            customer impact, or safety. Examples are stop or continue,
+            exceptions to policy, accepting or deferring an AI
+            recommendation, and actions beyond assigned authority.
+          </p>
+          <p>
+            Three kinds of collection combine. Systems supply what they
+            already hold. A light field at the approval screen captures the
+            selected option, the main reason, the evidence referenced, what
+            remains uncertain, and the condition for review. And AI can
+            draft a trace from meetings and messages afterward. That draft
+            is a candidate. For approvals, exceptions, and external
+            explanation, it becomes the record only after a person confirms
+            it.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Six Layers, and History That Is Not Overwritten</h3>
+          <p>
+            Keeping layers apart separates what was observed from what was
+            decided and what ran: Reality (what changed), Evidence (what was
+            relied on), Decision (selected, approved, deferred, rejected),
+            Action (what executed), Outcome (what followed), and Learning
+            (what changed afterward). &ldquo;Vibration exceeded the level&rdquo; is
+            Reality. &ldquo;Stop the equipment&rdquo; is a Decision. &ldquo;Stop command
+            sent&rdquo; is an Action.
+          </p>
+          <p>
+            Corrections are appended, not written over. If the first
+            decision was to keep monitoring and a later inspection changed
+            the judgment, both stay in order, so a reviewer can see what was
+            known at each point and whether the change was sound. How a
+            retracted source is handled is covered in
+            <a href="/research/knowledge-flow#correction">Knowledge Flow</a>.
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sub-head" id="record-chain">From Evidence to Execution: Which Record Checks What</h3>
+      <p class="sub-lede">
+        An explanation is something an AI can produce afterward. A decision
+        a third party can verify keeps the conditions under which it was
+        made. AI output is a Signal. It becomes a Decision only through
+        context, policy, authority, and a Human Gate, and only an action
+        inside the authorized scope is passed on for execution. Each step
+        leaves its own record, and each record answers a different question.
+      </p>
+      <div class="table-wrap">
+        <table class="compare-table is-wrap" aria-label="Which record lets a verifier check what">
+          <thead>
+            <tr><th scope="col">Record</th><th scope="col">Fixed when</th><th scope="col">What a verifier can check with it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Skill Trust Ledger</th><td data-label="Fixed when">Before a capability is adopted</td><td data-label="What a verifier can check with it">Which version was approved, for which environment, with which permissions, destinations, conditions, and expiry.</td></tr>
+            <tr><th scope="row">Retrieval Receipt and Evidence Pack</th><td data-label="Fixed when">Evidence is retrieved</td><td data-label="What a verifier can check with it">What was searched, which evidence was adopted or excluded, and whether its use was permitted. See <a href="/research/knowledge-flow#trace">Knowledge Flow</a>.</td></tr>
+            <tr><th scope="row">Decision Trace</th><td data-label="Fixed when">Proposal and decision</td><td data-label="What a verifier can check with it">The proposal, alternatives, policy and authority applied, who approved or rejected, and on which evidence.</td></tr>
+            <tr><th scope="row">Approval record</th><td data-label="Fixed when">A person approves</td><td data-label="What a verifier can check with it">The approved payload hash, scope, expiry, and approver. This is what execution is compared against.</td></tr>
+            <tr><th scope="row">Execution receipt (for example, a Pipelock Receipt)</th><td data-label="Fixed when">At the execution boundary</td><td data-label="What a verifier can check with it">Which external communications and tool actions were actually allowed or denied, and under which policy evaluation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Read in order, these show whether the evidence was usable, whether the person approved the action that ran, and whether the authority held at that time. If one record is missing, the questions that depend on it stay open.</p>
     </div>
   </section>
 
