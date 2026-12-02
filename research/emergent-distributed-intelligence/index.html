@@ -292,6 +292,57 @@
       letter-spacing: 1.5px;
       color: var(--fg-faint);
     }
+
+    /* ---------- Circulation of decisions (figure + cards) ---------- */
+    .cd-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: stretch;
+      margin-top: 24px;
+    }
+    .cd-stage {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elev);
+      border-radius: 6px;
+      padding: 14px 14px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--fg-mute);
+    }
+    .cd-stage .n { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); display: block; }
+    .cd-stage b { display: block; margin: 4px 0 6px; font-size: 16px; color: var(--fg); font-weight: 600; }
+    .cd-stage .ex { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--fg-dim); }
+    .cd-stage .ex i { font-style: normal; color: var(--fg-mute); font-weight: 600; }
+    .cd-arrow { display: flex; align-items: center; justify-content: center; padding: 0 6px; color: var(--accent); font-size: 22px; }
+    .cd-return {
+      margin-top: 14px; padding: 12px 16px; border: 1px dashed var(--line-strong);
+      border-radius: 6px; font-size: 13px; line-height: 1.65; color: var(--fg-mute);
+    }
+    .cd-return b { color: var(--fg); font-weight: 600; }
+    .cd-return::before { content: "\21A9\00a0"; color: var(--accent); }
+    .cd-cases {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); margin-top: 24px;
+    }
+    .cd-case { background: var(--bg); padding: 22px 22px 24px; font-size: 14px; line-height: 1.75; color: var(--fg-mute); }
+    .cd-case h4 { margin: 0 0 8px; font-size: 16px; font-weight: 600; color: var(--fg); }
+    .cd-case dl { margin: 0; }
+    .cd-case dt { margin-top: 8px; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg-faint); }
+    .cd-case dd { margin: 2px 0 0; }
+    .cd-principles { list-style: none; margin: 18px 0 0; padding: 0; border: 1px solid var(--line); }
+    .cd-principles li { padding: 12px 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.7; color: var(--fg-mute); }
+    .cd-principles li:first-child { border-top: none; }
+    .cd-principles b { color: var(--fg); font-weight: 600; }
+    .cd-note { margin: 28px 0 0; max-width: 720px; font-size: 13px; line-height: 1.75; color: var(--fg-dim); }
+    @media (max-width: 1000px) {
+      .cd-flow { grid-template-columns: minmax(0, 1fr); }
+      .cd-arrow { padding: 6px 0; font-size: 20px; }
+      .cd-arrow span { display: none; }
+      .cd-arrow::before { content: "\2193"; }
+    }
+    @media (max-width: 760px) {
+      .cd-cases { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 
@@ -756,11 +807,176 @@
     </div>
   </section>
 
-  <!-- ============ 04 RELATED ESSAYS ============ -->
+  <!-- ============ 04 CIRCULATION OF DECISIONS ============ -->
+  <section class="research-section" id="circulation" aria-labelledby="circulation-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">04 / Circulation</div>
+        <h2 id="circulation-h">Circulation of Decisions</h2>
+        <p class="section-lede">
+          Order without a central command center: local observations
+          move only to the neighbors who need them, wider consequences
+          rise to higher coordination, and the results return as evidence
+          for the next local decision.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>A Pattern Without a Commander</h3>
+          <p>
+            In Rayleigh–Bénard convection, a thin layer of fluid heated from
+            below can shift from scattered motion into regular circulating
+            cells once certain conditions are exceeded. Only simple physical
+            rules act locally; no element knows the pattern it helps form.
+            The order is also not static — it is sustained by continuous
+            ascent and descent, and it changes when conditions change.
+          </p>
+          <p>
+            This is used here as a metaphor, not as an equivalence. It
+            suggests a design stance: business operations keep changing
+            (demand, inventory, constraints, exceptions), so the aim is not
+            one AI at the center that decides everything, but a way of
+            connecting local information and authority so the whole can keep
+            its order while it learns.
+          </p>
+        </div>
+
+        <div class="col-text">
+          <h3>A Field Where Decisions Circulate</h3>
+          <p>
+            Some signals are visible only locally: customer behavior in front
+            of a shelf, a subtle vibration in a machine, the tone of a
+            negotiation, the impact scope of a single device. Aggregating
+            everything centrally before deciding can be slow and can lose
+            that context.
+          </p>
+          <p>
+            In a circulating design, local AI systems and people contribute
+            facts, hypotheses, constraints, and proposals. These reach only
+            the adjacent decision-makers who need them. Decisions with broader
+            consequences rise to higher levels of approval. Execution results
+            come back to the local level as evidence. Optimizing the whole
+            then means continually balancing local adaptation with overall
+            coherence, rather than distributing a single correct answer.
+          </p>
+        </div>
+      </div>
+
+      <figure class="figure" style="margin:clamp(40px,5vw,56px) 0 0;">
+        <div class="cd-flow" role="group" aria-labelledby="cd-cap" aria-describedby="cd-desc">
+          <div class="cd-stage">
+            <span class="n">1 · Local observation</span>
+            <b>Different partial views</b>
+            Each store, machine, team, or agent holds facts and constraints visible only from where it is.
+            <span class="ex"><i>Retail:</i> a store AI knows weather, shelf position, inventory, and waste; the manager knows of a local event.</span>
+          </div>
+          <div class="cd-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="cd-stage">
+            <span class="n">2 · Exchange</span>
+            <b>Evidence, not just answers</b>
+            Facts, hypotheses, open questions, and proposals move to the adjacent parties who need them — within who may propose, approve, and execute.
+            <span class="ex"><i>Retail:</i> the store sends its result with the conditions it held, to headquarters and to other stores.</span>
+          </div>
+          <div class="cd-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="cd-stage is-key" style="border-color:var(--accent);">
+            <span class="n">3 · Update</span>
+            <b>Shared understanding or action</b>
+            Wider consequences rise to approval or coordination; small, reversible actions proceed locally.
+            <span class="ex"><i>Retail:</i> headquarters identifies which conditions let an action transfer to another store, and which counterevidence limits it.</span>
+          </div>
+          <div class="cd-arrow" aria-hidden="true"><span>→</span></div>
+          <div class="cd-stage">
+            <span class="n">4 · Next local decision</span>
+            <b>Results return as evidence</b>
+            Execution outcomes, successes and failures alike, enter the next local judgment.
+            <span class="ex"><i>Retail:</i> another store tries the action only where its conditions match, or holds it.</span>
+          </div>
+        </div>
+        <p class="cd-return" id="cd-desc"><b>Return path (dashed outline).</b> What changed at step 3 is recorded with its evidence, authority, and outcome, and flows back to step 1 as input for the next decision. Boundaries are stated in text: local actors observe and propose; broader consequences go to approval; only authorized parties execute.</p>
+        <figcaption class="figure-caption" id="cd-cap">Fig. 08 — Circulation of decisions: what is handed over at each step, and what changes. The retail example is illustrative.</figcaption>
+      </figure>
+
+      <h3 style="margin:clamp(40px,5vw,56px) 0 0;font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-0.2px;">Four Places This Appears</h3>
+      <p class="figure-lede" style="margin-top:12px;">
+        Each case separates what is seen locally, what circulates, and
+        where execution is allowed. Details of handoff and authority
+        separation are in
+        <a href="/research/ai-coordination/#handoff-return">AI Coordination</a>,
+        <a href="/research/multi-agent-systems/#separated-powers">Multi-Agent Systems</a>, and
+        <a href="/research/runtime-society/#role-separation">Runtime Society</a>.
+      </p>
+
+      <div class="cd-cases">
+        <div class="cd-case">
+          <h4>Retail — demand by store</h4>
+          <dl>
+            <dt>Seen locally</dt><dd>Weather, time of day, shelf position, inventory, waste, promotion response; the manager's knowledge of events and customer mix.</dd>
+            <dt>What circulates</dt><dd>The conditions under which a locally effective action can transfer, plus counterevidence: “this did not work here, at this time, under these constraints.”</dd>
+            <dt>Result</dt><dd>Exploration and exploitation are balanced, instead of sending one answer to every store.</dd>
+          </dl>
+        </div>
+        <div class="cd-case">
+          <h4>Manufacturing — equipment, process, quality</h4>
+          <dl>
+            <dt>Seen locally</dt><dd>An equipment agent organizes local evidence; a process agent estimates effect on work in progress and delivery; a quality agent compares with past defect patterns.</dd>
+            <dt>What circulates</dt><dd>Evidence per role, not a single stop order. Below a threshold: monitor or measure further.</dd>
+            <dt>Boundary</dt><dd>Shutdown, with human approval, only after crossing an important boundary. What matters is which evidence, under which authority, permits execution to what extent.</dd>
+          </dl>
+        </div>
+        <div class="cd-case">
+          <h4>Deals — friction as a heat source</h4>
+          <dl>
+            <dt>Seen locally</dt><dd>Sales protects the win, finance protects margin and collection, legal reduces contractual risk — different boundary conditions on one transaction.</dd>
+            <dt>What circulates</dt><dd>Proposed terms, required evidence, unanswered questions, and approval paths, at the right level of detail for each party.</dd>
+            <dt>Result</dt><dd>Responses return as part of the decision record; friction becomes a flow of judgment that can shape better terms.</dd>
+          </dl>
+        </div>
+        <div class="cd-case">
+          <h4>Security — speed and caution, separately</h4>
+          <dl>
+            <dt>Seen locally</dt><dd>Device-level observation, asset criticality, policy evaluation, an execution gate, and human approval as cells with different roles.</dd>
+            <dt>What circulates</dt><dd>Strong evidence and limited scope: short-lived automatic isolation. Critical asset: human approval. Insufficient evidence: monitoring and further verification.</dd>
+            <dt>Boundary</dt><dd>One score never decides alone; execution happens only at safe boundaries.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <h3 style="margin:clamp(40px,5vw,56px) 0 0;font-size:22px;font-weight:600;color:var(--fg);letter-spacing:-0.2px;">Five Design Principles for Circulating AI</h3>
+      <ul class="cd-principles">
+        <li><b>Locality.</b> Each AI has a clear view of the facts and constraints observable near its context.</li>
+        <li><b>Boundaries.</b> Separate who may reference, propose, approve, and execute what.</li>
+        <li><b>Exchange.</b> Evidence, hypotheses, unanswered questions, and outcomes reach the people or systems that need them.</li>
+        <li><b>Reversibility.</b> Exploration stays small, time-bounded, and limited in impact, so it can be undone.</li>
+        <li><b>Decision Trace.</b> Later, it is possible to see why a decision was made, by whom, and within what scope — see <a href="/research/decision-trace-model/">Decision Trace Model</a>.</li>
+      </ul>
+      <p class="figure-lede" style="margin-top:18px;">
+        Without these five, connecting many AI systems only increases the
+        volume of conversation. With evidence, authority, time, and
+        execution outcomes recorded, local experiments can accumulate as
+        organizational knowledge. The relational view of intelligence behind
+        this is introduced in
+        <a href="/research/philosophy-of-ai/#field">Philosophy of AI</a>.
+      </p>
+
+      <p class="cd-note">
+        <b>Scientific framing.</b> Bénard convection concerns a fluid layer
+        heated from below; under idealized conditions, regular cells are
+        observed. Atmospheric clouds add wind, humidity, terrain, and
+        temperature structure. Autumn clouds and Bénard cells are used here
+        as a metaphor for patterns emerging through local interaction, not as
+        the same phenomenon. Reference:
+        <a href="https://psl.noaa.gov/outreach/education/science/convection/RBCells.html" target="_blank" rel="noopener noreferrer">NOAA Physical Sciences Laboratory, Rayleigh–Bénard Cells</a>.
+        This section presents a design hypothesis; it reports no measured results.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 05 RELATED ESSAYS ============ -->
   <section class="research-section" id="essays" aria-labelledby="essays-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">04 / Related Essays</div>
+        <div class="section-label">05 / Related Essays</div>
         <h2 id="essays-h">Reading Around Distributed Intelligence</h2>
         <p class="section-lede">
           Forthcoming essays that extend this inquiry into
@@ -798,11 +1014,11 @@
     </div>
   </section>
 
-  <!-- ============ 05 RELATED BOOKS ============ -->
+  <!-- ============ 06 RELATED BOOKS ============ -->
   <section class="research-section" id="books" aria-labelledby="books-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">05 / Related Books</div>
+        <div class="section-label">06 / Related Books</div>
         <h2 id="books-h">Long-form Texts</h2>
         <p class="section-lede">
           Knowledge artifacts that compile the surrounding research
@@ -850,11 +1066,11 @@
     </div>
   </section>
 
-  <!-- ============ 06 RELATED OSS ============ -->
+  <!-- ============ 07 RELATED OSS ============ -->
   <section class="research-section" id="oss" aria-labelledby="oss-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / Related OSS</div>
+        <div class="section-label">07 / Related OSS</div>
         <h2 id="oss-h">Related OSS</h2>
         <p class="section-lede">
           Experimental runtime and graph-based systems
@@ -905,16 +1121,16 @@
                alt="AI is also changing — evolving from a single model to multiple agents, cooperation, and decision, moving from massive models toward collaborative intelligence"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 08 — From Models to Collaborative Intelligence</figcaption>
+        <figcaption class="figure-caption">Fig. 09 — From Models to Collaborative Intelligence</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ============ 07 DIAGRAMS ============ -->
+  <!-- ============ 08 DIAGRAMS ============ -->
   <section class="research-section" id="diagrams" aria-labelledby="diagrams-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / Diagrams</div>
+        <div class="section-label">08 / Diagrams</div>
         <h2 id="diagrams-h">Architecture Archive</h2>
         <p class="section-lede">
           A growing archive of architectural sketches for
