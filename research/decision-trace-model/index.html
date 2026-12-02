@@ -720,6 +720,13 @@
           what is being pursued and what is missing.
         </p>
         <p>
+          A related hypothesis, still exploratory, asks whether the unit to
+          record should be the <em>path</em> (under what constraints, through
+          which sequence of choices) rather than the decision alone, so that
+          a Decision Trace becomes a Decision Path. Failed paths then count
+          as knowledge about what to avoid.
+        </p>
+        <p>
           The expanded structure may be better named a Meaning Trace. It
           connects this line of work to
           <a href="/research/runtime-society">Runtime Society</a> and
@@ -1179,10 +1186,11 @@
             </div>
           </div>
           <p class="dd-note">
-            Design guidance drawn from the Trust Infrastructure and Decision
-            Trace articles (source versions, a <code>superseded</code> state,
-            an append-only correction policy). It is not a specified feature
-            of the DTM guides.
+            Source versions, a <code>superseded</code> state, and an
+            append-only correction policy come from Chinoba’s Decision Trace
+            Fabric article. The DTM guides specify the append-only ledger and
+            never rewriting the past; finding affected decisions through
+            evidence references is design guidance, not a defined step.
           </p>
         </div>
         <figcaption class="figure-caption">Fig. 06 — A correction is appended and linked. The question asked of the trace decides whether it is read as of then or as of now.</figcaption>
@@ -1271,6 +1279,7 @@
               <li>That evidence, authority, and boundaries were satisfied before execution, not argued afterwards.</li>
               <li>Who approved, and under what authority.</li>
               <li>Which laws were missing or too coarse: exceptions, Human Gate rejections, and near misses accumulate as traces and show where the laws need revising.</li>
+              <li>Rule candidates drawn from records are not laws until an accountable owner approves them, with scope, validity period, and exceptions.</li>
             </ul>
           </div>
         </div>
@@ -1463,7 +1472,9 @@
       <p class="subhead-lede">
         Two ways to get a trace, from the Chinoba article on a Decision Trace
         Fabric. They are meant to share one specification, not become two
-        mechanisms. This is a design proposal, not a shipped component.
+        mechanisms. The article suggests running one of each in a single
+        high-value domain first, then widening the common specification.
+        This is a design proposal, not a shipped component.
       </p>
       <div class="concept-grid cols-3">
         <div class="concept">
@@ -1513,9 +1524,22 @@
         <li class="concept">
           <div class="idx">Step 5</div>
           <h3 class="concept-title">Expand when needed</h3>
-          <p>Add a rule language, an independent boundary, behavior trees, the hash-chained ledger, or multiple agents only where the earlier steps show a limit.</p>
+          <p>Add a rule language (DSL), an ontology that tells defect types or statuses apart before the signal is formed, an independent boundary, behavior trees, the hash-chained ledger, or multiple agents only where the earlier steps show a limit.</p>
         </li>
       </ol>
+
+      <div class="note-box">
+        <div class="note-label">A minimal runtime</div>
+        <p>
+          <strong>Five components are enough to start.</strong> Chinoba’s
+          Decision Runtime Kernel article proposes a Decision Manager, a
+          Policy Engine, a Boundary Enforcement Engine, a Human Authority
+          Manager, and a Trace Writer. The path they enforce is AI inference,
+          policy, boundary, human authority, execution permission, then
+          trace. Context management, agent orchestration, escalation
+          control, and conflict arbitration are added as complexity grows.
+        </p>
+      </div>
 
       <h3 class="subhead">Reference architecture and open source</h3>
       <p class="subhead-lede">One way to connect these pieces, and the open-source modules that implement them.</p>
@@ -1774,13 +1798,13 @@
           <div class="kicker">Evidence</div>
           <h3>Evidence Interaction Graph and Counterfactual Receipt</h3>
           <p>Evidence rarely works alone. Record which combinations of evidence support a decision, which are redundant copies of one source, and what would change the conclusion if an item were removed.</p>
-          <div class="essay-meta is-soon">In preparation</div>
+          <div class="essay-meta is-soon">Research note · no public link yet</div>
         </div>
         <div class="essay is-static">
           <div class="kicker">Planning</div>
           <h3>Transitive Decision Planning</h3>
           <p>Reach a long-term goal through intermediate decision states that are backed by evidence and approval, and reuse routes already recorded in traces instead of one end-to-end plan.</p>
-          <div class="essay-meta is-soon">In preparation</div>
+          <div class="essay-meta is-soon">Research note · no public link yet</div>
         </div>
       </div>
     </div>
