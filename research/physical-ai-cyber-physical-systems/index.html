@@ -366,6 +366,103 @@
       margin-top: 10px;
       position: relative;
     }
+    /* ---------- Join-integrity figure (HTML/CSS) ---------- */
+    .jq-board {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: clamp(16px, 3vw, 28px);
+    }
+    .jq-label {
+      margin: 0 0 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+    .jq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .jq-chips li {
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--fg);
+    }
+    .jq-chips li small { display: block; color: var(--fg-dim); font-size: 11px; letter-spacing: 0.4px; }
+    .jq-chips .k-observed { border: 2px solid var(--fg-mute); }
+    .jq-chips .k-inferred { border: 2px dashed var(--fg-mute); }
+    .jq-chips .k-approved { border: 4px double var(--fg-mute); }
+    .jq-conn {
+      display: flex;
+      align-items: stretch;
+      gap: 12px;
+      margin: 14px 0 14px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--fg-mute);
+    }
+    .jq-conn .jq-line { flex: none; width: 0; min-height: 34px; border-left: 2px solid var(--fg-mute); }
+    .jq-conn.is-approved .jq-line { border-left: 5px double var(--fg-mute); }
+    .jq-conn span.jq-text { align-self: center; }
+    .jq-conn span.jq-line::after { content: "▼"; position: absolute; left: -6px; bottom: -6px; font-size: 10px; line-height: 1; color: var(--fg-mute); }
+    .jq-conn .jq-line { position: relative; }
+    .jq-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .jq-card {
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--bg);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--fg-mute);
+    }
+    .jq-card h4 { margin: 0 0 8px; font-size: 15px; color: var(--fg); }
+    .jq-card h4 .jq-glyph { display: inline-block; min-width: 1.4em; font-weight: 700; }
+    .jq-card dl { margin: 0; }
+    .jq-card dt { margin-top: 8px; font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--fg-faint); }
+    .jq-card dd { margin: 2px 0 0; }
+    .jq-card.is-confirmed { border: 2px solid #4ade80; }
+    .jq-card.is-confirmed h4 .jq-glyph { color: #4ade80; }
+    .jq-card.is-review { border: 2px dashed #fbbf24; }
+    .jq-card.is-review h4 .jq-glyph { color: #fbbf24; }
+    .jq-card.is-untraced { border: 2px dotted #f87171; }
+    .jq-card.is-untraced h4 .jq-glyph { color: #f87171; }
+    .jq-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin: 16px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px dashed var(--line-strong);
+      list-style: none;
+      font-size: 12px;
+      color: var(--fg-mute);
+    }
+    .jq-legend li { display: flex; align-items: center; gap: 8px; }
+    .jq-legend .sw { flex: none; display: inline-block; width: 30px; height: 0; border-top: 2px solid var(--fg-mute); }
+    .jq-legend .sw.is-dashed { border-top-style: dashed; }
+    .jq-legend .sw.is-double { border-top: 5px double var(--fg-mute); }
+    .jq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .maturity-list { list-style: none; margin: 0; padding: 0; }
+    .maturity-list li { margin: 0 0 10px; }
+    .maturity-list strong { color: var(--fg); }
+    @media (max-width: 760px) {
+      .jq-cards { grid-template-columns: 1fr; }
+    }
     @media (max-width: 720px) {
       .lightbox.is-open {
         overflow: auto;
@@ -772,6 +869,59 @@ and stay done.</code>
           A Semantic Digital Twin is where this state lives as a coherent whole: entities, relationships, current condition, capability, constraints, and change over time — not a copy of telemetry, and not a 3D model alone.
         </p>
       </div>
+      <div class="fig-lead" id="state-basis">
+        <h3>Observed, Estimated, Simulated — Three Different Claims</h3>
+        <p>
+          Statements inside a twin do not all rest on the same ground. A scanned lot number, a vision model’s answer, and a passing simulation run are different kinds of claim, and a downstream gate should be able to tell them apart.
+        </p>
+      </div>
+      <div class="table-wrap">
+      <table class="compare-table is-wrap" aria-label="Observed, estimated, and simulated claims in a Semantic Digital Twin">
+        <thead>
+          <tr><th scope="col">Kind of claim</th><th scope="col">Examples</th><th scope="col">What it can support</th><th scope="col">What it cannot settle alone</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Observed</th>
+            <td>A PLC or sensor value, a barcode or RFID scan, an equipment event — each with source, time, and freshness.</td>
+            <td>A recorded fact at a place and a time.</td>
+            <td>Why it happened, or that it still holds once it has gone stale.</td>
+          </tr>
+          <tr>
+            <th scope="row">Estimated</th>
+            <td>A vision-language model’s answer (“the cable may not be connected”), an anomaly candidate, an inferred association between records.</td>
+            <td>A candidate for updating the twin, stored with its confidence, image or source, and time.</td>
+            <td>A decision to act. It is cross-checked first — against depth sensing, electrical continuity, or work history — and may stay “uncertain”.</td>
+          </tr>
+          <tr>
+            <th scope="row">Simulated</th>
+            <td>A run in a 3D simulation environment such as Omniverse and Isaac Sim, with injected obstacles, sensor errors, or communication delay.</td>
+            <td>Evidence that behavior holds under the conditions that were tested.</td>
+            <td>The present state of the real site, or whether the Act / Ask / Stop decisions around that behavior have been designed well.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="two-col" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="col-text">
+          <h3>How a Shortfall Changes the Candidate</h3>
+          <ul>
+            <li><strong>Stale or silent source</strong> — marked Unknown or Stale, and not used as the basis for a permission.</li>
+            <li><strong>Sources disagree</strong> — the conflict is kept rather than overwritten, marked Conflict, and escalated to a Human Gate or a higher-level decision.</li>
+            <li><strong>Estimate not confirmed</strong> — the state is recorded as uncertain. If a limited action is still feasible it may be proposed; if the state stays ambiguous, a person is asked.</li>
+            <li><strong>Simulation passed</strong> — the result covers the tested conditions only; it does not stand in for the current state.</li>
+          </ul>
+        </div>
+        <div class="col-text">
+          <h3>What Travels With a Hold or a Handover</h3>
+          <p>
+            When the system asks or holds, the person receives the categories separately: the <strong>evidence</strong> (what was recorded, by what source, when), the <strong>context</strong> resolved around it, the <strong>impact candidates</strong>, and the <strong>hypotheses</strong>, marked as unverified. Anything that could not be retrieved or confirmed is stated as unknown, not assumed normal.
+          </p>
+          <p>
+            After the choice, the decision, its grounds, its scope, and the action taken are recorded, and the later outcome is attached to the same trace.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1069,8 +1219,8 @@ and narrows as it goes.</code>
           <tr>
             <th scope="row">Impact scope</th>
             <td>What could this change?</td>
-            <td>Affected entities, people, and downstream processes identified before execution.</td>
-            <td>Narrow the action, or escalate for wider review.</td>
+            <td>Affected entities, people, and downstream processes identified before execution, each marked confirmed, review required, or untraceable by the strength of the relationship behind it.</td>
+            <td>Narrow the action, hold the decision, or escalate for wider review.</td>
           </tr>
           <tr>
             <th scope="row">Authority &amp; approval</th>
@@ -1105,6 +1255,209 @@ and narrows as it goes.</code>
         </tbody>
       </table>
       </div>
+      <div class="fig-lead" id="join-integrity">
+        <h3>Impact Scope Is Only as Good as the Joins Behind It</h3>
+        <p>
+          When an anomaly appears, the urgent question is which lots, work orders, or shipments it touches. That answer depends on relationships — lot to process record, process record to equipment, lot to quality result — and those relationships can quietly break: an interface change, clock drift, a missed scan, late manual entry, a master-data update, or a changed rule for inheriting equipment IDs. A drop in quality results can then look like an equipment problem when only the association with lots has been lost.
+        </p>
+        <p>
+          So the twin measures the health of its relationships as well as the state of its objects. A relationship is not a binary match: it also records <em>how</em> it was established — a direct key, temporal proximity, completion through process sequence, or confirmation by a person — and impact scope is reported by evidence strength rather than as one definitive list.
+        </p>
+      </div>
+      <figure class="figure figure-main">
+        <div class="jq-board" role="group" aria-labelledby="jq-cap" aria-describedby="jq-desc">
+          <p class="jq-sr" id="jq-desc">Reading order: records from equipment, manufacturing execution, quality, and fixture or operator systems are observed facts. Each relationship among them, such as lot to quality result, is checked for its basis: a direct key (observed), a time window or process sequence (inferred), or confirmation by a person (approved). The result is one of three statuses. Confirmed leads to quarantine, reinspection, or shipment hold. Review required leads to floor reconciliation, human review, and more log collection. Untraceable leads to holding the decision, restoring traceability data, and widening the scope conservatively. A person confirms any action at the Human Gate.</p>
+          <p class="jq-label">1 · Records</p>
+          <ul class="jq-chips" aria-label="Source records">
+            <li class="k-observed">Equipment log<small>observed</small></li>
+            <li class="k-observed">MES process record<small>observed</small></li>
+            <li class="k-observed">Quality result<small>observed</small></li>
+            <li class="k-observed">Fixture / operator record<small>observed</small></li>
+          </ul>
+          <div class="jq-conn"><span class="jq-line" aria-hidden="true"></span><span class="jq-text">Solid line: observed records go into the relationship check.</span></div>
+          <p class="jq-label">2 · Check the basis of each relationship (lot → quality result, process → equipment, …)</p>
+          <ul class="jq-chips" aria-label="Basis of an association">
+            <li class="k-observed">Direct key match<small>observed</small></li>
+            <li class="k-inferred">Time window<small>inferred</small></li>
+            <li class="k-inferred">Process sequence<small>inferred</small></li>
+            <li class="k-approved">Person confirmed<small>approved</small></li>
+          </ul>
+          <div class="jq-conn"><span class="jq-line" aria-hidden="true"></span><span class="jq-text">The strength of the basis, with missing data, multiple candidates, and clock drift counted, sets the status.</span></div>
+          <p class="jq-label">3 · Status → what the business may do</p>
+          <ul class="jq-cards">
+            <li class="jq-card is-confirmed">
+              <h4><span class="jq-glyph" aria-hidden="true">✓</span>Confirmed</h4>
+              <dl>
+                <dt>Basis</dt><dd>Direct key or person-confirmed (observed / approved). Solid border.</dd>
+                <dt>Meaning</dt><dd>The equipment–process–lot relationship is verified with sufficient evidence.</dd>
+                <dt>Typical response</dt><dd>Quarantine, reinspect, or hold shipment.</dd>
+              </dl>
+            </li>
+            <li class="jq-card is-review">
+              <h4><span class="jq-glyph" aria-hidden="true">?</span>Review required</h4>
+              <dl>
+                <dt>Basis</dt><dd>Time window or sequence (inferred). Dashed border.</dd>
+                <dt>Meaning</dt><dd>Can be inferred, but clock drift, missing data, or several candidates remain.</dd>
+                <dt>Typical response</dt><dd>Floor reconciliation, human review, more log collection.</dd>
+              </dl>
+            </li>
+            <li class="jq-card is-untraced">
+              <h4><span class="jq-glyph" aria-hidden="true">✕</span>Untraceable</h4>
+              <dl>
+                <dt>Basis</dt><dd>Evidence below the threshold. Dotted border.</dd>
+                <dt>Meaning</dt><dd>Impact cannot be determined from the records.</dd>
+                <dt>Typical response</dt><dd>Hold the decision, restore traceability data, widen the scope conservatively.</dd>
+              </dl>
+            </li>
+          </ul>
+          <div class="jq-conn is-approved"><span class="jq-line" aria-hidden="true"></span><span class="jq-text">Double line: a person approves the action at the Human Gate — also when relationship quality, not model confidence, is what has dropped.</span></div>
+          <ul class="jq-legend" aria-label="Line and border legend">
+            <li><span class="sw" aria-hidden="true"></span>Observed record or key match</li>
+            <li><span class="sw is-dashed" aria-hidden="true"></span>Inferred association</li>
+            <li><span class="sw is-double" aria-hidden="true"></span>Approved by a person</li>
+          </ul>
+        </div>
+        <figcaption class="figure-caption" id="jq-cap">From records to a usable scope: each relationship is graded by its basis before it supports a decision.</figcaption>
+      </figure>
+      <div class="two-col" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="col-text">
+          <h3>What a Traceability Integrity Receipt Shows</h3>
+          <p>
+            The proposal is to keep the result of each check as a receipt per relationship. It records:
+          </p>
+          <ul>
+            <li>the relationship (for example lot → quality result) and its meaning and scope — plant, line, product type;</li>
+            <li>the basis of association and the association rate;</li>
+            <li>the breakdown of uncertainty — missing data, multiple candidates, time drift, rule exceptions, pending confirmation;</li>
+            <li>the source-data snapshot, semantic model, and validation-rule versions;</li>
+            <li>when it was validated, and whether the relationship was judged usable, cautionary, or blocked.</li>
+          </ul>
+          <p>
+            Linked to anomaly detection, quality disposition, maintenance, and shipment decisions, it lets someone later trace why a lot was judged affected — or outside the scope.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>What a Receipt Cannot Settle</h3>
+          <ul>
+            <li><strong>Whether the product got worse.</strong> If lot-to-result coverage falls from 99.8% to 92%, the first alert is traceability deterioration: the ability to judge has weakened, not necessarily the product. Defect-rate comparisons across equipment, quality trends, and lot-level scope all carry unresolved uncertainty until it is restored.</li>
+            <li><strong>Why an anomaly occurred.</strong> A receipt grades the links used to find candidates. Cause stays a hypothesis.</li>
+            <li><strong>Who decides.</strong> It adjusts how much the AI may conclude and how much human confirmation is required; the decision itself remains with the person.</li>
+          </ul>
+          <p>
+            A falling association rate can also be a signal that the floor has changed — new equipment, a branched process, an outsourced step, a new fixture-management unit — and the data model has not kept up.
+          </p>
+        </div>
+      </div>
+
+      <div class="fig-lead" id="join-case">
+        <h3>Worked Case: Torque Drift in a Fastening Cell</h3>
+        <p>
+          The scenario comes from the Chinoba PF demonstration of a Semantic Field Runtime: three Raspberry Pi devices act as Semantic Field Nodes for a machine, a material station, and a work zone, and a System Twin relates their evidence through time, process, product, lot, and equipment. Torque variation rises in Assembly-20 without any single reading crossing a threshold. The table shows what is confirmed, what is not, and what is deliberately left undecided.
+        </p>
+      </div>
+      <div class="table-wrap">
+      <table class="compare-table is-wrap" aria-label="Worked case: what is confirmed and what is held in the torque drift scenario">
+        <thead>
+          <tr><th scope="col">Record or claim</th><th scope="col">How it is tied to the case</th><th scope="col">Status</th><th scope="col">Left undecided</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Torque variance rises after 10:02 at TorqueStation-01</th>
+            <td>Machine-node readings with source and timestamp, compared with the normal distribution (observed; the comparison yields an anomaly candidate).</td>
+            <td>Confirmed as an observation. The anomaly is a candidate, not a diagnosis.</td>
+            <td>What caused it.</td>
+          </tr>
+          <tr>
+            <th scope="row">Fixture JIG-04 changed at 09:58</th>
+            <td>Zone-node event on the same timeline (observed).</td>
+            <td>Confirmed as an event that precedes the change. Order is shown; cause is not.</td>
+            <td>Whether the fixture is the cause. It is one of three hypotheses, alongside LOT-A17 material variation and a setting or procedure change.</td>
+          </tr>
+          <tr>
+            <th scope="row">LOT-A17 loaded at 09:45, replaced by LOT-A18 at 10:25</th>
+            <td>Material-node lot scans (observed). Matching a lot’s replenishment time to process times shows only that the lot <em>may</em> have been used (inferred). Scanning the unit serial and the lot at process start, then binding them to the machine’s cycle record, is stronger evidence.</td>
+            <td>Scans confirmed. Per-unit lot links resting on timing alone are review required.</td>
+            <td>Lot hold, which stays with the quality engineer at the Human Gate.</td>
+          </tr>
+          <tr>
+            <th scope="row">Units P-1024 … P-1041</th>
+            <td>Found by tracing from the anomaly candidate through the same equipment, the same lot, and the same period (inferred).</td>
+            <td>Impact-verification candidates. Not confirmed defective.</td>
+            <td>Quality disposition of each unit; additional inspection is the proposed next check.</td>
+          </tr>
+          <tr>
+            <th scope="row">Other equipment and steps that used LOT-A17</th>
+            <td>Not yet traversed.</td>
+            <td>Open — listed as a verification candidate.</td>
+            <td>Whether the effect extends beyond this cell.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="table-note">The status column applies the three-way scope above to this scenario as a worked reading. The demo itself separates Evidence, Context, Hypothesis, Decision, and Outcome; it does not output the labels “confirmed”, “review required”, or “untraceable”.</p>
+      <div class="two-col" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="col-text">
+          <h3>What the Person Receives, and What Is Recorded</h3>
+          <p>
+            The quality engineer sees the evidence, the resolved context, the impact candidates, and the unverified hypotheses together, then chooses among additional inspection, lot hold, fixture inspection, and continued monitoring. The decision-maker, grounds, scope, and action taken are recorded; afterwards the system checks whether torque variation returns to the normal range.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Where This Stands</h3>
+          <ul class="maturity-list">
+            <li><strong>Research proposal.</strong> The Traceability Integrity Receipt and the confirmed / review-required / untraceable scope.</li>
+            <li><strong>Demonstrated behavior.</strong> The torque-drift scenario on the Chinoba PF demo: Evidence, Context, impact candidates, hypotheses, Human Gate choice, and trace replay.</li>
+            <li><strong>Field-verified.</strong> Nothing described here is reported as verified in a production plant.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fig-lead" id="join-correction">
+        <h3>When a Rule or Relationship Is Corrected Later</h3>
+        <p>
+          Suppose the rule for inheriting equipment IDs, a maintenance procedure, or a quality criterion is later found to be wrong. Two questions then separate, and they lead to different work on the floor.
+        </p>
+      </div>
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Looking Back</h3>
+          <p>
+            Was the earlier decision reasonable given what was known at the time? Answering needs the knowledge, rule, and model versions in force then, and the receipt that said the relationship was usable. The original record stays as it was; it is not rewritten to match what is known now.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Re-Evaluating</h3>
+          <p>
+            What should be reconsidered now, on today’s evidence? This needs a way to find the decisions and entities that depended on the corrected item, and to flag them for review by their owner.
+          </p>
+        </div>
+      </div>
+      <div class="table-wrap">
+      <table class="compare-table is-wrap" aria-label="How a later correction affects inspection, maintenance, and quality decisions">
+        <thead>
+          <tr><th scope="col">Work</th><th scope="col">Looking back</th><th scope="col">Re-evaluating</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inspection</th>
+            <td>A lot cleared on a relationship that was “confirmed” under the old rule was a reasonable call at that version.</td>
+            <td>Lots whose equipment link depended on the old rule return to review required; reinspection candidates are re-listed.</td>
+          </tr>
+          <tr>
+            <th scope="row">Maintenance</th>
+            <td>Work prioritized on defect rates compared while associations were broken is judged by the receipt that stood then.</td>
+            <td>The priority is re-ranked on corrected associations; equipment that was passed over is re-examined.</td>
+          </tr>
+          <tr>
+            <th scope="row">Quality disposition</th>
+            <td>A release or an “outside scope” judgment is kept together with its receipt and versions.</td>
+            <td>Released or shipped lots whose scope rested on the corrected relationship are flagged to the quality owner.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="table-note">These are design consequences drawn from the versioning and receipt design in the manuscripts; no field case of a correction is reported. How evidence is corrected is set out on <a href="/research/knowledge-flow#correction">Knowledge Flow — When Evidence Is Corrected</a>, and how a changed relation is represented on <a href="/research/graph-intelligence-relational-systems#relation-change">Graph Intelligence — When a relation changes</a>. This page asks only what changes in the work of inspection, maintenance, and quality.</p>
+
       <div class="fig-lead">
         <h3>Autonomy Is Scoped by Consequence</h3>
         <p>
