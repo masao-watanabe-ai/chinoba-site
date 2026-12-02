@@ -586,6 +586,14 @@
             current version, assessed for impact, and only then proposed for
             review.
           </p>
+          <p>
+            Impact matters because a small edit to a definition can be wide.
+            Moving one record type under another category can change which
+            documents are retrievable, which inferences become valid, and who
+            may use what. A reviewer should see counts and examples of what
+            would change before approving, and an impact that cannot be
+            computed is treated as unknown, not as safe.
+          </p>
         </div>
       </div>
     </div>
@@ -702,6 +710,13 @@
             hidden from a requester. That is why the boundary belongs to the
             chunk itself rather than to a filter bolted on afterwards.
           </p>
+          <p>
+            Approved knowledge becomes usable data when it also carries its
+            approver, version, and usage constraints, for example reference
+            only, proposal only, or not for automatic execution. Where a rule
+            has been documented but not yet put into operation or verified,
+            that status is recorded too.
+          </p>
         </div>
       </div>
     </div>
@@ -814,6 +829,23 @@
         </div>
       </div>
       <p class="prose">
+        Being able to read a source is not the same as being allowed to
+        rely on it. An agent that can search personnel, contract, and
+        maintenance records should not mix personnel evaluations into a
+        maintenance-planning recommendation. The access decision (may this
+        be read?) and the use decision (may it serve as evidence for this
+        task?) are made and recorded separately.
+      </p>
+      <p class="prose" style="margin-top:20px;">
+        Verification also needs three outcomes, not two: pass, fail, and
+        unknown. "Not found" can mean the item does not exist, the search
+        missed it, or the requester could not access it. If 80 of 100 checks
+        match, 5 mismatch, and 15 are unknown, reporting 80 of 85 as a
+        match rate hides the 15. Unknown is recorded with its reason and
+        routed by risk, and absence of evidence is not treated as evidence
+        of absence.
+      </p>
+      <p class="prose" style="margin-top:20px;">
         Permissions have to be applied while retrieving, not afterwards. If
         vector or graph search ranges over everything and results are hidden
         at the end, the ranking and the generated text have already used what
@@ -850,7 +882,7 @@
         <div class="concept">
           <div class="idx">Receipt</div>
           <h3>Retrieval Receipt</h3>
-          <p>Records how candidates were obtained: the query and filters, the data, index, and knowledge-snapshot version, the as-of time, the permissions applied, and what was returned or excluded. It lets someone repeat or question the search.</p>
+          <p>Records how candidates were obtained: the query and filters, the data, index, and knowledge-snapshot version, the as-of time, the permissions applied, and what was returned or excluded. Exclusions carry a coded reason, such as superseded, out of scope, not authorized, stale, insufficient evidence, or an unresolved conflict, so "why was this ignored?" can be answered later. It lets someone repeat or question the search.</p>
         </div>
         <div class="concept">
           <div class="idx">Evidence</div>
@@ -887,6 +919,57 @@
         time stay separate, so a corrected threshold does not rewrite what
         was known earlier.
       </p>
+
+      <h3 class="field-runtime-title" id="correction" style="margin-top:clamp(48px,6vw,72px);">When Evidence Is Corrected</h3>
+      <p class="prose">
+        Procedures are revised and errors are found after decisions were
+        made. Deleting the old evidence removes the means to explain those
+        decisions. Keeping everything at equal weight lets expired material
+        pass as the current rule. The design proposed in the manuscripts
+        behind this page keeps history and changes status instead, using
+        three mechanisms. It is a design direction, not a description of a
+        shipped product.
+      </p>
+
+      <figure class="figure figure-wide figure-main">
+        <a class="figure-frame" href="assets/evidence-correction.svg"
+           data-lightbox aria-label="Open the evidence correction diagram">
+          <img src="assets/evidence-correction.svg"
+               alt="Timeline of one procedure: version 1 valid from April 1, a decision made on June 15 citing version 1 chapter 4, version 2 published September 1, and a passage in version 1 retracted on November 12 but kept for audit. Below, two questions: looking back at the time uses the evidence valid and recorded on June 15 and leaves the original trace unchanged; re-evaluating uses current evidence and flags the decision for owner review."
+               loading="lazy">
+        </a>
+        <figcaption class="figure-caption">Looking back uses the evidence of the time. Re-evaluating uses today's evidence and flags what changed.</figcaption>
+      </figure>
+
+      <div class="concept-grid cols-3" style="margin-top:clamp(40px,5vw,56px);">
+        <div class="concept">
+          <div class="idx">Two clocks</div>
+          <h3>Bitemporal evidence</h3>
+          <p>Valid time says when a claim held in the real world. Recorded time says when the system learned or corrected it. A procedure effective April 1 but ingested April 3 needs both.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">Status</div>
+          <h3>Retraction, not deletion</h3>
+          <p>A retracted item records when, why, by whom, and what replaces it. It leaves normal retrieval but stays available to audit and incident analysis.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">Lineage</div>
+          <h3>Supersession chain</h3>
+          <p>Old and new are linked by what replaced what, at the level of a document, chunk, rule, or graph relation, so current evidence ranks first and the change can still be explained.</p>
+        </div>
+      </div>
+
+      <p class="prose" style="margin-top:clamp(32px,4vw,44px);">
+        Take a decision on June 15, 2025 that cited chapter 4 of procedure
+        v1. v2 replaced it on September 1, and on November 12 that chapter
+        was found to be wrong. Looking back, the record shows v1 was valid
+        and already registered on June 15, so the original trace stands.
+        Re-evaluating, the retracted chapter is excluded, v2 applies, and
+        because the Decision Trace names the evidence it used, the system
+        can list every decision that cited the retracted passage and send
+        them to their owners for review. The trace is not rewritten.
+      </p>
+
     </div>
   </section>
 
@@ -1053,7 +1136,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">Does evidence exist?</th><td>Claims tied to identifiable sources, or an explicit statement that support is missing.</td><td>Evidence Pack, chunk provenance</td></tr>
-            <tr><th scope="row">Is it still valid?</th><td>Effective period, version, and last verification for each claim, checked against the decision date.</td><td>Chunk time fields, Retrieval Receipt as-of time</td></tr>
+            <tr><th scope="row">Is it still valid?</th><td>Effective period, version, and last verification for each claim, checked against the decision date, plus any later retraction or supersession.</td><td>Chunk time fields, Retrieval Receipt as-of time</td></tr>
             <tr><th scope="row">Were contradictions checked?</th><td>Conflicting sources searched for, found or not found, and how any conflict was resolved or escalated.</td><td>Evidence Pack, Retrieval Receipt</td></tr>
             <tr><th scope="row">Was access appropriate?</th><td>Permissions inherited from the sources and applied before ranking, and what was excluded because of them.</td><td>Retrieval Receipt, access boundary</td></tr>
             <tr><th scope="row">Are decider and approver clear?</th><td>A named person or role, the authority they acted under, and the policy version applied. Approved knowledge alone is not permission to act.</td><td>Decision Trace</td></tr>
