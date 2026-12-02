@@ -264,6 +264,65 @@
       height: auto;
     }
 
+    /* ---------- Comparison tables and notes ---------- */
+    .placement-wrap {
+      margin-top: clamp(32px, 4vw, 44px);
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .placement-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .placement {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .placement th,
+    .placement td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--fg-mute);
+    }
+    .placement thead th {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+      font-weight: 500;
+      background: var(--bg-elev);
+    }
+    .placement tbody th {
+      color: var(--fg);
+      font-weight: 500;
+    }
+    .placement tbody tr:last-child th,
+    .placement tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .note {
+      margin: 28px auto 0;
+      padding: 16px 20px;
+      border-left: 2px solid var(--accent);
+      background: var(--bg-elev);
+      color: var(--fg-mute);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 760px;
+    }
+    .prose .table-lede {
+      margin-top: 28px;
+    }
+    #verification h3 {
+      scroll-margin-top: 80px;
+    }
+
     /* ---------- Explore This Theme ---------- */
     .theme-links {
       margin-top: 20px;
@@ -499,8 +558,9 @@
           <p>
             The remainder of this page reads that stack from the bottom
             up: first why generation alone is not enough, then the eight
-            surfaces that make up the structure, and finally where the
-            stack is heading as systems begin to act on their own.
+            surfaces that make up the structure, how generated candidates
+            are verified and selected, and finally where the stack is
+            heading as systems begin to act on their own.
           </p>
 
           <h3>Working Statement</h3>
@@ -1026,11 +1086,300 @@
     </div>
   </section>
 
-  <!-- ============ 04 RELATED ESSAYS ============ -->
+  <!-- ============ 04 CANDIDATES & VERIFICATION ============ -->
+  <section class="research-section" id="verification" aria-labelledby="verification-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">04 / Candidates &amp; Verification</div>
+        <h2 id="verification-h">From Candidates to Verified Choices</h2>
+        <p class="section-lede">
+          Generation proposes. Explicit conditions decide what may proceed —
+          and a condition that cannot be checked is a result of its own,
+          not a pass.
+        </p>
+      </div>
+
+      <div class="prose">
+        <h3 id="representation">What Each Method Holds, and What It Can Confirm</h3>
+        <p>
+          The surfaces above handle different kinds of information, so
+          each can confirm a different kind of thing. Rules hold discrete
+          states and explicit conditions. A language model holds meaning
+          as position in a continuous space. Treating them as
+          interchangeable is where designs go wrong; treating them as a
+          chain, each passing something specific to the next, is where
+          they start to work.
+        </p>
+      </div>
+
+      <div class="placement-wrap" role="region" aria-label="Comparison of representations and what each can confirm" tabindex="0">
+        <table class="placement">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">What it holds</th>
+              <th scope="col">What can be checked</th>
+              <th scope="col">Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Symbols and rules</th>
+              <td>Finite states, explicit conditions, discrete values.</td>
+              <td>Every step can be inspected, and in principle every case enumerated.</td>
+              <td>Knows only what it was told.</td>
+            </tr>
+            <tr>
+              <th scope="row">Continuous representations (embeddings, latent space)</th>
+              <td>Meaning as relational position among thousands of dimensions — “cat” as a spread over contexts, not one symbol.</td>
+              <td>Proximity: which documents and cases are alike.</td>
+              <td>Closeness shows what is similar, not what is true, trusted, or permitted.</td>
+            </tr>
+            <tr>
+              <th scope="row">Learned models</th>
+              <td>A function fit to data, held in weights.</td>
+              <td>Predictive fit on the kind of data it has seen.</td>
+              <td>Cannot easily explain itself; the output is a plausible continuation.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sets and conditions (external logic)</th>
+              <td>The cases that satisfy each condition on evidence, policy, authority, and scope.</td>
+              <td>Membership: does this candidate meet each condition? An empty result is informative.</td>
+              <td>Only as good as the evidence it can see; what it cannot see is Unknown.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p class="table-lede">
+          The hand-off between them is specific. Similarity search returns
+          a neighborhood of <em>hypotheses worth investigating</em> — not a
+          neighborhood of answers. Rules and conditions then receive each
+          candidate together with its evidence and return Pass, Fail, or
+          Unknown. “Near” means three different things along the way:
+        </p>
+      </div>
+
+      <div class="placement-wrap" role="region" aria-label="Three senses of nearness: semantic, trust, and execution space" tabindex="0">
+        <table class="placement">
+          <thead>
+            <tr>
+              <th scope="col">Space</th>
+              <th scope="col">“Near” means</th>
+              <th scope="col">Used for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Semantic</th>
+              <td>Content, context, and expression are similar.</td>
+              <td>Search, summarization, hypothesis generation.</td>
+            </tr>
+            <tr>
+              <th scope="row">Trust</th>
+              <td>Evidence strength, freshness, provenance, and accountability conditions are similar.</td>
+              <td>Judging whether a decision can be made or needs more verification.</td>
+            </tr>
+            <tr>
+              <th scope="row">Execution</th>
+              <td>Permitted actions, impact scope, and stop conditions are similar.</td>
+              <td>Automation, approval, and execution control.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: clamp(40px, 5vw, 56px);">
+        <h3 id="uncertainty">Where Uncertainty Enters</h3>
+        <p>
+          “Probabilistic” is not one property. In the cases this research
+          follows, uncertainty enters at three separate places, and each
+          wants a different treatment.
+        </p>
+      </div>
+
+      <div class="placement-wrap" role="region" aria-label="Where uncertainty enters: inference, learning, and the environment" tabindex="0">
+        <table class="placement">
+          <thead>
+            <tr>
+              <th scope="col">Where</th>
+              <th scope="col">What varies</th>
+              <th scope="col">How it is handled</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Inference</th>
+              <td>A model holds a continuous distribution over meanings, yet must emit discrete tokens, sentences, code, or decisions.</td>
+              <td>Treat the decoded output as a signal, then verify it against conditions outside the model.</td>
+            </tr>
+            <tr>
+              <th scope="row">Learning and exploration</th>
+              <td>Which untried action is worth testing. A contextual bandit reads the current context and balances exploiting actions with evidence against exploring uncertain ones.</td>
+              <td>Explore only inside caps: few sites, a short period, budget and markdown limits, price floors; review before continuing. Reward combines sales and margin with penalties for stockouts, waste, and excessive markdowns.</td>
+            </tr>
+            <tr>
+              <th scope="row">Environment and knowledge</th>
+              <td>Data fluctuation (noise, anomaly, or change), knowledge fluctuation (which evidence applies), and decision fluctuation (conflicting objectives and risk tolerance).</td>
+              <td>Suppress what is noise, monitor drift, bring conflicts into review, and turn corrections into learning — without collapsing all three into one score.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose" style="margin-top: clamp(28px, 4vw, 40px);">
+        <p>
+          The retail case makes the exploration row concrete. On a warmer
+          Friday evening at a station store, more facings for a leading
+          beverage is an exploit action backed by prior evidence; a bundle
+          offer for near-expiry items is an explore action, limited to
+          selected stores and a short window. Both are candidates, and
+          both pass the same guardrails before anything runs. The case
+          comes from a proof-of-concept demo built on synthetic data, so
+          it shows the design, not operating results.
+        </p>
+        <p>
+          A note on the first row. Describing decoding as a continuous
+          state becoming a discrete outcome echoes the way quantum
+          measurement is often described: wave to particle, latent vector
+          to token. Treat that as an analogy for thinking about
+          where to discretize, not as a claim about physics — AI is not a
+          quantum computer. What it does clarify is the design question:
+          where does something become definite, who may intervene there,
+          and who answers for it?
+        </p>
+      </div>
+
+      <div class="prose" style="margin-top: clamp(40px, 5vw, 56px);">
+        <h3 id="verification-flow">Narrowing Candidates With Conditions</h3>
+        <p>
+          A plausible answer is not the same as a case that may legitimately
+          proceed. Take a discount request. Past cases suggest “10% looks
+          appropriate” — a useful hypothesis from the set of comparable
+          precedents. But that set is reference information. The sets that
+          matter for proceeding are those defined by conditions: consistent
+          with the current contract, supported by the required evidence,
+          within the responsible person’s authority, and eligible for
+          automatic execution. The candidate moves forward only where it
+          belongs to all of them, and the conditions it fails or cannot
+          show stay visible instead of being averaged away.
+        </p>
+        <p>
+          Two consequences follow. First, an <strong>empty set</strong> is
+          a result, not a malfunction: if no document holds the required
+          evidence, or no available person holds the authority, the system
+          should say “cannot be verified” or “not authorized” rather than
+          fill the gap with plausible inference. Second, verification needs
+          <strong>three values, not two</strong>. Pass means the needed
+          evidence was seen and the condition holds. Fail means it was seen
+          and the condition does not hold. Unknown means the evidence could
+          not be seen — a retrieval failure, a missing permission, a
+          truncated or missing log, a stale source, or evidence that
+          conflicts.
+        </p>
+      </div>
+
+      <div class="placement-wrap" role="region" aria-label="Worked example: how counting Unknown as a match changes the reported rate" tabindex="0">
+        <table class="placement">
+          <thead>
+            <tr>
+              <th scope="col">Reported as</th>
+              <th scope="col">Calculation</th>
+              <th scope="col">Rate</th>
+              <th scope="col">What it hides</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Match rate, Unknown dropped</th>
+              <td>80 matches of 85 checked</td>
+              <td>94.1%</td>
+              <td>15 of 100 checks were never confirmed.</td>
+            </tr>
+            <tr>
+              <th scope="row">Match / Mismatch / Unknown</th>
+              <td>80 / 5 / 15 of 100</td>
+              <td>80% / 5% / 15%</td>
+              <td>Nothing — and if the Unknowns cluster in high-risk cases or one data source, that shows too.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p class="table-lede">
+          The figures are illustrative: 100 checks with 80 matches, 5
+          mismatches, and 15 unknowns. The same results look very
+          different once the Unknown share and its reasons are reported
+          alongside the match rate. Unknown also needs somewhere to go:
+          retry a transient failure, notify an owner about a stale source,
+          or re-fetch a truncated log. It should <em>not</em> be resolved
+          by reading material the system is not permitted to see; that
+          would raise the apparent score and break the boundary it was
+          signalling.
+        </p>
+      </div>
+
+      <figure class="figure figure-wide figure-standard" style="max-width: 600px;">
+        <a class="figure-frame" href="assets2/01.svg"
+           data-lightbox aria-label="Open the diagram from candidate to selected transition">
+          <img src="assets2/01.svg"
+               alt="A four-step flow. Input and context lead to candidate generation, where the model proposes a hypothesis. Each candidate is verified against four conditions — evidence, policy and contract, authority, and impact scope — each returning Pass, Fail, or Unknown. A transition is then selected: adopt and execute when all pass inside the automation scope; escalate to human approval when authority or impact exceeds the limit; run a limited reversible trial when value is uncertain but risk is contained; hold and verify when any condition is Unknown, returning to verification; stop when any condition fails, returning to generation for another candidate. A dashed return line runs from hold and stop back to generation, and every transition is recorded in a trace."
+               loading="lazy">
+        </a>
+        <figcaption class="figure-caption">From candidate to selected transition — solid arrows: forward flow; dashed arrow: return for re-search or more evidence</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3 id="boundary-choice">The Same Candidate, a Different Transition</h3>
+        <p>
+          The last step of the figure is not a yes/no switch. The same
+          indicators can lead to different transitions depending on what
+          the action touches. In ransomware containment, strong indicators
+          on a general endpoint may justify a temporary automatic
+          isolation; the same indicators on a core server supporting
+          financial close may require human approval; where evidence is
+          thinner, the better first move may be enhanced monitoring or a
+          partial communication restriction. Detection accuracy is the same
+          in all three. What differs is the boundary of the execution
+          space — and raising a confidence score does not cross a boundary
+          that is about authority or impact scope. What crosses it is
+          additional evidence, another approver, a smaller scope, a time
+          limit, or a stop.
+        </p>
+        <p>
+          Each step of this narrowing is also worth recording: which
+          conditions were checked, which passed or could not be checked,
+          who proposed and who approved. That record is what lets a team
+          later see why a case was not automated, or which missing
+          evidence stopped it. The approval and recording side is treated
+          in <a href="/research/decision-trace-model#paths">Decision
+          Trace Model</a>, and its execution-side controls in
+          <a href="/research/runtime-society">Runtime Society</a>; how
+          fluctuation is read as signal or noise is taken up in
+          <a href="/research/philosophy-of-ai#fluctuation">Philosophy of AI</a>.
+          This page covers only where generation meets verification.
+        </p>
+      </div>
+
+      <div class="note">
+        <strong>Scope of the mathematics.</strong> Sets and topology are
+        used here as design languages for keeping objects, neighborhoods,
+        and boundaries distinct, in the informal sense of “which cases
+        sit near which others and where the edge is.” No complexity
+        results or formal proofs are claimed, and the quantum comparison
+        above is an analogy. The retail and ransomware cases are design
+        examples from proof-of-concept demos, not measured outcomes.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 RELATED ESSAYS ============ -->
   <section class="research-section" id="essays" aria-labelledby="essays-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">04 / Related Essays</div>
+        <div class="section-label">05 / Related Essays</div>
         <h2 id="essays-h">Reading Around Foundational AI</h2>
         <p class="section-lede">
           Essays that extend this inquiry into orchestration,
@@ -1087,11 +1436,11 @@
     </div>
   </section>
 
-  <!-- ============ 05 RELATED BOOKS ============ -->
+  <!-- ============ 06 RELATED BOOKS ============ -->
   <section class="research-section" id="books" aria-labelledby="books-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">05 / Related Books</div>
+        <div class="section-label">06 / Related Books</div>
         <h2 id="books-h">Long-form Texts</h2>
         <p class="section-lede">
           Knowledge artifacts that compile the surrounding research
@@ -1152,11 +1501,11 @@
     </div>
   </section>
 
-  <!-- ============ 06 RELATED OSS ============ -->
+  <!-- ============ 07 RELATED OSS ============ -->
   <section class="research-section" id="oss" aria-labelledby="oss-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / Related OSS</div>
+        <div class="section-label">07 / Related OSS</div>
         <h2 id="oss-h">Related OSS</h2>
         <p class="section-lede">
           Experimental AI runtime components for connecting
@@ -1211,11 +1560,11 @@
     </div>
   </section>
 
-  <!-- ============ 07 DIAGRAMS ============ -->
+  <!-- ============ 08 DIAGRAMS ============ -->
   <section class="research-section" id="diagrams" aria-labelledby="diagrams-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / Diagrams</div>
+        <div class="section-label">08 / Diagrams</div>
         <h2 id="diagrams-h">Architecture Archive</h2>
         <p class="section-lede">
           A conceptual archive of where the stack is heading — the
@@ -1293,7 +1642,7 @@
     </div>
   </section>
 
-  <!-- ============ 08 CLOSING ============ -->
+  <!-- ============ 09 CLOSING ============ -->
   <section class="research-section closing" id="closing" aria-labelledby="closing-h">
     <h2 id="closing-h" class="visually-hidden" style="position:absolute;left:-9999px;">Closing Statement</h2>
 
@@ -1344,7 +1693,7 @@
     <div class="closing-mark">Chinoba.org</div>
   </section>
 
-  <!-- ============ 09 RELATED RESEARCH ============ -->
+  <!-- ============ 10 RELATED RESEARCH ============ -->
   <section class="research-section" id="related" aria-labelledby="related-h">
     <div class="wrap">
       <div class="section-head">
