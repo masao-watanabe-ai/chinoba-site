@@ -140,6 +140,68 @@
       padding: 4px 0 6px;
     }
 
+    /* ---------- Fluctuation branching diagram (CSS-based, editable) ---------- */
+    .flux-diagram { margin-top: clamp(32px, 5vw, 48px); }
+    .flux-start {
+      position: relative;
+      text-align: center;
+      font-size: 14px;
+      color: var(--fg);
+      font-weight: 600;
+      padding: 10px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .flux-branches {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      position: relative;
+    }
+    .flux-branch {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .flux-branch .flux-tag {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+    .flux-branch .flux-when { font-size: 14px; color: var(--fg); font-weight: 600; line-height: 1.5; }
+    .flux-branch .flux-then { font-size: 13px; color: var(--fg-mute); line-height: 1.65; }
+    .flux-branch .flux-then::before { content: "→ "; color: var(--fg-faint); }
+    .flux-down {
+      text-align: center;
+      color: var(--fg-faint);
+      font-size: 13px;
+      padding: 8px 0;
+    }
+    .flux-trace {
+      border: 1px dashed var(--line-strong);
+      border-radius: 3px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: var(--fg-mute);
+      line-height: 1.7;
+    }
+    .flux-trace strong { color: var(--fg); }
+    .flux-note { margin-top: 12px; font-size: 12px; color: var(--fg-faint); line-height: 1.7; }
+    @media (max-width: 900px) {
+      .flux-branches { grid-template-columns: 1fr; }
+    }
+
     /* ---------- Page figures (reuse global .figure / .figure-frame) ---------- */
     /* Lead-in paragraph that introduces a figure — mirrors body prose */
     .figure-lede {
@@ -1184,6 +1246,98 @@
         </div>
       </div>
 
+      <div class="two-col" id="fluctuation" style="margin-top: clamp(48px, 6vw, 72px); scroll-margin-top: 80px;">
+        <div class="col-text">
+          <h3>Fluctuation: noise to suppress, or a sign of change?</h3>
+          <p>
+            Adapting does not mean eliminating every fluctuation. Where
+            quality and safety matter, variation <em>should</em> be held down:
+            sensor errors, duplicate inputs, obvious gaps, irrelevant
+            retrieval noise. But markets, customers, equipment, policies, and
+            people keep changing, and some variation is the first trace of a
+            changed premise. The design question is not “less fluctuation”
+            but which kind it is, and what the system does next.
+          </p>
+          <p>
+            The fluctuation may sit in the data (noise, anomaly, or a shift in
+            the environment), in the knowledge (a revised policy, conflicting
+            evidence, an applicable scope), or in the decision itself
+            (conflicting objectives, risk tolerance, who is responsible).
+            Folding all three into one “AI answer” hides what needs to
+            improve.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>What Decision Trace leaves for the next decision</h3>
+          <p>
+            Not every sign of change earns the same response. Within the
+            expected range, a decision continues. When a premise looks
+            changed, the evidence is checked and the decision may be
+            reconsidered. When evidence is missing or the matter lies outside
+            the system's authority, it waits for a person. Unknown is not a
+            pass: it is a state that narrows the scope of approval, escalates
+            to a human, asks for more evidence, or permits only reversible,
+            time-limited action.
+          </p>
+          <p>
+            Decision Trace keeps what was observed, which evidence was
+            accepted or excluded (via a Retrieval Receipt), who approved, and
+            what happened. That is how a correction or a rejection becomes
+            material for the next judgment instead of disappearing. This is
+            what holding a decision in the <em>awai</em> — the Japanese
+            “in-between” of proposal and responsibility, rule and exception —
+            looks like in practice.
+          </p>
+        </div>
+      </div>
+
+      <figure class="figure figure-wide figure-standard">
+        <div class="phil-structure flux-diagram" role="group"
+             aria-labelledby="flux-title" aria-describedby="flux-desc"
+             style="margin-top:0;">
+          <div class="phil-structure-label">Decision Diagram</div>
+          <h3 class="phil-structure-title" id="flux-title">After a fluctuation is observed</h3>
+          <p id="flux-desc" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+            A fluctuation is observed and its source is checked. Three
+            responses follow: within the expected range, continue the current
+            decision; a sign that a premise has changed, verify the evidence
+            and reconsider the decision if needed; insufficient evidence or
+            outside authority, hold and confirm with the responsible person.
+            In every case the evidence and outcome are recorded in Decision
+            Trace and used in the next observation and decision.
+          </p>
+          <div class="flux-start">Fluctuation observed — in data, knowledge, or decision</div>
+          <div class="flux-down" aria-hidden="true">↓ read its meaning ↓</div>
+          <ol class="flux-branches">
+            <li class="flux-branch">
+              <span class="flux-tag">A · Within range</span>
+              <span class="flux-when">Variation inside the expected range</span>
+              <span class="flux-then">Continue the current decision.</span>
+            </li>
+            <li class="flux-branch">
+              <span class="flux-tag">B · Premise may have changed</span>
+              <span class="flux-when">A sign that conditions or assumptions differ</span>
+              <span class="flux-then">Check the evidence; reconsider the decision if needed.</span>
+            </li>
+            <li class="flux-branch">
+              <span class="flux-tag">C · Cannot confirm</span>
+              <span class="flux-when">Evidence is missing, or the matter is outside authority</span>
+              <span class="flux-then">Hold, and confirm with the responsible person.</span>
+            </li>
+          </ol>
+          <div class="flux-down" aria-hidden="true">↓ ↓ ↓</div>
+          <div class="flux-trace">
+            <strong>Decision Trace</strong> — record the evidence, the decision, and the outcome.
+            The record feeds the next observation and the next decision. ↺
+          </div>
+          <p class="flux-note">
+            An illustration of the structure, not a uniform rule: thresholds,
+            evidence requirements, and authority are defined per domain.
+          </p>
+        </div>
+        <figcaption class="figure-caption">Fig. 15 — Responses to fluctuation: continue, reconsider, or hold</figcaption>
+      </figure>
+
       <p class="figure-lede">
         Three questions carry the philosophy into design. Can AI actually
         decide — hold purpose, create meaning, choose action — or only
@@ -1201,7 +1355,7 @@
                  alt="Can AI make decisions — AI can process information and generate answers, but can it have purpose, create meaning, and choose action? The question behind Human–AI Coordination"
                  loading="lazy">
           </a>
-          <figcaption class="figure-caption">Fig. 15 — Human–AI Coordination: can AI decide?</figcaption>
+          <figcaption class="figure-caption">Fig. 16 — Human–AI Coordination: can AI decide?</figcaption>
         </figure>
         <figure class="figure">
           <a class="figure-frame" href="/research/philosophy-of-ai/assets/20.png"
@@ -1210,7 +1364,7 @@
                  alt="Can we understand AI decisions — decisions that cannot be understood cannot lead to trust, and trust is the foundation of any relationship: the question behind Trust Infrastructure"
                  loading="lazy">
           </a>
-          <figcaption class="figure-caption">Fig. 16 — Trust: understanding comes first</figcaption>
+          <figcaption class="figure-caption">Fig. 17 — Trust: understanding comes first</figcaption>
         </figure>
         <figure class="figure">
           <a class="figure-frame" href="/research/philosophy-of-ai/assets/21.png"
@@ -1219,7 +1373,7 @@
                  alt="From explainability to traceability — it is not enough to explain a decision; why it was made, what information was used, how it was interpreted and executed, and what log remains: this is Decision Trace"
                  loading="lazy">
           </a>
-          <figcaption class="figure-caption">Fig. 17 — Decision Trace: from explaining to tracing</figcaption>
+          <figcaption class="figure-caption">Fig. 18 — Decision Trace: from explaining to tracing</figcaption>
         </figure>
       </div>
     </div>
@@ -1290,7 +1444,7 @@
                alt="Dependent origination and distributed AI design — dependent origination maps to relational intelligence; non-self to multi-agent roles without an omniscient center; emptiness to context graphs and meaning infrastructure; Indra's Net to verifiable references and minimal authority; fractals to governance across scales; an analogy for design, not a doctrine"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 18 — From Buddhist ideas to design principles</figcaption>
+        <figcaption class="figure-caption">Fig. 19 — From Buddhist ideas to design principles</figcaption>
       </figure>
 
       <div class="two-col" style="margin-top: clamp(48px, 6vw, 72px);">
@@ -1328,7 +1482,7 @@
                alt="Everything exists in relationship — meaning is not a fixed entity; it arises within situations and relationships, in mutual dependence and ceaseless flow"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 19 — Meaning arises in relationship, not in isolation</figcaption>
+        <figcaption class="figure-caption">Fig. 20 — Meaning arises in relationship, not in isolation</figcaption>
       </figure>
 
       <code class="quote" style="display:block;max-width:760px;margin:40px auto 0;padding:14px 18px;border-left:2px solid var(--line-strong);color:var(--fg);font-family:'Courier New',monospace;font-size:14px;background:rgba(255,255,255,0.015);">
@@ -1342,7 +1496,7 @@
     <div class="wrap">
       <div class="section-head">
         <div class="section-label">07 / Research Topics</div>
-        <h2 id="topics-h">Ten Essays Behind This Page</h2>
+        <h2 id="topics-h">Sixteen Essays Behind This Page</h2>
         <p class="section-lede">
           The page distills a body of working essays. Each one approaches
           the same question — where does intelligence live? — from a
@@ -1436,6 +1590,48 @@
           <p>A personal account: starting from knowledge management and the question “so what should we do?”, the Decision Trace Model led back to life, and from Schrödinger's “What is life?” to “What is intelligence?”</p>
           <span class="ja">Tracing decisions led us back to life itself.</span>
           <div class="topic-links"><a href="/research/decision-trace-model">Related research: Decision Trace Model →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">11</span>Distributed Intelligence · Coordination</div>
+          <h3>Distributed Intelligence</h3>
+          <p>No one in an organization holds the whole picture; sales, engineering, operations, executives, and AI each hold a part. Intelligence is not located in one place but distributed across the network, and made effective by how well the parts coordinate.</p>
+          <span class="ja">Not one excellent AI, but excellent relationships.</span>
+          <div class="topic-links"><a href="/research/emergent-distributed-intelligence">Related research: Emergent &amp; Distributed Intelligence →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">12</span>Zen · Questions</div>
+          <h3>Zen Kōans and AI That Does Not Answer at Once</h3>
+          <p>A kōan has no single correct answer; its value lies in unsettling the stance from which one answers. For decisions with real consequences, conflicting values, or incomplete data, AI should help examine assumptions, boundaries, and relationships — not only produce a conclusion. Routine work still deserves fast, accurate answers.</p>
+          <span class="ja">From a machine that answers to infrastructure that cultivates better questions.</span>
+          <div class="topic-links"><a href="#implications">See: Implications →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">13</span>Quantum analogy · Signal and Decision</div>
+          <h3>Quantum Mechanics, Transcendental Functions, and AI</h3>
+          <p>An interpretive analogy, not a claim of physics: large models generate continuous latent structure, while the real world needs discrete commitments. The design question is where the world gets discretized — Signal to Decision through Boundary, Human, and Trace, a kind of measurement apparatus for AI.</p>
+          <span class="ja">Where does meaning become a real-world decision?</span>
+          <div class="topic-links"><a href="#foundations">See: Foundations →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">14</span>Fluctuation · Adaptation</div>
+          <h3>Fluctuation in AI — Noise or a Sign of Change?</h3>
+          <p>Suppress variation that harms quality and safety; read the variation that signals a changed premise. Fluctuation appears in data, knowledge, and decision, and the response — continue, reconsider, or hold — is recorded in Decision Trace and a Retrieval Receipt for the next judgment.</p>
+          <span class="ja">Fluctuation is not the failure of order; it is a sign that the world is changing.</span>
+          <div class="topic-links"><a href="#fluctuation">See: Fluctuation →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">15</span>Ma · Human–AI Coordination</div>
+          <h3>The Space Between — Designing Ma for Human–AI Work</h3>
+          <p>Between an AI proposal and a person's responsibility lies an interval that is not a void. Automating it away is faster until an exception arrives. Chinoba AI designs it with Knowledge Flow, Decision Trace, and Trust Infrastructure — and treats “Unknown” as a state that changes the decision.</p>
+          <span class="ja">Make the in-between visible, rather than make it disappear.</span>
+          <div class="topic-links"><a href="#fluctuation">See: Fluctuation →</a></div>
+        </div>
+        <div class="essay">
+          <div class="kicker"><span class="topic-no">16</span>Aquinas · Common good</div>
+          <h3>Aquinas and the Intelligence Field</h3>
+          <p>Reading the <em>Summa Theologiae</em> as a prompt, not a blueprint: understanding, choosing ends, and living in community. An Intelligence Field does not define the good once and for all; it keeps evidence visible, objection possible, responsibility located, and mistakes correctable.</p>
+          <span class="ja">Infrastructure for continuing to judge what the good requires.</span>
+          <div class="topic-links"><a href="#implications">See: Implications →</a></div>
         </div>
       </div>
     </div>
@@ -1669,7 +1865,7 @@
              alt="What is intelligence — human, environment, AI, action, and learning revolve around decision; the Decision Trace Model records this cycle, and together they form the Intelligence Field"
              loading="lazy">
       </a>
-      <figcaption class="figure-caption">Fig. 20 — The Intelligence Field: all layers, one structure</figcaption>
+      <figcaption class="figure-caption">Fig. 21 — The Intelligence Field: all layers, one structure</figcaption>
     </figure>
 
     <blockquote>
