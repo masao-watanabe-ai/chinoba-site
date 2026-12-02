@@ -39,7 +39,7 @@
         "mainEntityOfPage": "https://chinoba.org/research/ai-coordination/",
         "image": "https://chinoba.org/research/ai-coordination/assets3/ai-coordination-og.png",
         "inLanguage": "en",
-        "dateModified": "2026-10-17",
+        "dateModified": "2026-12-02",
         "keywords": "AI Coordination, Multi-Agent Coordination, Enterprise AI Architecture, Decision Trace, Autonomy Control",
         "author": { "@type": "Person", "name": "Masao Watanabe" },
         "publisher": { "@type": "Organization", "name": "Chinoba", "url": "https://chinoba.org/" }
@@ -175,6 +175,57 @@
       color: var(--accent); font-weight: 600; letter-spacing: 1.5px;
       font-size: 11px; text-transform: uppercase; display: block; margin-bottom: 2px;
     }
+
+    /* Sub-blocks and handoff accept / return figure */
+    .sub-block { margin-top: clamp(48px, 6vw, 72px); }
+    .sub-block > h3 { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: var(--fg); letter-spacing: -0.2px; }
+    .hf-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 0.9fr);
+      align-items: stretch; margin-top: 24px;
+    }
+    .hf-stage {
+      border: 1px solid var(--line-strong); background: var(--bg-elev); border-radius: 6px;
+      padding: 14px 14px 16px; font-size: 13px; line-height: 1.6; color: var(--fg-mute);
+    }
+    .hf-stage .n { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+    .hf-stage b { display: block; margin: 4px 0 6px; font-size: 17px; color: var(--fg); font-weight: 600; }
+    .hf-stage.is-key { border-color: var(--accent); }
+    .hf-stage ol { margin: 6px 0 0; padding-left: 18px; }
+    .hf-stage li { margin-bottom: 4px; }
+    .hf-pass {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 8px; text-align: center; font-size: 12px; line-height: 1.45; color: var(--fg);
+    }
+    .hf-pass::after { content: "\2192"; margin-top: 6px; color: var(--accent); font-size: 22px; line-height: 1; }
+    .hf-pass small { display: block; margin-top: 4px; color: var(--fg-dim); font-size: 11.5px; }
+    .hf-return {
+      margin-top: 14px; padding: 12px 16px; border: 1px dashed var(--line-strong);
+      border-radius: 6px; font-size: 13px; line-height: 1.65; color: var(--fg-mute);
+    }
+    .hf-return > b { color: var(--fg); font-weight: 600; }
+    .hf-return ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .hf-return li { padding: 6px 0 6px 24px; text-indent: -24px; border-top: 1px solid var(--line); }
+    .hf-return li::before { content: "\21A9\00a0"; color: var(--accent); }
+    .hf-return li b { color: var(--fg); font-weight: 600; }
+    .hf-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.65; color: var(--fg-dim); }
+    .hf-note b { color: var(--fg-mute); font-weight: 600; }
+    @media (max-width: 1000px) {
+      .hf-flow { grid-template-columns: minmax(0, 1fr); }
+      .hf-pass { padding: 10px 0; }
+      .hf-pass::after { content: "\2193"; margin-top: 4px; }
+    }
+
+    /* Walk-through steps */
+    .walk { list-style: none; margin: 18px 0 0; padding: 0; border: 1px solid var(--line); }
+    .walk li {
+      display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 18px;
+      padding: 14px 18px; border-bottom: 1px solid var(--line);
+      font-size: 14px; line-height: 1.65; color: var(--fg-mute);
+    }
+    .walk li:last-child { border-bottom: 0; }
+    .walk li b { color: var(--fg); font-weight: 600; }
+    @media (max-width: 640px) { .walk li { grid-template-columns: 1fr; gap: 2px; } }
 
     /* Design checklist */
     .check-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(28px, 4vw, 44px); }
@@ -660,6 +711,76 @@ Agent Consensus ≠ Organizational Decision</code>
         </a>
         <figcaption class="figure-caption">Knowledge flow decides how much autonomy is safe; the decision trace makes the resulting decision accountable.</figcaption>
       </figure>
+
+      <div class="sub-block" id="handoff-return">
+        <h3>A handoff is accepted or returned, never just received</h3>
+        <p class="prose" style="margin-top:12px;">
+          A free-form summary says what was concluded. It rarely keeps
+          the conditions under which the conclusion holds, the exceptions,
+          and what is still open. So the packet works as a small working
+          state: the current claim, its evidence, the conditions and
+          exceptions that apply, the open items, the next check, and the
+          boundary where a person must decide. The receiver checks the
+          packet before it takes the task, and every failed check has a
+          named place to go back to.
+        </p>
+
+        <figure class="figure" style="margin:0;">
+          <div class="hf-flow" role="group" aria-labelledby="hf-cap" aria-describedby="hf-desc">
+            <div class="hf-stage">
+              <span class="n">1 · Sender</span>
+              <b>Current owner</b>
+              Stays the owner of record until the receiver accepts. Assembles the packet from the task ledger and the evidence pack.
+            </div>
+            <div class="hf-pass"><span>Handoff packet</span><small>task and version · claim + evidence · conditions and exceptions · open items · authority applied · next action</small></div>
+            <div class="hf-stage is-key">
+              <span class="n">2 · Receiver check</span>
+              <b>Four checks, before accepting</b>
+              <ol>
+                <li>Is the packet complete, with open items stated?</li>
+                <li>Is the task version still the one in the ledger?</li>
+                <li>Does the authority applied cover the next action?</li>
+                <li>Can the stated conditions be confirmed here?</li>
+              </ol>
+            </div>
+            <div class="hf-pass"><span>Accept</span><small>ledger records the new owner, the version, and the accepted scope</small></div>
+            <div class="hf-stage">
+              <span class="n">3 · Accepted</span>
+              <b>New owner</b>
+              Acts only inside the accepted scope. Anything outside it stays with the sender or goes to its authority holder.
+            </div>
+          </div>
+
+          <div class="hf-return" id="hf-desc">
+            <b>Return paths (dashed outline, ↩ marks). Each return carries the reason, the check that failed, and the condition that was not met:</b>
+            <ul>
+              <li><b>Evidence missing or conditions unconfirmable →</b> the producing agent, to supply it; the receiver does not fill the gap by inference.</li>
+              <li><b>Version differs from the ledger, or a duplicate is suspected →</b> the Orchestrator, which re-reads the ledger and holds the task until the state is settled.</li>
+              <li><b>Next action is outside the authority applied →</b> the authority holder (a named person where the boundary reserves the decision), not the sender.</li>
+              <li><b>Cannot be settled by any of the above →</b> the accountable owner named in the task contract.</li>
+            </ul>
+          </div>
+          <p class="hf-note"><b>Partial acceptance.</b> A receiver may accept the part it can do and return the rest, as long as the ledger records which part moved.</p>
+          <figcaption class="figure-caption" id="hf-cap">Handoff acceptance: what passes (solid arrows), what the receiver checks, and where work returns (dashed). Design proposal.</figcaption>
+        </figure>
+
+        <p class="prose" style="margin-top:clamp(24px,3vw,32px);">
+          The four roles that hand work to each other, and the return
+          paths between them, are laid out in
+          <a href="/research/runtime-society/#role-separation">Runtime Society</a>.
+          The check made right before an action runs is in
+          <a href="/research/trust-infrastructure/#pre-execution">Trust Infrastructure</a>.
+        </p>
+
+        <h3 style="margin:clamp(32px,4vw,44px) 0 0; font-size:19px; font-weight:600; color:var(--fg);">Walk-through: an equipment anomaly (design example)</h3>
+        <ol class="walk">
+          <li><b>Handed over</b><span>A Detection agent passes a Maintenance planning agent the working hypothesis “vibration is consistent with wear in a specific bearing,” with inspection records, the sensor time series, and approved procedure v3. The conditions: equipment model A and a stated temperature range. The exceptions: abnormal noise or a rapid temperature rise means no automatic decision. Open item: recent lubrication history. Boundary: replacement needs the maintenance manager.</span></li>
+          <li><b>Problem found</b><span>At the receiver check, the planner sees that the lubrication history is missing and that a replacement order is outside the authority applied.</span></li>
+          <li><b>Handled</b><span>It accepts only the next check, a lubrication-history lookup and a visual inspection, and returns the replacement decision to the maintenance manager as an unresolved decision. The ledger records which part moved.</span></li>
+          <li><b>Decided</b><span>The maintenance manager decides on replacement once the inspection result is attached. The trace keeps what was handed over, what was returned, and who decided.</span></li>
+        </ol>
+        <p class="hf-note"><b>Status.</b> An illustration built from the equipment-anomaly example in Chinoba’s writing on agent working memory. It is a design example, not a deployment result.</p>
+      </div>
     </div>
   </section>
 
@@ -791,6 +912,102 @@ Agent Consensus ≠ Organizational Decision</code>
         </a>
         <figcaption class="figure-caption">Pre-execution checks and post-execution recovery are complementary — one prevents what it can foresee, the other contains what it cannot.</figcaption>
       </figure>
+
+      <div class="sub-block" id="parallel-work">
+        <h3>Parallel work: which result is adopted</h3>
+        <p class="prose" style="margin-top:12px;">
+          When several agents touch one task, the ledger decides what
+          counts, not arrival order. A result is a candidate until the
+          task owner adopts it against the task version it was built on.
+          Conflicts between candidates are settled by the rules in the
+          architecture table; the cases below are the ones that arrive
+          after the plan has already moved.
+        </p>
+        <div class="table-wrap" style="margin-top:20px;">
+          <table class="matrix">
+            <thead>
+              <tr><th scope="col">Situation</th><th scope="col">Who decides</th><th scope="col">Handling</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Two agents on the same task</th>
+                <td data-label="Who decides">Task owner in the ledger</td>
+                <td data-label="Handling">One owner; others’ output is a candidate. An ownership claim has an expiry, so a long reasoning step does not block the task indefinitely.</td>
+              </tr>
+              <tr>
+                <th scope="row">A result arrives late</th>
+                <td data-label="Who decides">Task owner</td>
+                <td data-label="Handling">Compared with the version it was based on. If the task has moved, it is held as a candidate, not merged silently.</td>
+              </tr>
+              <tr>
+                <th scope="row">The plan changed after work began</th>
+                <td data-label="Who decides">Orchestrator, then the task owner</td>
+                <td data-label="Handling">Check the work against current evidence and approved rules: <em>continue</em> if still consistent, <em>revise</em> from the affected step, or <em>withdraw</em> if a foundational assumption fails.</td>
+              </tr>
+              <tr>
+                <th scope="row">An agent proposes a new task</th>
+                <td data-label="Who decides">Orchestrator</td>
+                <td data-label="Handling">Registered in the ledger with an owner and a contract before it runs, so generated work cannot multiply unseen.</td>
+              </tr>
+              <tr>
+                <th scope="row">Verifiers disagree, or the verifier is in doubt</th>
+                <td data-label="Who decides">Accountable human owner</td>
+                <td data-label="Handling">Not a majority vote. A verifier’s own reliability is checked by a different check, and unresolved disagreement goes to a person.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Design proposal. The reasoning (continue / revise / withdraw; new tasks needing registration; who checks the checker) follows Chinoba’s writing on coordination failures and long-horizon planning; the ledger rules are this page’s design.</p>
+      </div>
+
+      <div class="sub-block" id="hold-resume">
+        <h3>Hold, return, resume</h3>
+        <p class="prose" style="margin-top:12px;">
+          Stopping is a state with an owner and a way out. Hold the work,
+          write down why, and name the condition that releases it.
+          Resuming is a new decision, not an automatic retry.
+        </p>
+        <div class="table-wrap" style="margin-top:20px;">
+          <table class="matrix">
+            <thead>
+              <tr><th scope="col">Trigger</th><th scope="col">Who holds</th><th scope="col">Recorded</th><th scope="col">Resume when</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Evidence is insufficient</th>
+                <td data-label="Who holds">Receiver, or the Verifier</td>
+                <td data-label="Recorded">The claim, the missing evidence, and who must supply it</td>
+                <td data-label="Resume when">The evidence is added and independently re-verified</td>
+              </tr>
+              <tr>
+                <th scope="row">State does not match the ledger</th>
+                <td data-label="Who holds">Orchestrator</td>
+                <td data-label="Recorded">Both versions and which handoff diverged</td>
+                <td data-label="Resume when">The ledger is reconciled and the plan is re-checked against it</td>
+              </tr>
+              <tr>
+                <th scope="row">Action is outside authority</th>
+                <td data-label="Who holds">Executor refuses; authority holder decides</td>
+                <td data-label="Recorded">The action, the authority applied, and the gap</td>
+                <td data-label="Resume when">A new bound approval covers the action, or the action is dropped</td>
+              </tr>
+              <tr>
+                <th scope="row">Duplicate execution is suspected</th>
+                <td data-label="Who holds">Orchestrator</td>
+                <td data-label="Recorded">The idempotency key and the unknown outcome</td>
+                <td data-label="Resume when">A state inquiry confirms what happened. The action is never re-run on a guess.</td>
+              </tr>
+              <tr>
+                <th scope="row">An agent’s output is degrading</th>
+                <td data-label="Who holds">Circuit breaker, then the accountable owner</td>
+                <td data-label="Recorded">The signals and the tasks that relied on it</td>
+                <td data-label="Resume when">Trust is re-assessed for the task, an alternative agent takes over, or a person verifies</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Design proposal. For what the pre-execution check refuses, see <a href="/research/trust-infrastructure/#pre-execution">Act, Ask, or Stop</a>; for approvals that expire when anything changes, <a href="/research/trust-infrastructure/#approval-binding">Approval Binding</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -1095,6 +1312,8 @@ Agent Consensus ≠ Organizational Decision</code>
           <label><input type="checkbox"><span>Task contracts state goal, scope, done-criteria, deadline, and escalation path.</span></label>
           <label><input type="checkbox"><span>Shared memory has provenance, expiry, and scoped, validated writes.</span></label>
           <label><input type="checkbox"><span>Redelegation is blocked unless the contract explicitly allows it.</span></label>
+          <label><input type="checkbox"><span>The receiver <b>checks before accepting</b>, and every failed check has a named place to return to, with the reason attached.</span></label>
+          <label><input type="checkbox"><span>Late or parallel results are compared with the task version they were built on, not merged by arrival order.</span></label>
         </fieldset>
 
         <fieldset class="check-group">
@@ -1111,6 +1330,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <label><input type="checkbox"><span>Timeouts lead to state inquiry, not blind retry; idempotency keys and a task ledger prevent duplicates.</span></label>
           <label><input type="checkbox"><span>Irreversible actions sit behind pre-commit gates; reversible ones have rollback or compensation.</span></label>
           <label><input type="checkbox"><span>Each task has step, time, and cost budgets and a circuit breaker.</span></label>
+          <label><input type="checkbox"><span>Every hold records why it was held, who holds it, and the condition that resumes it.</span></label>
         </fieldset>
 
         <fieldset class="check-group" style="grid-column: 1 / -1;">
@@ -1120,7 +1340,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <label><input type="checkbox"><span>You have tested it: a past incident can be reconstructed from the trace alone.</span></label>
         </fieldset>
       </form>
-      <p class="check-tally" id="check-tally" aria-live="polite"><output id="check-count">0</output> of <span id="check-total">19</span> checked. Selections stay in your browser and are not saved.</p>
+      <p class="check-tally" id="check-tally" aria-live="polite"><output id="check-count">0</output> of <span id="check-total">22</span> checked. Selections stay in your browser and are not saved.</p>
     </div>
   </section>
 
