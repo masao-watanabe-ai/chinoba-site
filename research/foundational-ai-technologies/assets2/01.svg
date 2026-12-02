@@ -67,11 +67,11 @@
 <text x="142" y="594">exceeds the limit → human approval.</text>
 <text x="142" y="650">Value uncertain, risk contained → small,</text>
 <text x="142" y="672">time-capped, reversible test.</text>
-<text x="142" y="716">Any condition Unknown → hold and verify.</text>
-<text x="142" y="738">Unknown is never counted as Pass.</text>
-<text x="142" y="760">Return to step 3 when evidence arrives.</text>
-<text x="142" y="794">Any condition Fails → reject or stop.</text>
-<text x="142" y="816">Return to step 2 for another candidate.</text>
+<text x="142" y="719">Any condition Unknown → hold and verify.</text>
+<text x="142" y="740">Unknown is never counted as Pass.</text>
+<text x="142" y="761">Return to step 3 when evidence arrives.</text>
+<text x="142" y="805">Any condition Fails → reject or stop.</text>
+<text x="142" y="827">Return to step 2 for another candidate.</text>
 </g>
 
 <!-- return loop (dashed) -->
