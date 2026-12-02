@@ -323,6 +323,96 @@
     @media (max-width: 520px) {
       .topbar { flex-wrap: wrap; gap: 8px 16px; }
     }
+
+    /* ---------- Branch and time diagrams (HTML/CSS, editable) ---------- */
+    .dtm-diagram {
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: clamp(20px, 3vw, 32px);
+      background: var(--bg-elev);
+    }
+    .dtm-diagram .dd-label {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+      margin-bottom: 6px;
+    }
+    .dtm-diagram .dd-title { font-size: 18px; font-weight: 600; color: var(--fg); margin: 0 0 18px; }
+    .dd-node {
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--fg);
+      line-height: 1.6;
+      text-align: center;
+    }
+    .dd-node strong { font-weight: 600; }
+    .dd-node small { display: block; color: var(--fg-mute); font-size: 12.5px; margin-top: 2px; }
+    .dd-node.is-check { border-style: dashed; }
+    .dd-arrow { text-align: center; color: var(--fg-faint); font-size: 13px; padding: 8px 0; }
+    .dd-branches {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .dd-branch {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.015);
+      min-width: 0;
+    }
+    .dd-branch .dd-tag {
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .dd-branch .dd-name { font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.4; }
+    .dd-branch .dd-runs { font-size: 12.5px; color: var(--fg); line-height: 1.55; }
+    .dd-branch .dd-keeps { font-size: 12.5px; color: var(--fg-mute); line-height: 1.65; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 2px; }
+    .dd-branch .dd-keeps b { display: block; font-weight: 600; color: var(--fg-dim); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+    .dd-note { margin: 14px 0 0; font-size: 12.5px; color: var(--fg-dim); line-height: 1.7; }
+    .dd-sr { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    .dd-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .dd-step {
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--fg-mute);
+      line-height: 1.7;
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .dd-step .dd-tag { font-family: "Courier New", monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px; }
+    .dd-step .dd-name { display: block; font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 6px; }
+    .dd-step code { font-size: 12px; }
+    .dd-reviews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .dd-review {
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      padding: 14px;
+      font-size: 13px;
+      color: var(--fg-mute);
+      line-height: 1.7;
+    }
+    .dd-review .dd-name { display: block; font-size: 14px; font-weight: 600; color: var(--fg); margin-bottom: 4px; }
+    .dd-review.is-now { border-style: dashed; }
+    @media (max-width: 1100px) { .dd-branches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) {
+      .dd-branches, .dd-timeline, .dd-reviews { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 
@@ -377,6 +467,7 @@
       <li><a href="#definition">Definition</a></li>
       <li><a href="#structure">Structure</a></li>
       <li><a href="#lifecycle">Lifecycle</a></li>
+      <li><a href="#paths">Branches</a></li>
       <li><a href="#use-cases">Use cases</a></li>
       <li><a href="#implementation">Implementation</a></li>
       <li><a href="#principles">Anti-patterns</a></li>
@@ -571,6 +662,15 @@
             add Context before the decision, and Execution and Outcome
             after it.
           </p>
+          <p>
+            Read “Decision” here as a decision <em>candidate</em>: the
+            option the decision layer forms from the signal and its
+            rules. It becomes an approved decision only after the Boundary
+            and the Human Gate, and an approved decision is not yet an
+            executed action. The
+            <a href="#paths">Branches</a> section shows what the trace
+            keeps when a candidate does not run.
+          </p>
 
           <h3>AI generates signals; decisions are designed</h3>
           <p>
@@ -708,6 +808,22 @@
           <p><strong>Why</strong> History cannot be quietly rewritten, it can be replayed, and improvements are recorded as new traces.</p>
         </div>
       </div>
+      <div class="note-box">
+        <div class="note-label">Reading the ledger in layers</div>
+        <p>
+          <strong>Keep what was observed, what was decided, and what
+          happened apart.</strong> A Chinoba article on enterprise traces
+          groups records into six layers: Reality (Event, Context),
+          Evidence (the sources relied on), Decision (selected, approved,
+          deferred, or rejected), Action (Execution), Outcome, and Learning
+          (review and revisions). “Vibration exceeded the level” is a fact;
+          “stop the equipment” is a decision; “the stop command was sent” is
+          an action. The same article records decision points, the places
+          where options exist and the choice changes responsibility, cost,
+          risk, or safety, not every operation.
+        </p>
+      </div>
+
       <h3 class="subhead">The five primitives behind the nine elements</h3>
       <p class="subhead-lede">
         The model was first described with five primitives. They are the
@@ -843,11 +959,242 @@
     </div>
   </section>
 
-  <!-- ============ 05 USE CASES ============ -->
+  <!-- ============ 05 BRANCHES ============ -->
+  <section class="research-section" id="paths" aria-labelledby="paths-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">05 / Branches</div>
+        <h2 id="paths-h">When a Decision Does Not Simply Run</h2>
+        <p class="section-lede">
+          A candidate can be approved, approved with conditions, sent back for
+          evidence, held, or stopped. Only the first two may execute, and a
+          trace that records only executed decisions loses the cases that
+          matter most.
+        </p>
+      </div>
+
+      <h3 class="subhead" style="margin-top: 0;">Four things that are easy to merge</h3>
+      <p class="subhead-lede">
+        “The AI decided” can mean any of these. Keeping them as separate
+        records is what lets you say who decided what, and who executed what.
+      </p>
+      <div class="concept-grid cols-4">
+        <div class="concept">
+          <div class="idx">01</div>
+          <h3 class="concept-title">Proposed candidate</h3>
+          <p><strong>Records</strong> The option, the reason, the evidence and rule version it rests on, and the alternatives not chosen.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">02</div>
+          <h3 class="concept-title">Approved decision</h3>
+          <p><strong>Records</strong> Who approved, under what authority, with what conditions or revisions. It may differ from the candidate.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">03</div>
+          <h3 class="concept-title">Executed action</h3>
+          <p><strong>Records</strong> What actually ran, by which tool or person, and whether it stayed within the approved scope.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">04</div>
+          <h3 class="concept-title">Observed outcome</h3>
+          <p><strong>Records</strong> What happened afterwards, compared with what was expected. A path that did not run has no observed outcome.</p>
+        </div>
+      </div>
+
+      <figure class="figure figure-wide figure-main" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="dtm-diagram" role="group" aria-labelledby="br-title" aria-describedby="br-desc">
+          <div class="dd-label">Decision Diagram</div>
+          <h3 class="dd-title" id="br-title">One candidate, five paths, one trace</h3>
+          <p class="dd-sr" id="br-desc">
+            A decision candidate is checked against evidence, the rule
+            version, and authority. Five outcomes follow. Approve: it
+            executes as approved. Approve with conditions: it executes only
+            within the stated conditions. Needs more evidence: it does not
+            execute and is returned with what is missing. Hold: it does not
+            execute and waits for a stated re-evaluation condition. Stop: it
+            does not execute, and the boundary or rejection reason is kept.
+            Every path writes to the same trace, including the paths that do
+            not execute.
+          </p>
+          <div class="dd-node"><strong>Decision candidate</strong><small>proposed by AI, a rule, or a person</small></div>
+          <div class="dd-arrow" aria-hidden="true">↓</div>
+          <div class="dd-node is-check"><strong>Check</strong><small>evidence · rule and policy version · authority · what is still unknown</small></div>
+          <div class="dd-arrow" aria-hidden="true">↓</div>
+          <ol class="dd-branches">
+            <li class="dd-branch">
+              <span class="dd-tag">A · Approve</span>
+              <span class="dd-name">Approved as proposed</span>
+              <span class="dd-runs"><strong>Runs:</strong> yes, as approved.</span>
+              <span class="dd-keeps"><b>Trace keeps</b>Approver and authority, the evidence and rule versions, what was approved (for example by hash), the execution result, the outcome.</span>
+            </li>
+            <li class="dd-branch">
+              <span class="dd-tag">B · Conditional</span>
+              <span class="dd-name">Approved with conditions</span>
+              <span class="dd-runs"><strong>Runs:</strong> only within the conditions.</span>
+              <span class="dd-keeps"><b>Trace keeps</b>The conditions and narrowed scope, who set them, what remains open, and the trigger to review them.</span>
+            </li>
+            <li class="dd-branch">
+              <span class="dd-tag">C · Ask</span>
+              <span class="dd-name">Needs more evidence</span>
+              <span class="dd-runs"><strong>Runs:</strong> no, returned.</span>
+              <span class="dd-keeps"><b>Trace keeps</b>What could not be confirmed, who was asked, and the revised resubmission under the same trace.</span>
+            </li>
+            <li class="dd-branch">
+              <span class="dd-tag">D · Hold</span>
+              <span class="dd-name">Deferred</span>
+              <span class="dd-runs"><strong>Runs:</strong> no, for now.</span>
+              <span class="dd-keeps"><b>Trace keeps</b>The reason, the owner, and the condition or date that reopens the decision.</span>
+            </li>
+            <li class="dd-branch">
+              <span class="dd-tag">E · Stop</span>
+              <span class="dd-name">Blocked or rejected</span>
+              <span class="dd-runs"><strong>Runs:</strong> no.</span>
+              <span class="dd-keeps"><b>Trace keeps</b>Which boundary or blocker applied, who rejected and why, and the alternatives that were rejected.</span>
+            </li>
+          </ol>
+          <div class="dd-arrow" aria-hidden="true">↓ ↓ ↓ ↓ ↓</div>
+          <div class="dd-node"><strong>Same Decision Trace</strong><small>every path is appended, executed or not · outcomes attach only where something ran</small></div>
+          <p class="dd-note">
+            An illustration of the structure, not a uniform rule. Which paths
+            exist, and which conditions send a case down each, is defined per
+            domain and authority.
+          </p>
+        </div>
+        <figcaption class="figure-caption">Fig. 05 — A candidate is approved, conditioned, returned, held, or stopped, and the trace keeps each path.</figcaption>
+      </figure>
+
+      <div class="two-col" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="col-text">
+          <h3>When a person is brought in</h3>
+          <p>
+            The articles behind this page tie the Human Gate to the
+            business, not to model confidence. It opens when:
+          </p>
+          <ul>
+            <li><strong>Policy requires it.</strong> Pricing, credit, and contract exceptions go to the business, finance, or legal owner named for them, and approvals can be required in sequence.</li>
+            <li><strong>Risk or impact is high.</strong> Permission changes, refunds, contract changes, continued operation past a threshold, shutdown or restart, quality acceptance, and part substitution are routed to an approver or specialist.</li>
+            <li><strong>Authority is missing.</strong> A requester can submit or revise a plan but cannot approve it, and a final permit cannot issue without the earlier approvals.</li>
+            <li><strong>Something is unknown.</strong> Missing access, logs that did not arrive, or outdated evidence are not a pass. They narrow the scope of approval, escalate, ask for more evidence, or allow only reversible, time-limited action.</li>
+          </ul>
+        </div>
+        <div class="col-text">
+          <h3>Not every decision needs the same weight</h3>
+          <p>
+            A heavy approval flow on every operation stops the work, and
+            leaving high-risk work to the AI invites incidents. Scale the
+            control, and the density of the trace, to the impact.
+          </p>
+          <ul>
+            <li><strong>Low risk</strong> (summaries, tagging, drafts): execute, and record the result. The input event, rule, and result may be enough.</li>
+            <li><strong>Medium risk</strong> (customer replies, campaign candidates): an AI proposal plus human review.</li>
+            <li><strong>High risk</strong> (permissions, refunds, contracts, individual evaluations): evidence presented, multiple approvals, and fuller trace: alternatives, reconsideration conditions, evidence versions, correction history.</li>
+            <li><strong>Prohibited or exceptional</strong> (legal violations, sending confidential data out): stop at once by rule, and record the event.</li>
+          </ul>
+        </div>
+      </div>
+
+      <article class="usecase" aria-labelledby="uc4-h" style="margin-top: clamp(40px, 5vw, 56px);">
+        <div class="usecase-head">
+          <div class="kicker">Sales · Conditional approval</div>
+          <h3 id="uc4-h">A discount request that cannot be approved as asked</h3>
+          <p>A proposal asks for a 28% discount, payment 90 days after acceptance, complimentary implementation support, and an SLA exception. Projected gross margin is 49.7%, below the 55% threshold. Expansion to more sites is possible, not certain.</p>
+        </div>
+        <div class="usecase-grid">
+          <div class="usecase-col">
+            <h4>What is proposed</h4>
+            <ul>
+              <li>Three structures are compared: A, keep the request; B, conditional approval; C, move toward standard terms.</li>
+              <li>The AI recommends B: first-year discount 22% with a phased return to standard pricing, 60-day payment, paid implementation support, and the SLA exception split out for legal review.</li>
+              <li>Established rules, evidence-based estimates, and hypotheses (such as expansion) are shown separately.</li>
+            </ul>
+          </div>
+          <div class="usecase-col is-trace">
+            <h4>Who confirms what</h4>
+            <ul>
+              <li>Business owner: discount and strategic exceptions. Finance: payment terms and credit. Legal: the SLA exception.</li>
+              <li>The requester can revise and resubmit, but cannot approve. Approval outside a role’s authority is blocked, and requests go in the required order.</li>
+              <li>Confirming the customer’s intent to expand becomes a condition of approval, not an assumed fact.</li>
+            </ul>
+          </div>
+          <div class="usecase-col">
+            <h4>What the trace holds</h4>
+            <ul>
+              <li>The candidate, the revisions, each approval with its authority, and the open condition.</li>
+              <li>The outcome after execution: collection, first-year gross profit, and expansion, compared with what was expected.</li>
+              <li>A and C did not run. Their figures are model estimates from the time, kept apart from observed results so the record does not read as “the AI was right.”</li>
+            </ul>
+          </div>
+        </div>
+        <div class="usecase-source">Source: the Asterion Deal Desk demo article. The customer, figures, and roles belong to a fictional scenario and are not real deal guidance.</div>
+      </article>
+
+      <h3 class="subhead" id="evidence-time" style="scroll-margin-top: 80px;">When evidence is corrected after the decision</h3>
+      <p class="subhead-lede">
+        Evidence is later corrected, expires, or is replaced. The earlier
+        decision is not edited. The trace answers two different questions,
+        and keeping them apart prevents hindsight from rewriting the record.
+      </p>
+
+      <figure class="figure figure-wide figure-main">
+        <div class="dtm-diagram" role="group" aria-labelledby="ev-title" aria-describedby="ev-desc">
+          <div class="dd-label">Timeline</div>
+          <h3 class="dd-title" id="ev-title">Looking back is not the same as re-evaluating</h3>
+          <p class="dd-sr" id="ev-desc">
+            Three moments in time order. First, the decision is made with a
+            specific evidence version and rule version, and both are kept in
+            the trace. Second, the evidence is later corrected or replaced; a
+            new record is appended and linked, and the original trace is not
+            changed. Third, the trace is used in one of two ways. A look-back
+            review asks whether the decision was reasonable given what was
+            known then, using the saved snapshot. A re-evaluation asks whether
+            the decision still holds under the current evidence, and any new
+            decision is a new trace linked to the old one.
+          </p>
+          <ol class="dd-timeline">
+            <li class="dd-step">
+              <span class="dd-tag">1 · At decision time</span>
+              <span class="dd-name">Decision made, snapshot kept</span>
+              The trace holds the evidence reference and version (for example <code>procedure v4.2</code>), the rule and policy version, the approver and conditions, and what was still unknown.
+            </li>
+            <li class="dd-step">
+              <span class="dd-tag">2 · Later</span>
+              <span class="dd-name">Evidence corrected or replaced</span>
+              A new record is appended and linked to the evidence it supersedes (for example <code>v4.3</code>), with who changed it, when, and why. The original trace is not edited.
+            </li>
+            <li class="dd-step">
+              <span class="dd-tag">3 · Afterwards</span>
+              <span class="dd-name">Find what is affected</span>
+              The decisions that relied on the old version can be looked up through the evidence reference and queued for the review below.
+            </li>
+          </ol>
+          <div class="dd-arrow" aria-hidden="true">↓ two different questions ↓</div>
+          <div class="dd-reviews">
+            <div class="dd-review">
+              <span class="dd-name">Look back: as of then</span>
+              Was the decision reasonable with the evidence, rules, and authority available at the time? Uses the saved snapshot. It judges the decision process, including what was missing then.
+            </div>
+            <div class="dd-review is-now">
+              <span class="dd-name">Re-evaluate: as of now</span>
+              Would the decision still hold under the corrected evidence and current rules? Replays the case. If the answer changes, a new candidate and a new trace are linked to the old one, and a running action may need review.
+            </div>
+          </div>
+          <p class="dd-note">
+            Design guidance drawn from the Trust Infrastructure and Decision
+            Trace articles (source versions, a <code>superseded</code> state,
+            an append-only correction policy). It is not a specified feature
+            of the DTM guides.
+          </p>
+        </div>
+        <figcaption class="figure-caption">Fig. 06 — A correction is appended and linked. The question asked of the trace decides whether it is read as of then or as of now.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 06 USE CASES ============ -->
   <section class="research-section" id="use-cases" aria-labelledby="use-cases-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">05 / Use Cases</div>
+        <div class="section-label">06 / Use Cases</div>
         <h2 id="use-cases-h">Three Decisions, Traced</h2>
         <p class="section-lede">
           Each case comes from the guides and articles behind this page.
@@ -981,7 +1328,7 @@
   <section class="research-section" id="implementation" aria-labelledby="implementation-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / Implementation</div>
+        <div class="section-label">07 / Implementation</div>
         <h2 id="implementation-h">Implementation Guide</h2>
         <p class="section-lede">
           Start with the smallest trace that can answer an auditor’s
@@ -1112,6 +1459,30 @@
         </div>
       </div>
 
+      <h3 class="subhead" id="fabric" style="scroll-margin-top: 80px;">Built in, or attached</h3>
+      <p class="subhead-lede">
+        Two ways to get a trace, from the Chinoba article on a Decision Trace
+        Fabric. They are meant to share one specification, not become two
+        mechanisms. This is a design proposal, not a shipped component.
+      </p>
+      <div class="concept-grid cols-3">
+        <div class="concept">
+          <div class="idx">New solutions</div>
+          <h3 class="concept-title">Built-in Trace</h3>
+          <p>Emit the trace from the application itself: open it with the question and scope, add evidence, record the proposal, the approval, the action, and the outcome. The trace is part of the business flow, not a log added later.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">Existing systems</div>
+          <h3 class="concept-title">Attached Trace</h3>
+          <p>Leave ERP, MES, CRM, and workflow tools as they are. An adapter outside them captures events (by API or webhook, change data capture, or messages) and maps fields such as an alarm, an approver, or a hold flag onto trace elements. Rationale, alternatives, and re-evaluation conditions are added through an approval screen or an AI-drafted record that a person confirms.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">Shared by both</div>
+          <h3 class="concept-title">References and a trust envelope</h3>
+          <p>Keep references to source documents (ID, version, hash, time of use) rather than copies. Attach who recorded each entry, under which authority, policy, and model version, with a content hash and an append-only correction policy. Standard states such as proposed, approved, executed, reviewed, and superseded let different systems join one trace.</p>
+        </div>
+      </div>
+
       <h3 class="subhead">Start where a wrong decision is hardest to undo</h3>
       <p class="subhead-lede">
         Most organizations already hold pieces of this: quality events,
@@ -1156,7 +1527,7 @@
                alt="Applicable system architecture: external data sources and systems feed an interaction layer, then the DTM Runtime (decision-runtime-core), which contains signal integration, risk and context analysis, boundary management, knowledge reference, decision logic, and a human gate, and writes to a Decision Trace ledger with hash chain. The runtime connects to execution systems and to people such as engineers, QA, safety owners, executives, and auditors, with learning feeding back into organizational memory."
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 05 — Applicable System Architecture (DTM and external systems, users)</figcaption>
+        <figcaption class="figure-caption">Fig. 07 — Applicable System Architecture (DTM and external systems, users)</figcaption>
       </figure>
 
       <div class="oss-block" style="margin-top: clamp(40px, 5vw, 56px);">
@@ -1167,7 +1538,7 @@
                  alt="Currently open-source modules. decision-runtime-core sits at the center as the decision kernel. Around it: interaction-core-v2, decision-trace-model-v2, decision-trace-ledger-core-k2, dtm-view-core-v2, multi-agent-orchestrator-core-v2, and decision-trace-gnn-core-v2. The end-to-end flow is Interaction, Signal, Runtime, Boundary, Human Gate, Execution, Ledger."
                  loading="lazy">
           </a>
-          <figcaption class="figure-caption">Fig. 06 — OSS Module Map</figcaption>
+          <figcaption class="figure-caption">Fig. 08 — OSS Module Map</figcaption>
         </figure>
 
         <div class="oss-meta">
@@ -1200,10 +1571,10 @@
   <section class="research-section" id="principles" aria-labelledby="principles-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / Design Principles</div>
+        <div class="section-label">08 / Design Principles</div>
         <h2 id="principles-h">Principles and Anti-Patterns</h2>
         <p class="section-lede">
-          Four principles from the guides, and seven failure patterns to
+          Four principles from the guides, and nine failure patterns to
           design against, each with a short fix.
         </p>
       </div>
@@ -1270,6 +1641,16 @@
               <td>Make the decision the unit of storage. Index traces by case and retrieve past decisions alongside documents.</td>
             </tr>
             <tr>
+              <th scope="row">Only executed decisions are recorded</th>
+              <td>Returns, holds, and stops vanish. The trace cannot show why a case did not run, or which unknowns narrowed an approval.</td>
+              <td>Write every path to the trace, executed or not: conditions, what was missing, the reopening condition, the blocker. Attach outcomes only where something ran.</td>
+            </tr>
+            <tr>
+              <th scope="row">Corrections overwrite the record</th>
+              <td>When evidence is corrected, the earlier decision is rewritten to look consistent, and the reason it once seemed right is lost.</td>
+              <td>Append a linked, superseding record with who, when, and why. Review as of then to judge the decision, and re-evaluate as of now to decide what to do next.</td>
+            </tr>
+            <tr>
               <th scope="row">Safety by instruction</th>
               <td>“Stop if dangerous” in a prompt is not enforced. An agent generates the action that seems right at the moment.</td>
               <td>Enforce stops at the boundary: hard stop, soft stop to a human, or redirect. The agent does not stop; the decision does.</td>
@@ -1284,7 +1665,7 @@
   <section class="research-section" id="connected" aria-labelledby="connected-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">08 / Connected Research</div>
+        <div class="section-label">09 / Connected Research</div>
         <h2 id="connected-h">Where the Trace Connects</h2>
         <p class="section-lede">
           A trace is one layer of a larger inquiry. These Chinoba pages
@@ -1338,7 +1719,7 @@
   <section class="research-section" id="essays" aria-labelledby="essays-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">09 / Related Essays</div>
+        <div class="section-label">10 / Related Essays</div>
         <h2 id="essays-h">Reading Around DTM</h2>
         <p class="section-lede">
           Essays that surround and extend the model — written in
@@ -1377,11 +1758,29 @@
           <p>A structural overview of the Decision Trace Model architecture, including Runtime, Boundary, Human Gate, Trace, Coordination, and organizational decision flow.</p>
           <div class="essay-meta is-available">Available Now</div>
         </a>
+        <a class="essay" href="#fabric">
+          <div class="kicker">Architecture · On this page</div>
+          <h3>Decision Trace Fabric: Built-in and Attached Trace</h3>
+          <p>How new AI solutions and existing ERP, MES, and workflow systems can share one trace specification: identity, evidence references, a trust envelope, and common states.</p>
+          <div class="essay-meta is-available">See the implementation guide</div>
+        </a>
         <div class="essay is-static">
           <div class="kicker">Memory</div>
           <h3>Decision Trace as Runtime Memory</h3>
-          <p>How traces become the substrate for coordinated decisions across agents and humans.</p>
+          <p>How traces, including outcomes and the paths that did not run, become the substrate for coordinated decisions across agents and humans, and how past decisions are retrieved for the next one.</p>
           <div class="essay-meta is-soon">Coming Soon</div>
+        </div>
+        <div class="essay is-static">
+          <div class="kicker">Evidence</div>
+          <h3>Evidence Interaction Graph and Counterfactual Receipt</h3>
+          <p>Evidence rarely works alone. Record which combinations of evidence support a decision, which are redundant copies of one source, and what would change the conclusion if an item were removed.</p>
+          <div class="essay-meta is-soon">In preparation</div>
+        </div>
+        <div class="essay is-static">
+          <div class="kicker">Planning</div>
+          <h3>Transitive Decision Planning</h3>
+          <p>Reach a long-term goal through intermediate decision states that are backed by evidence and approval, and reuse routes already recorded in traces instead of one end-to-end plan.</p>
+          <div class="essay-meta is-soon">In preparation</div>
         </div>
       </div>
     </div>
@@ -1391,7 +1790,7 @@
   <section class="research-section" id="books" aria-labelledby="books-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">10 / Further Reading</div>
+        <div class="section-label">11 / Further Reading</div>
         <h2 id="books-h">Books and Guides</h2>
         <p class="section-lede">
           Three volumes cover the model, its implementation, and the wider
