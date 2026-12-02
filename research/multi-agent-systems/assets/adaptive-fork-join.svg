@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1260" width="1200" height="1260" role="img" aria-labelledby="t d">
+<title id="t">Adaptive Fork-Join with a Verifier, Belief State, and Human Gate</title><desc id="d">A Decision Scheduler first decides whether to parallelize. If prerequisites are missing, work is dependent, or authority is involved, it stays sequential with a person. Otherwise it forks four non-overlapping investigations, A to D, each returning a cited finding. A read-only Verifier Agent checks each claim against evidence and applicability conditions. The Join step builds a Belief State that shows contradictions, unresolved items, and unknowns. A Human Gate approves, holds, or returns the work, and a Parallel Decision Receipt records the branching rationale, child tasks, verification, and critical path.</desc>
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7db7ff"/></marker><marker id="ay" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f0b35a"/></marker><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5fd38d"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6b6b"/></marker></defs>
+<rect width="1200" height="1260" fill="#0b0b0b"/>
+<text x="600" y="62" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#f5f5f5" text-anchor="middle">Adaptive Fork-Join</text>
+<text x="600" y="102" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="26" font-weight="400" fill="#b0b0b0" text-anchor="middle">Parallelize only where the work is independent</text>
+<rect x="300" y="140" width="600" height="130" rx="14" fill="#111111" stroke="#7db7ff" stroke-width="2.5"/>
+<text x="600" y="190" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#7db7ff" text-anchor="middle">1 · DECISION SCHEDULER</text>
+<text x="600" y="228" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#f5f5f5" text-anchor="middle">Is parallel exploration worth it here?</text>
+<text x="600" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#b0b0b0" text-anchor="middle">Sets roles, evidence, outputs, limits</text>
+<rect x="20" y="330" width="330" height="190" rx="14" fill="#111111" stroke="#f0b35a" stroke-width="2.5" stroke-dasharray="10 8"/>
+<text x="185" y="372" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f0b35a" text-anchor="middle">SEQUENTIAL (WITH PEOPLE)</text>
+<text x="185" y="418" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#f5f5f5" text-anchor="middle">Prerequisites missing</text>
+<text x="185" y="452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#f5f5f5" text-anchor="middle">Next step depends on this one</text>
+<text x="185" y="486" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#f5f5f5" text-anchor="middle">Authority or external action</text>
+<line x1="300" y1="230" x2="185" y2="326" stroke="#f0b35a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ay)"/>
+<text x="110" y="308" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#f0b35a" text-anchor="middle">if not independent</text>
+<line x1="600" y1="270" x2="600" y2="330" stroke="#7db7ff" stroke-width="3" marker-end="url(#ab)"/>
+<text x="740" y="310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#7db7ff" text-anchor="middle">if independent: FORK</text>
+<rect x="370.0" y="350" width="197.0" height="170" rx="14" fill="#111111" stroke="#4fd1c5" stroke-width="2.5"/>
+<text x="468.5" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#4fd1c5" text-anchor="middle">AGENT A</text>
+<text x="468.5" y="432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">Maintenance</text>
+<text x="468.5" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">records</text>
+<text x="468.5" y="505" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#b0b0b0" text-anchor="middle">→ cited finding</text>
+<rect x="581.0" y="350" width="197.0" height="170" rx="14" fill="#111111" stroke="#4fd1c5" stroke-width="2.5"/>
+<text x="679.5" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#4fd1c5" text-anchor="middle">AGENT B</text>
+<text x="679.5" y="432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">Sensors vs</text>
+<text x="679.5" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">quality records</text>
+<text x="679.5" y="505" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#b0b0b0" text-anchor="middle">→ cited finding</text>
+<rect x="792.0" y="350" width="197.0" height="170" rx="14" fill="#111111" stroke="#4fd1c5" stroke-width="2.5"/>
+<text x="890.5" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#4fd1c5" text-anchor="middle">AGENT C</text>
+<text x="890.5" y="432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">Procedures and</text>
+<text x="890.5" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">revisions</text>
+<text x="890.5" y="505" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#b0b0b0" text-anchor="middle">→ cited finding</text>
+<rect x="1003.0" y="350" width="197.0" height="170" rx="14" fill="#111111" stroke="#4fd1c5" stroke-width="2.5"/>
+<text x="1101.5" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#4fd1c5" text-anchor="middle">AGENT D</text>
+<text x="1101.5" y="432" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">Similar cases,</text>
+<text x="1101.5" y="462" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">condition gaps</text>
+<text x="1101.5" y="505" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#b0b0b0" text-anchor="middle">→ cited finding</text>
+<text x="785" y="545" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#b0b0b0" text-anchor="middle">Each branch: non-overlapping scope · evidence to read · expected output</text>
+<line x1="785" y1="555" x2="785" y2="610" stroke="#7db7ff" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="370" y="615" width="830" height="130" rx="14" fill="#111111" stroke="#5fd38d" stroke-width="2.5"/>
+<text x="785" y="660" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#5fd38d" text-anchor="middle">2 · VERIFIER AGENT (read-only)</text>
+<text x="785" y="698" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#f5f5f5" text-anchor="middle">Does each claim match its evidence and</text>
+<text x="785" y="728" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#f5f5f5" text-anchor="middle">applicability conditions?</text>
+<line x1="785" y1="745" x2="785" y2="800" stroke="#7db7ff" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="100" y="805" width="1000" height="200" rx="14" fill="#111111" stroke="#b48cff" stroke-width="2.5"/>
+<text x="600" y="850" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#b48cff" text-anchor="middle">3 · JOIN  →  BELIEF STATE</text>
+<text x="600" y="892" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#f5f5f5" text-anchor="middle">Not a majority vote or a summary. The result keeps visible:</text>
+<rect x="120" y="925" width="220" height="56" rx="14" fill="#0b0b0b" stroke="#b48cff" stroke-width="1.5"/>
+<text x="230" y="962" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f5f5f5" text-anchor="middle">Evidence linked</text>
+<rect x="360" y="925" width="220" height="56" rx="14" fill="#0b0b0b" stroke="#b48cff" stroke-width="1.5"/>
+<text x="470" y="962" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f5f5f5" text-anchor="middle">Contradictions</text>
+<rect x="600" y="925" width="220" height="56" rx="14" fill="#0b0b0b" stroke="#b48cff" stroke-width="1.5"/>
+<text x="710" y="962" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f5f5f5" text-anchor="middle">Unresolved items</text>
+<rect x="840" y="925" width="220" height="56" rx="14" fill="#0b0b0b" stroke="#b48cff" stroke-width="1.5"/>
+<text x="950" y="962" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#f5f5f5" text-anchor="middle">Unknowns</text>
+<line x1="600" y1="1005" x2="600" y2="1060" stroke="#7db7ff" stroke-width="3" marker-end="url(#ab)"/>
+<rect x="100" y="1065" width="500" height="150" rx="14" fill="#111111" stroke="#ff6b6b" stroke-width="2.5"/>
+<text x="350" y="1108" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#ff6b6b" text-anchor="middle">4 · HUMAN GATE</text>
+<text x="350" y="1146" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#f5f5f5" text-anchor="middle">Approve · Hold · Return for revision</text>
+<text x="350" y="1180" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#b0b0b0" text-anchor="middle">Boundaries and unknowns stay open</text>
+<rect x="630" y="1065" width="470" height="150" rx="14" fill="#111111" stroke="#2a2a2a" stroke-width="2.5"/>
+<text x="865" y="1108" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#b0b0b0" text-anchor="middle">5 · PARALLEL DECISION RECEIPT</text>
+<text x="865" y="1146" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">Why it branched · child tasks</text>
+<text x="865" y="1176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#f5f5f5" text-anchor="middle">verification · critical path</text>
+<line x1="600" y1="1140" x2="630" y2="1140" stroke="#b0b0b0" stroke-width="3" marker-end="url(#ab)"/>
+</svg>

@@ -569,6 +569,54 @@
         </a>
         <figcaption class="figure-caption">Without structure, adding agents adds conflict, loops, deadlock, and contradiction — and a harder question about who is responsible when they occur.</figcaption>
       </figure>
+
+      <div class="two-col" style="margin-top:clamp(40px,5vw,56px);">
+        <div class="col-text">
+          <h3>Three Generations, Three Things Distributed</h3>
+          <p>Multi-agent systems did not simply grow out of microservices. Microservices came from software engineering; multi-agent systems come from distributed AI research on cooperation, negotiation, and distributed problem-solving. LLMs are what joined the two: agents now use existing services as their tools, and a layer of reasoning sits on top of unchanged enterprise APIs.</p>
+          <p>A microservice executes a predefined rule such as "VIP gets 20%". It cannot weigh purchase history, competitor offers, inventory, contract limits, and legal risk together. An agent can, and that is exactly why someone must now say who owns the result.</p>
+        </div>
+        <div class="col-text">
+          <h3>Three Layers</h3>
+          <code class="quote is-diagram">AI layer: Sales, Pricing, Legal, Risk agents
+   ↑↓ call as tools
+Enterprise APIs: CRM, ERP, Inventory, Billing
+   ↑↓ run on
+Infrastructure: containers, service mesh, databases</code>
+          <p>Microservices did not disappear. The agents are a new layer on top of them, and every call that crosses the middle boundary is where authority has to be checked.</p>
+        </div>
+      </div>
+      <table class="compare-table is-wrap" aria-label="What each generation of enterprise systems distributed and what it left open">
+        <thead>
+          <tr>
+            <th scope="col">Generation</th>
+            <th scope="col">What it distributed</th>
+            <th scope="col">What it left open</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monolith</th>
+            <td>Nothing: one application holds every function.</td>
+            <td>A change anywhere affects everything; deployments and failures are all-or-nothing.</td>
+          </tr>
+          <tr>
+            <th scope="row">Microservices</th>
+            <td>Computation: independent services, releases, scaling, and ownership.</td>
+            <td>Contextual judgment. Services follow rules; they do not reason.</td>
+          </tr>
+          <tr>
+            <th scope="row">Multi-agent systems</th>
+            <td>Intelligence: specialists that investigate, plan, and act.</td>
+            <td>Who decides, who authorizes execution, who is accountable, who audits.</td>
+          </tr>
+          <tr>
+            <th scope="row">Runtime OS</th>
+            <td>Governed decisions: authority, human gate, permit, and trace.</td>
+            <td>Organizational design: who is responsible for what.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -925,13 +973,223 @@ Delegate → needs specialist expertise</code>
         </a>
         <figcaption class="figure-caption">Approving one action does not approve the next. Each permit names its subject, action, expiry, and limit; execution without a matching permit is denied by default.</figcaption>
       </figure>
+
+      <div class="two-col" style="margin-top:clamp(40px,5vw,56px);">
+        <div class="col-text">
+          <h3>"Tests Passed" Is Not "Requirements Satisfied"</h3>
+          <p>The verifier in stage 3 does more than read a green test run. The implementer may have weakened the tests to fit the code, skipped error and insufficient-permission cases, run only in a development environment, or built against a specification that has since changed. Operational, audit, and safety requirements may not be covered by code tests at all. A passing run is evidence; it is not acceptance.</p>
+          <p>So the verifier asks which requirement each change serves, whether the evidence is the current version, whether the scope has gaps or extras, whether the tests exercise the required behavior, whether permissions, policies, or audit records are affected, and what remains untested.</p>
+        </div>
+        <div class="col-text">
+          <h3>Independence Does Not Require a Different Model</h3>
+          <p>A different model, prompt, or retrieval path helps, but the essential step is separating the role. Even on the same model, an organization can:</p>
+          <ul>
+            <li>keep implementation and verification conversations apart</li>
+            <li>never make the implementer's self-explanation the only input</li>
+            <li>give the verifier direct access to the diff and test logs</li>
+            <li>fetch specifications and policies by a separate path</li>
+            <li>withhold any authority to modify the work</li>
+          </ul>
+        </div>
+      </div>
+      <table class="compare-table is-wrap" aria-label="Contents of an evidence-based verification report">
+        <thead>
+          <tr>
+            <th scope="col">Report item</th>
+            <th scope="col">What it records</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Outcome</th>
+            <td>Pass, Needs revision, or Hold. Hold and Unknown are formal outcomes, not failures of the report.</td>
+          </tr>
+          <tr>
+            <th scope="row">Change under review</th>
+            <td>Pull request, commit, configuration change, or release candidate.</td>
+          </tr>
+          <tr>
+            <th scope="row">Requirement mapping</th>
+            <td>Which change satisfies which requirement or acceptance criterion, with the version and location of each source.</td>
+          </tr>
+          <tr>
+            <th scope="row">Test evidence</th>
+            <td>Commands run, results, scope covered, and the environment they ran in.</td>
+          </tr>
+          <tr>
+            <th scope="row">Permission and policy checks</th>
+            <td>Data use, external communication, and approval conditions the change touches.</td>
+          </tr>
+          <tr>
+            <th scope="row">Findings and Unknown</th>
+            <td>Missing tests, specification differences, risks, and anything that could not be checked.</td>
+          </tr>
+          <tr>
+            <th scope="row">Next actions</th>
+            <td>Fixes, extra tests, human approval, or further investigation.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="prose" style="margin-top:clamp(32px,4vw,44px);">
+        A notification feature shows how wide the check runs: recipient
+        selection, opt-out and consent, approval before sending, confidential
+        wording in templates, duplicate-send controls, retry limits, audit
+        records, and production settings. A report might read "Needs
+        revision": standard-award and monthly-cap tests pass, but nothing
+        covers excluding withdrawn and suspended users, and production
+        configuration is missing from the release candidate. The verifier
+        only reports. It never edits the patch, and it never executes;
+        approved operations still pass through the gate and are carried out
+        by the permit-bound runner in stage 5. Whatever the verifier could
+        not confirm is recorded as Unknown or Hold, never as approved, and
+        high-risk changes (permissions, personal data, customer
+        communication, billing, contracts) still reach a person. For how
+        roles are separated across handoffs and organizational boundaries,
+        see <a href="/research/runtime-society#role-separation">Runtime Society</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="research-section" id="parallel-state" aria-labelledby="parallel-state-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">06 / Parallel Work and Shared State</div>
+        <h2 id="parallel-state-h">Parallel Work and Shared State</h2>
+        <p class="section-lede">
+          Running several agents at once is not automatically better.
+          A simple check gets slower and costlier, dependent steps
+          forced into parallel branches carry inconsistent assumptions,
+          and too many results at once can bury the one that matters.
+          What matters is not the number of agents but whether the
+          system can choose what to do in sequence, what to explore in
+          parallel, and when to join the results. This section describes
+          a design concept; it is not a description of a shipped
+          scheduler.
+        </p>
+      </div>
+      <table class="compare-table is-wrap" aria-label="When to run work sequentially and when in parallel">
+        <thead>
+          <tr>
+            <th scope="col">Situation</th>
+            <th scope="col">Default strategy</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Prerequisites are missing</th>
+            <td>Sequential confirmation</td>
+            <td>Which equipment, which period, what purpose, whose permission.</td>
+          </tr>
+          <tr>
+            <th scope="row">Independent angles exist</th>
+            <td>Parallel exploration</td>
+            <td>Maintenance history, quality records, procedure revisions, similar cases.</td>
+          </tr>
+          <tr>
+            <th scope="row">One result sets the next condition</th>
+            <td>Sequential reasoning</td>
+            <td>Whether an exception or approval requirement applies.</td>
+          </tr>
+          <tr>
+            <th scope="row">Alternatives must be compared for safety</th>
+            <td>Parallel verification</td>
+            <td>Constraints, risks, and evidence checked per alternative.</td>
+          </tr>
+          <tr>
+            <th scope="row">Authority, safety, or external execution is involved</th>
+            <td>Sequential approval including people</td>
+            <td>Procurement, configuration change, external messages, equipment operation.</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure class="figure figure-wide figure-standard">
+        <a class="figure-frame" href="assets/adaptive-fork-join.svg"
+           data-lightbox aria-label="Open the adaptive fork-join diagram">
+          <img src="assets/adaptive-fork-join.svg"
+               alt="Diagram titled 'Adaptive Fork-Join.' A Decision Scheduler either keeps work sequential with people, when prerequisites are missing, steps depend on each other, or authority is involved, or forks four independent agents A to D that each return a cited finding. A read-only Verifier Agent checks claims against evidence and applicability conditions. Join builds a Belief State showing evidence, contradictions, unresolved items, and unknowns. A Human Gate approves, holds, or returns the work, and a Parallel Decision Receipt records it."
+               loading="lazy">
+        </a>
+        <figcaption class="figure-caption">Fork only where branches are independent. Each branch has its own scope, evidence, and output; the Join produces a decision state, not a vote; people hold the gate afterward.</figcaption>
+      </figure>
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Dividing the Search Space, Not Repeating the Question</h3>
+          <p>Take a rise in equipment stoppages. Agent A reviews maintenance and replacement history, B compares sensor and inspection records before and after the stop, C reads procedures and revision history, and D finds similar cases and how their conditions differ. A verifier checks that each claim matches its evidence and applicability. Every branch has a non-overlapping role, named evidence, an expected output, and constraints. Four copies of the same question would only repeat the same blind spot.</p>
+        </div>
+        <div class="col-text">
+          <h3>Join Is Not a Majority Vote</h3>
+          <p>At the Join, each conclusion is connected to its evidence, contradictions are detected, the same evidence reused under different wording is flagged, applicability conditions are compared, and unresolved issues and human-judgment boundaries are extracted. What can safely be said now is separated from what stays pending.</p>
+        </div>
+      </div>
+      <p class="prose" style="margin-top:clamp(32px,4vw,44px);">
+        Efficiency is measured by time to decision, not total work. Four
+        ten-minute investigations take about forty minutes in sequence, or
+        about fifteen in parallel with five minutes of joining. If B needs
+        A's result, the gain largely disappears even though two agents are
+        running. The scheduler weighs accuracy, time on the critical path,
+        and load, and it evaluates speed only after evidence and conditions
+        hold. Otherwise a system rewarded for branching will invent
+        branches. For how handoffs are accepted and returned, how parallel
+        work is adopted, and how it is held and resumed, see
+        <a href="/research/ai-coordination#handoff-return">AI Coordination</a>
+        (<a href="/research/ai-coordination#parallel-work">parallel work</a>,
+        <a href="/research/ai-coordination#hold-resume">hold and resume</a>).
+        The difference here is what crosses the boundary between
+        frameworks.
+      </p>
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Carry a Belief State, Not a Summary</h3>
+          <p>When work moves between agents, or between frameworks, a free-form summary hides what was kept, what was dropped, and what to revise when news arrives. The designed alternative is a Belief State: the hypotheses, facts, conditions, exceptions, unresolved items, next check, and human decision boundary the agent currently works from, each tied to evidence. The receiving agent inherits what is known, what is uncertain, and what to confirm next, rather than rereading every log.</p>
+        </div>
+        <div class="col-text">
+          <h3>Updating Is Not Overwriting</h3>
+          <p>New observations and human decisions update the state, but earlier assumptions are not erased. A wrong assumption is retracted with the reason, a new state names the one it replaces, and the system can reconstruct what was known at a given moment. That separates what should be believed now from what the evidence showed when a decision was made.</p>
+          <p>People can review, correct, approve, or hold parts of the state ("this condition changed", "this is not yet approved"), and those edits enter the trace. Working memory, evidence memory, and decision memory stay as separate layers so that compression never deletes the way back to the source. A Belief State is judged on evidence coverage, reproducibility of recent decisions, clarity of conditions, updateability, clarity of the human boundary, and brevity.</p>
+        </div>
+      </div>
+    <table class="compare-table is-wrap" aria-label="Example belief state fields">
+      <thead>
+        <tr><th scope="col">Field</th><th scope="col">Example</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Hypothesis</th><td>Vibration rise is consistent with bearing wear.</td></tr>
+        <tr><th scope="row">Evidence</th><td>Inspection records, sensor series, approved procedure v3.</td></tr>
+        <tr><th scope="row">Conditions and exceptions</th><td>Model A, temperature range X; no automatic decision if abnormal noise or rapid temperature rise.</td></tr>
+        <tr><th scope="row">Unresolved</th><td>Recent lubrication history not obtained.</td></tr>
+        <tr><th scope="row">Human boundary</th><td>Replacement requires the maintenance manager's approval.</td></tr>
+      </tbody>
+    </table>
+      <table class="compare-table is-wrap" aria-label="Parallel Decision Receipt fields">
+        <thead>
+          <tr>
+            <th scope="col">Parallel Decision Receipt</th>
+            <th scope="col">What it records</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Parent task and branching rationale</th><td>Request, purpose, deadline, authority, and why sequential work was not enough.</td></tr>
+          <tr><th scope="row">Child tasks and status</th><td>Each agent's scope, expected output, and evidence; in progress, completed, failed, pending, or cancelled.</td></tr>
+          <tr><th scope="row">Evidence and integrated outcome</th><td>Versions and conditions used; agreements, contradictions, pending issues, next actions.</td></tr>
+          <tr><th scope="row">Verification and time</th><td>Verifier and human review results; execution time, critical path, and the effect of parallelizing.</td></tr>
+        </tbody>
+      </table>
+      <p class="prose" style="margin-top:clamp(24px,3vw,36px);">
+        With the receipt, one can later explain why four agents were used,
+        which branches shaped the decision, and where work returned to a
+        person. Past receipts could also show which decompositions paid off
+        and which were excess. Both the receipt and the Belief State are
+        proposals in the source manuscripts; they have not been checked
+        here against a running implementation.
+      </p>
     </div>
   </section>
 
   <section class="research-section" id="separated-powers" aria-labelledby="separated-powers-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / Separating Change, Release, and Connection</div>
+        <div class="section-label">07 / Separating Change, Release, and Connection</div>
         <h2 id="separated-powers-h">Separating Change, Release, and Connection</h2>
         <p class="section-lede">
           Two failure patterns deserve to be named plainly: an AI that
@@ -1022,7 +1280,7 @@ Delegate → needs specialist expertise</code>
   <section class="research-section" id="evidence" aria-labelledby="evidence-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / Evidence and Decision Trace</div>
+        <div class="section-label">08 / Evidence and Decision Trace</div>
         <h2 id="evidence-h">Evidence and Decision Trace at the Center</h2>
         <p class="section-lede">
           The record is what makes every other principle checkable.
@@ -1067,10 +1325,84 @@ Delegate → needs specialist expertise</code>
     </div>
   </section>
 
+  <section class="research-section" id="review-roles" aria-labelledby="review-roles-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">09 / Reviewing Decisions Without a Verdict</div>
+        <h2 id="review-roles-h">Reviewing Decisions Without Handing Down a Verdict</h2>
+        <p class="section-lede">
+          If several AIs evaluate our work, perhaps we can remove human
+          subjectivity. The risk is that "objective evaluation by AI"
+          hides the values in the criteria, the data that was not used,
+          model bias, and dissent. The aim is not to let AI judge the
+          organization. It is to use several AIs so the organization can
+          reconsider its own assumptions, evidence, and uncertainty.
+        </p>
+      </div>
+      <div class="two-col">
+        <div class="col-text">
+          <h3>A "High Risk of Delay" Hides Many Choices</h3>
+          <p>How was delay defined? Which records counted as evidence? Was silence in a meeting a problem or careful thought? How were adjustments that never entered the record treated? Who may be affected? A single score moves these subjective and institutional choices inside the model and then presents them as data.</p>
+        </div>
+        <div class="col-text">
+          <h3>Roles, Not Averages</h3>
+          <p>Several agents on the same model, data, and metric only repeat the same error. Voting or averaging is not the value. The value is separating the roles a decision needs and keeping tension between their views. The Challenge Agent is not noise; failure to agree and insufficient evidence are signals.</p>
+        </div>
+      </div>
+      <table class="compare-table is-wrap" aria-label="Review agents and the question each addresses">
+        <thead>
+          <tr>
+            <th scope="col">Agent</th>
+            <th scope="col">Question it addresses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Evidence Agent</th><td>Is the primary evidence sufficient, in scope, and fresh?</td></tr>
+          <tr><th scope="row">Policy Agent</th><td>Are authority, purpose of use, contracts, approvals, and data boundaries respected?</td></tr>
+          <tr><th scope="row">Challenge Agent</th><td>Are there alternative readings, counterevidence, overlooked stakeholders, or side effects?</td></tr>
+          <tr><th scope="row">Outcome Agent</th><td>What happened after execution, and did benefits and burdens match expectation?</td></tr>
+          <tr><th scope="row">Trace Agent</th><td>Can we record who decided what, when, and on which evidence?</td></tr>
+        </tbody>
+      </table>
+      <div class="concept-grid cols-3">
+        <div class="concept">
+          <div class="idx">01</div>
+          <h3>Output is a candidate</h3>
+          <p>An AI finding is a hypothesis, a possible gap, or an inconsistency. Significant decisions pass a Human Gate to approve, hold, or return.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">02</div>
+          <h3>Keep disagreement and Unknown</h3>
+          <p>Do not average. Show which assumptions differ and which evidence is missing, then hand it to people. Unknown is not "no problem".</p>
+        </div>
+        <div class="concept">
+          <div class="idx">03</div>
+          <h3>Observe structure, not people</h3>
+          <p>Watch where decision burden concentrates, which issues sit unresolved, whether evidence reaches approval, and whether unauthorized data enters. Scoring individuals by posts, response time, or inferred emotion turns this into surveillance.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">04</div>
+          <h3>Minimum necessary data</h3>
+          <p>Send only the evidence permitted for the purpose. Prohibited or highly confidential material is excluded before retrieval, indexing, or model transmission.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">05</div>
+          <h3>Record evidence, authority, validity</h3>
+          <p>Keep what was referenced, what was excluded, whether use was permitted, and how long it stays valid, without exposing every reasoning step.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">06</div>
+          <h3>Evaluate the evaluator</h3>
+          <p>Check periodically whether the metrics distort behavior, disadvantage a position, or silence dissent. Keep the rules open to revision.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="research-section" id="institutions" aria-labelledby="institutions-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">08 / Institutions, Not Personalities</div>
+        <div class="section-label">10 / Institutions, Not Personalities</div>
         <h2 id="institutions-h">Institutional Analogies — and Where They Stop</h2>
         <p class="section-lede">
           Human institutions have worked on this problem for centuries:
@@ -1132,7 +1464,7 @@ Delegate → needs specialist expertise</code>
   <section class="research-section" id="adoption" aria-labelledby="adoption-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">09 / Taking This to Your Organization</div>
+        <div class="section-label">11 / Taking This to Your Organization</div>
         <h2 id="adoption-h">Taking This to Your Own Organization</h2>
         <p class="section-lede">
           You do not need a full runtime to begin. You need to answer a
@@ -1187,13 +1519,31 @@ Can we reconstruct last Tuesday's decision?</code>
           <p>If the first answer is "the service account for everything," authority has not been separated. If the third is "the same agent, asked again," nothing is independent. If the fifth is "from the chat history," accountability depends on luck. These are organizational findings, not model-quality findings, and they are cheaper to fix before the agents are capable enough to make the gaps expensive.</p>
         </div>
       </div>
+
+      <div class="two-col" style="margin-top:clamp(40px,5vw,56px);">
+        <div class="col-text">
+          <h3>Case: An Agent That Investigates but Does Not Repair</h3>
+          <p>A proactive investigation agent starts when an alert fires. Through read-only connections, within its authorized scope, it gathers logs around the event, affected APIs and tenants, recent deployments, configuration and feature-flag changes, dependency status, similar past incidents, runbooks, and the related Decision Trace. It returns an initial report to the on-call engineer. It does not restart databases, replay queues, roll back, toggle flags, widen access, scale resources, or email customers.</p>
+          <p>Recovery stays with people, executed through the approved runbook under the gate described above. The agent's report is a proposal, not a permit.</p>
+        </div>
+        <div class="col-text">
+          <h3>What the Report Separates</h3>
+          <ul>
+            <li>observed fact: 5xx rate rose at 10:03; auth errors followed a 10:01 configuration change</li>
+            <li>relationship: strong time correlation, causation unconfirmed; approved rollback is in the runbook</li>
+            <li>validation gap: staging showed no errors, but production-only tenant settings were outside the test scope</li>
+            <li>Unknown: job logs for 09:50–10:10 could not be retrieved, so job delays cannot be ruled in or out</li>
+          </ul>
+          <p>Declining answer quality can trigger the same investigation: more uncited answers, stale search results, rising Unknown outcomes, tool-call failures. This is a design concept; it has not been checked here against a running implementation.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="research-section" id="decision-runtime" aria-labelledby="decision-runtime-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">10 / Chinoba Decision Runtime and Beyond</div>
+        <div class="section-label">12 / Chinoba Decision Runtime and Beyond</div>
         <h2 id="decision-runtime-h">Where Chinoba Decision Runtime Fits, and Beyond</h2>
         <p class="section-lede">
           Chinoba's Decision Runtime (CDR) is one concrete way to build
