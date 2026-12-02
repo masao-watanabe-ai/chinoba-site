@@ -902,6 +902,57 @@
         each workload actually belongs depends on the workload, which is
         why the first design principle below is workload first.
       </div>
+
+      <h3 id="scarce-capacity" style="margin-top: clamp(48px, 6vw, 64px);">When Capacity Is the Constraint</h3>
+      <p class="figure-lede">
+        Placement is also limited by what the data center can supply.
+        Running large-scale inference needs compute, power and grid
+        connection, facilities such as cooling, skilled time, and
+        capital at once; of these, power and grid connection are
+        increasingly the slowest to expand. A shortage then shows up
+        less as an outage than as differentiated access: who can run
+        compute-intensive work, when, with what priority, and at what
+        price.
+      </p>
+
+      <div class="placement-wrap">
+        <table class="placement">
+          <thead>
+            <tr><th scope="col">Why expansion slows</th><th scope="col">Supply and demand</th><th scope="col">Likely effect on users</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Power, permitting, or equipment constraints</th><td>Demand stays strong; supply alone is delayed.</td><td>Congestion for high-performance AI, tighter usage limits, wider price gaps for priority access.</td></tr>
+            <tr><th scope="row">Weaker financing or doubts about returns</th><td>Demand exists; expansion turns cautious.</td><td>Higher prices for dedicated capacity and enterprise contracts.</td></tr>
+            <tr><th scope="row">Slower demand growth</th><td>Supply exceeds demand.</td><td>Competition among providers, lower prices, more discounts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="concept-grid cols-3" style="margin-top: clamp(32px, 4vw, 48px);">
+        <div class="concept">
+          <div class="idx">i</div>
+          <h3>Lightweight processing</h3>
+          <p>Search, extraction, classification, rule evaluation, standard replies. Run on small models, conventional retrieval, or workflow automation, close to the data where possible.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">ii</div>
+          <h3>Decision support</h3>
+          <p>Organizing evidence, alternatives, and open questions. Call a higher-performance model only when needed, and make missing evidence visible first.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">iii</div>
+          <h3>High-compute, high-impact work</h3>
+          <p>Long reasoning, multi-agent workflows, actions on the outside world. Attach an explicit compute budget, authority, time boundary, and trace before execution.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        This is a design reading, not a forecast, and it does not rest on specific electricity or capacity statistics. A practical consequence for placement:
+        know which processes truly need a high-performance model, which
+        can fall back to a smaller model, rules, retrieval, or human
+        confirmation, how much delay each can tolerate, and set a compute
+        budget per consequential case rather than only a monthly total.
+      </div>
     </div>
   </section>
 
@@ -1050,6 +1101,74 @@
           </p>
         </div>
       </div>
+
+      <h3 id="field-node-state" style="margin-top: clamp(48px, 6vw, 64px);">Where State Lives When the Link Drops</h3>
+      <p class="figure-lede">
+        In the same demonstration, the placement question is concrete:
+        what stays at the node, what crosses the boundary, and where the
+        flow waits. Each node keeps its own state and a durable local
+        record; only evidence and semantic events travel to the System
+        Twin, and policy and authorization travel back.
+      </p>
+
+      <figure class="figure figure-wide figure-main">
+        <a class="figure-frame" href="/research/ai-infrastructure-hardware/assets3/01.svg"
+           data-lightbox aria-label="Open Where State Lives in the Field Node case diagram">
+          <img src="/research/ai-infrastructure-hardware/assets3/01.svg"
+               alt="Where state lives in the Field Node case — three field nodes at the edge (machine, material, zone) keep a local twin, a policy cache, and a local trace. Evidence flows as data to a System Twin at the site, which joins it and passes impact candidates to a human gate; policy, authorization, and the human decision flow back as control, shown with dashed arrows. Three constraint points are marked: a stale sensor at the node, a lost link, and the wait for a person at the gate"
+               loading="lazy">
+        </a>
+        <figcaption class="figure-caption">Fig. 05 — Where State Lives in the Field Node Case (solid arrows: data movement; dashed arrows: control and authority)</figcaption>
+      </figure>
+
+      <div class="placement-wrap">
+        <table class="placement">
+          <thead>
+            <tr><th scope="col">Situation</th><th scope="col">Desired node behavior</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sensor stops updating</th><td>Mark the reading Unknown or Stale; do not use it as grounds for permission.</td></tr>
+            <tr><th scope="row">Network disconnects</th><td>Accumulate a Local Trace and reject new hazardous actions.</td></tr>
+            <tr><th scope="row">Authorization expires</th><td>Do not start execution; limit continuation through policy as well.</td></tr>
+            <tr><th scope="row">The node fails</th><td>Report degraded health to the System Twin; no other node fills the gap by guesswork.</td></tr>
+            <tr><th scope="row">Context conflicts</th><td>Mark it Conflict and escalate to a Human Gate or a higher-level decision.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        These behaviors are the design of a research prototype, not
+        measured results. They sit above, and do not replace, safety
+        PLCs, safety relays, or emergency-stop circuits. Response time
+        and bandwidth for this case have not been measured here.
+        Orchestration across agents is treated on the
+        <a href="/research/ai-coordination">AI Coordination</a> page;
+        this page covers only the placement, state, and link
+        requirements beneath it.
+      </div>
+
+      <div class="placement-wrap">
+        <table class="placement">
+          <thead>
+            <tr><th scope="col">Level</th><th scope="col">Typical implementation</th><th scope="col">What the node holds and is responsible for</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">L0 Tagged Thing</th><td>RFID, QR code, barcode, existing PLC tag</td><td>A unique identifier; no self-interpretation.</td></tr>
+            <tr><th scope="row">L1 Observable Node</th><td>Small sensor, MCU, existing gateway</td><td>Observations with source, time, and freshness.</td></tr>
+            <tr><th scope="row">L2 Semantic Node</th><td>Raspberry Pi, industrial PC</td><td>Entity, state, and event meaning; a Local Twin.</td></tr>
+            <tr><th scope="row">L3 Governed Field Node</th><td>Raspberry Pi 4, industrial PC, TPM</td><td>Anomaly candidates, capabilities, local policy, trace, authorization checks.</td></tr>
+            <tr><th scope="row">L4 Autonomous Field Cell</th><td>Industrial PC with PLC integration, redundant networking</td><td>Limited local optimization, coordination, safe degradation.</td></tr>
+            <tr><th scope="row">L5 Federated Trust Node</th><td>Site server or cross-organization gateway</td><td>Delegation, sharing, and audit across organizational boundaries.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        The levels are not a performance table. The same Raspberry Pi 4
+        can be L2 or L3; what separates them is whether it implements
+        signing keys, a policy cache, a trace, authorization checks, and
+        a safe state during communication loss — not CPU or memory.
+      </div>
     </div>
   </section>
 
@@ -1131,7 +1250,7 @@
                alt="Communication-centric computing — the flow moves from compute to connect to coordinate, agents surround a high-speed network fabric through which data, state, and intent flow, and semiconductors evolve from devices that compute into devices that connect, making connectivity rather than computing power the source of competitiveness"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 05 — Communication-Centric Computing</figcaption>
+        <figcaption class="figure-caption">Fig. 06 — Communication-Centric Computing</figcaption>
       </figure>
 
       <p class="figure-lede">
@@ -1149,7 +1268,7 @@
                alt="Why communication matters — computation is easy while communication is expensive; inter-chip communication can cost 10 to 100 times the power and latency of compute, making communication the hidden cost and the bottleneck for the next generation of AI"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 06 — Communication Is the Hidden Cost</figcaption>
+        <figcaption class="figure-caption">Fig. 07 — Communication Is the Hidden Cost</figcaption>
       </figure>
 
       <p class="figure-lede">
@@ -1167,7 +1286,7 @@
                alt="The workload changes — with many agents collaborating, the bottleneck shifts from compute to communication, then to state management, then to control"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 07 — The Bottleneck Shifts: Compute → Communication → State → Control</figcaption>
+        <figcaption class="figure-caption">Fig. 08 — The Bottleneck Shifts: Compute → Communication → State → Control</figcaption>
       </figure>
     </div>
   </section>
@@ -1266,7 +1385,7 @@
                alt="The new bottleneck — what matters from now on is low latency for faster response, high bandwidth to move large amounts of data in parallel, and synchronization to keep the states and timing of collaborating agents consistent"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 08 — The New Bottleneck: Latency, Bandwidth, Synchronization</figcaption>
+        <figcaption class="figure-caption">Fig. 09 — The New Bottleneck: Latency, Bandwidth, Synchronization</figcaption>
       </figure>
 
       <p class="figure-lede">
@@ -1284,7 +1403,7 @@
                alt="This leads to optical interconnect, chiplets, HBM, and the interposer — light-based links remove the inter-chip bottleneck, chiplets divide large chips into smaller functional units, HBM stacks DRAM in 3D for high bandwidth, and the interposer connects multiple chips at high density; together they build a communication-centric semiconductor architecture"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 09 — Chiplet Architecture: Optical Interconnect · Chiplets · HBM · Interposer</figcaption>
+        <figcaption class="figure-caption">Fig. 10 — Chiplet Architecture: Optical Interconnect · Chiplets · HBM · Interposer</figcaption>
       </figure>
     </div>
   </section>
@@ -1364,7 +1483,7 @@
                alt="The next generation — AI evolves from LLM to multi-agent to distributed intelligence; agents connected around shared knowledge, state, and intent collaborate, share, trust, and adapt, making the future of AI an intelligence network rather than a single model"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 10 — LLM → Multi-Agent → Distributed Intelligence</figcaption>
+        <figcaption class="figure-caption">Fig. 11 — LLM → Multi-Agent → Distributed Intelligence</figcaption>
       </figure>
 
       <p class="figure-lede">
@@ -1383,7 +1502,7 @@
                alt="AI is no longer just computation — it is a distributed system where agents communicate with each other, share state, and take on roles, held together by collaboration, persistence, flexibility, and goal alignment"
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 11 — AI as a Distributed System</figcaption>
+        <figcaption class="figure-caption">Fig. 12 — AI as a Distributed System</figcaption>
       </figure>
     </div>
   </section>
@@ -1723,7 +1842,7 @@
              alt="Beyond computation — the future of AI infrastructure moves from connection to coordination to decision; AI is no longer just about computation but becomes a system that connects, coordinates, and makes decisions, shaping the next generation of intelligence"
              loading="lazy">
       </a>
-      <figcaption class="figure-caption">Fig. 12 — Beyond Computation: Connection, Coordination, Decision</figcaption>
+      <figcaption class="figure-caption">Fig. 13 — Beyond Computation: Connection, Coordination, Decision</figcaption>
     </figure>
 
     <blockquote>

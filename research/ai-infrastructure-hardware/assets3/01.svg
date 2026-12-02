@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 575" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Where state lives in the Field Node case</title>
+<desc id="d">Three field nodes at the edge keep a local twin, a policy cache and a local trace. Evidence and semantic events flow as data from the field nodes to a System Twin at the site; policy and authorization flow back as control. The System Twin passes impact candidates and hypotheses to a human gate. Three constraint points are marked: stale sensors, a link loss, and the wait for a human decision.</desc>
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#222"/></marker>
+</defs>
+<rect width="1000" height="575" fill="#faf8f3"/>
+<g fill="#fff" stroke="#222" stroke-width="2">
+<rect x="20" y="40" width="300" height="330" rx="10"/>
+<rect x="400" y="40" width="270" height="330" rx="10"/>
+<rect x="750" y="40" width="230" height="330" rx="10"/>
+</g>
+<g font-size="20" font-weight="700" fill="#222">
+<text x="36" y="72">EDGE · Field Nodes</text>
+<text x="416" y="72">SITE · System Twin</text>
+<text x="766" y="72">HUMAN GATE</text>
+</g>
+<g fill="#eee" stroke="#222" stroke-width="1.5">
+<rect x="40" y="90" width="260" height="38" rx="6"/><rect x="40" y="136" width="260" height="38" rx="6"/><rect x="40" y="182" width="260" height="38" rx="6"/>
+<rect x="40" y="244" width="260" height="110" rx="6" stroke-dasharray="3 0" fill="#fff"/>
+</g>
+<g font-size="17" fill="#222">
+<text x="54" y="115">Machine: torque, alarms</text>
+<text x="54" y="161">Material: lot, serial number</text>
+<text x="54" y="207">Zone: changeover, environment</text>
+<text x="54" y="270" font-weight="700">Kept at the node</text>
+<text x="54" y="296">Local Twin (state)</text>
+<text x="54" y="320">Policy cache (rules while offline)</text>
+<text x="54" y="344">Local Trace (durable ledger)</text>
+</g>
+<g font-size="17" fill="#222">
+<text x="416" y="106">Joins evidence by time,</text><text x="416" y="130">lot, asset and process</text>
+<text x="416" y="170">Resolves impact</text><text x="416" y="194">candidates and relations</text>
+<text x="416" y="234">Keeps Evidence, Context</text><text x="416" y="258">and Hypothesis apart</text>
+<text x="416" y="298">Decision / Outcome Trace</text>
+<text x="766" y="106">Reviews candidates</text><text x="766" y="130">and hypotheses</text>
+<text x="766" y="170">Chooses the response:</text>
+<text x="766" y="198">· additional inspection</text><text x="766" y="222">· lot hold</text><text x="766" y="246">· fixture inspection</text><text x="766" y="270">· continued monitoring</text>
+</g>
+<!-- data: evidence up -->
+<line x1="320" y1="130" x2="398" y2="130" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<!-- control: policy back -->
+<line x1="398" y1="250" x2="322" y2="250" stroke="#222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/>
+<!-- candidates to human (data) -->
+<line x1="670" y1="130" x2="748" y2="130" stroke="#222" stroke-width="3" marker-end="url(#a)"/>
+<!-- decision back (control) -->
+<line x1="748" y1="300" x2="672" y2="300" stroke="#222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/>
+<g font-size="15" fill="#222">
+<text x="326" y="116">evidence</text>
+<text x="326" y="236">policy</text>
+<text x="326" y="270">auth.</text>
+<text x="674" y="116">candidates</text>
+<text x="684" y="286">decision</text>
+</g>
+<!-- constraint markers -->
+<g fill="#222"><circle cx="34" cy="395" r="15"/><circle cx="34" cy="445" r="15"/><circle cx="34" cy="495" r="15"/></g>
+<g fill="#fff" font-size="17" font-weight="700" text-anchor="middle"><text x="34" y="401">1</text><text x="34" y="451">2</text><text x="34" y="501">3</text></g>
+<g font-size="17" fill="#222">
+<text x="60" y="401"><tspan font-weight="700">At the node:</tspan> a sensor stops updating → marked Unknown / Stale, never used as grounds for permission.</text>
+<text x="60" y="451"><tspan font-weight="700">At the link:</tspan> disconnected → evidence queues in the Local Trace; new hazardous actions are rejected.</text>
+<text x="60" y="501"><tspan font-weight="700">At the gate:</tspan> a response waits for a person; the node cannot approve its own operation.</text>
+</g>
+<g font-size="15" fill="#222">
+<line x1="610" y1="540" x2="650" y2="540" stroke="#222" stroke-width="3" marker-end="url(#a)"/><text x="660" y="545">data movement</text>
+<line x1="790" y1="540" x2="830" y2="540" stroke="#222" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#a)"/><text x="840" y="545">control / authority</text>
+</g>
+<text x="20" y="566" font-size="15" fill="#222">Reflects the Semantic Field Runtime Studio demo design (research prototype); no measured latencies are shown.</text>
+</svg>
