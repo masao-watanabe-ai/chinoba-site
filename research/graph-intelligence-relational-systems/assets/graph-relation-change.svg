@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Arial, sans-serif">
+<title id="t">Relation change on an evidence graph: retraction, supersession and re-check candidates</title>
+<desc id="d">Procedure v1 chapter 4 is retracted on 12 November 2025 and was superseded by v2, then v3. A decision on 15 June 2025 cited v1 chapter 4, so it is flagged as a re-check candidate; its impact is not confirmed. A later decision that cited v3 is not reached by the retraction. Each relation carries a valid time and a recorded time.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070d1f"/><stop offset="1" stop-color="#0e1c42"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7db7ff"/></marker>
+<marker id="arv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4b5fd"/></marker>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<text x="40" y="52" font-size="22" fill="#e8efff" font-weight="700">When a relation is retracted: who must re-check? <tspan fill="#9fb0d4" font-weight="400" font-size="18">(illustrative)</tspan></text>
+<rect x="30" y="90" width="270" height="130" rx="16" fill="#2a1d0c" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="165.0" y="120" font-size="16" fill="#f59e0b" font-weight="700" text-anchor="middle" letter-spacing="1">RETRACTED</text>
+<text x="165.0" y="146" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Procedure v1 · Ch. 4</text>
+<text x="165.0" y="170" font-size="16" fill="#9fb0d4" text-anchor="middle">valid from 1 Apr 2025</text>
+<text x="165.0" y="192" font-size="16" fill="#9fb0d4" text-anchor="middle">recorded 3 Apr · retracted 12 Nov</text>
+<rect x="465" y="90" width="270" height="130" rx="16" fill="#0f1f4a" stroke="#3b82f6" stroke-width="3"/>
+<text x="600.0" y="120" font-size="16" fill="#3b82f6" font-weight="700" text-anchor="middle" letter-spacing="1">SUPERSEDED</text>
+<text x="600.0" y="146" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Procedure v2</text>
+<text x="600.0" y="170" font-size="16" fill="#9fb0d4" text-anchor="middle">replaced v1 on 1 Sep 2025</text>
+<rect x="900" y="90" width="270" height="130" rx="16" fill="#0c2a4a" stroke="#22d3ee" stroke-width="3"/>
+<text x="1035.0" y="120" font-size="16" fill="#22d3ee" font-weight="700" text-anchor="middle" letter-spacing="1">ACTIVE</text>
+<text x="1035.0" y="146" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Procedure v3</text>
+<text x="1035.0" y="170" font-size="16" fill="#9fb0d4" text-anchor="middle">current valid evidence</text>
+<line x1="300" y1="155" x2="462" y2="155" stroke="#7db7ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="381" y="140" font-size="17" fill="#7db7ff" font-weight="600" text-anchor="middle" font-style="italic">superseded_by</text>
+<line x1="735" y1="155" x2="897" y2="155" stroke="#7db7ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="816" y="140" font-size="17" fill="#7db7ff" font-weight="600" text-anchor="middle" font-style="italic">superseded_by</text>
+<rect x="30" y="400" width="270" height="150" rx="16" fill="#241a52" stroke="#a78bfa" stroke-width="3" stroke-dasharray="3 6"/>
+<text x="165.0" y="430" font-size="16" fill="#a78bfa" font-weight="700" text-anchor="middle" letter-spacing="1">RE-CHECK CANDIDATE</text>
+<text x="165.0" y="456" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Decision · 15 Jun 2025</text>
+<text x="165.0" y="480" font-size="16" fill="#9fb0d4" text-anchor="middle">cited v1 Ch. 4 as valid</text>
+<text x="165.0" y="502" font-size="16" fill="#9fb0d4" text-anchor="middle">impact not confirmed</text>
+<rect x="465" y="400" width="270" height="150" rx="16" fill="#0f1f4a" stroke="#3b82f6" stroke-width="3"/>
+<text x="600.0" y="430" font-size="16" fill="#3b82f6" font-weight="700" text-anchor="middle" letter-spacing="1">RECORD</text>
+<text x="600.0" y="456" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Retraction record</text>
+<text x="600.0" y="480" font-size="16" fill="#9fb0d4" text-anchor="middle">12 Nov 2025 · reason: incorrect</text>
+<text x="600.0" y="502" font-size="16" fill="#9fb0d4" text-anchor="middle">scope: passage · by: approver</text>
+<rect x="900" y="400" width="270" height="150" rx="16" fill="#0f1f4a" stroke="#3b82f6" stroke-width="3"/>
+<text x="1035.0" y="430" font-size="16" fill="#3b82f6" font-weight="700" text-anchor="middle" letter-spacing="1">NOT REACHED</text>
+<text x="1035.0" y="456" font-size="20" fill="#e8efff" font-weight="700" text-anchor="middle">Later decision</text>
+<text x="1035.0" y="480" font-size="16" fill="#9fb0d4" text-anchor="middle">cited v3</text>
+<text x="1035.0" y="502" font-size="16" fill="#9fb0d4" text-anchor="middle">no link to the retracted passage</text>
+<line x1="120" y1="400" x2="120" y2="222" stroke="#7db7ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="112" y="320" font-size="17" fill="#7db7ff" font-weight="600" text-anchor="end" font-style="italic">cited</text>
+<line x1="560" y1="400" x2="260" y2="222" stroke="#7db7ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="466" y="322" font-size="17" fill="#7db7ff" font-weight="600" text-anchor="start" font-style="italic">retracts</text>
+<line x1="465" y1="475" x2="303" y2="475" stroke="#c4b5fd" stroke-width="3" stroke-dasharray="4 7" marker-end="url(#arv)"/>
+<text x="384" y="458" font-size="17" fill="#c4b5fd" font-weight="600" text-anchor="middle" font-style="italic">flags (derived)</text>
+<line x1="1035" y1="400" x2="1035" y2="222" stroke="#7db7ff" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1043" y="320" font-size="17" fill="#7db7ff" font-weight="600" text-anchor="start" font-style="italic">cited</text>
+<line x1="40" y1="590" x2="1160" y2="590" stroke="#2a3a66" stroke-width="1"/>
+<text x="40" y="622" font-size="18" fill="#9fb0d4"><tspan font-weight="700" fill="#e8efff">Two dates per relation:</tspan> valid = when it held in the business · recorded = when the system learned it.</text>
+<text x="40" y="650" font-size="18" fill="#9fb0d4"><tspan font-weight="700" fill="#e8efff">Line style:</tspan> solid = recorded relation · dotted violet = derived by traversal, a candidate list, not a finding.</text>
+</svg>

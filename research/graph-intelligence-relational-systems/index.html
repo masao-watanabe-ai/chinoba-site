@@ -938,6 +938,59 @@
         <figcaption class="figure-caption">Fig. 05 — Decision Trace GNN</figcaption>
       </figure>
 
+      <h3 class="uc-title" id="relation-change">When a relation changes: what the graph can show</h3>
+      <p class="uc-lede">An edge is only as usable as its basis. Which entities were joined, on what evidence, over what scope and in what state (confirmed, inferred or unknown) decides whether a decision may lean on it. When the basis is corrected, the graph should show what replaced what and which past decisions leaned on the old edge. How evidence is acquired, versioned and corrected is covered in <a href="/research/knowledge-flow#correction">Knowledge Flow</a>; here the question is what nodes, edges and dependencies can express.</p>
+
+      <div class="concept-grid cols-3" style="margin-top:clamp(32px,4vw,44px);">
+        <div class="concept">
+          <div class="idx">i</div>
+          <h3>Two dates on a relation</h3>
+          <p><em>Valid</em> time is when the relation held in the business. <em>Recorded</em> time is when the system learned or corrected it. A procedure effective 1 April but ingested 3 April needs both to answer &ldquo;what could the decision-maker see?&rdquo;</p>
+        </div>
+        <div class="concept">
+          <div class="idx">ii</div>
+          <h3>Retract and supersede</h3>
+          <p>A retracted relation keeps its record (when, why, by whom, scope) and leaves normal retrieval. A <em>superseded_by</em> edge links old to new, so current evidence ranks first and the change stays explainable.</p>
+        </div>
+        <div class="concept">
+          <div class="idx">iii</div>
+          <h3>Unknown is a state</h3>
+          <p>A missing or unverifiable relation is marked <em>unknown</em> and routed to confirmation. It is never read as &ldquo;no problem&rdquo;. Inferred edges are likewise kept apart from confirmed ones.</p>
+        </div>
+      </div>
+
+      <figure class="figure figure-wide figure-main">
+        <a class="figure-frame" href="/research/graph-intelligence-relational-systems/assets/graph-relation-change.svg" data-lightbox data-mobile="/research/graph-intelligence-relational-systems/assets/graph-relation-change-m.svg" aria-label="Open figure: a retracted relation and the decisions that leaned on it">
+          <picture>
+            <source media="(max-width: 640px)" srcset="/research/graph-intelligence-relational-systems/assets/graph-relation-change-m.svg">
+            <img src="/research/graph-intelligence-relational-systems/assets/graph-relation-change.svg" width="1200" height="675" alt="Small graph: Procedure v1 chapter 4 is retracted on 12 November 2025 and superseded by v2, then v3. A decision of 15 June 2025 that cited v1 chapter 4 is flagged by traversal as a re-check candidate, with impact not confirmed. A later decision that cited v3 is not reached. Each relation has a valid time and a recorded time." loading="lazy">
+          </picture>
+        </a>
+        <figcaption class="figure-caption">Fig. 06 — A Retracted Relation and the Decisions That Leaned on It (illustrative)</figcaption>
+      </figure>
+
+      <p class="figure-lede" style="margin-top:clamp(32px,4vw,44px);">
+        <strong>Reading the figure.</strong> The relation <em>decision &rarr; cited &rarr;
+        procedure v1, chapter 4</em> was placed on 15 June 2025, when v1 was valid and
+        already registered. v2 replaced v1 on 1 September, and on 12 November the
+        chapter was recorded as retracted. Traversing <em>cited</em> backwards from the
+        retraction yields the 15 June decision as a <strong>re-check candidate</strong>.
+        Whether it was actually affected is a separate finding that its owner makes, so
+        the figure keeps the two apart. A later decision that cited only v3 is not
+        reached. The original trace is not rewritten: what was valid and known on
+        15 June stays answerable, and what is valid now is answerable too.
+      </p>
+      <p class="figure-lede" style="margin-top:20px;">
+        <strong>Status of this design.</strong> The two time axes, retraction fields and
+        <em>supersedes</em> / <em>superseded_by</em> links are a design direction taken
+        from Chinoba&rsquo;s manuscripts, not a description of a shipped product. The
+        figure is an illustration built on one maintenance-procedure example. How a
+        changed edge propagates beyond direct citations (for example through
+        definitions or join conditions) is not worked out here and needs its own
+        evaluation. Decision records themselves are developed in
+        <a href="/research/decision-trace-model">Decision Trace Model</a>.
+      </p>
+
     </div>
   </section>
 
@@ -1012,14 +1065,14 @@
         <a class="figure-frame" href="/research/graph-intelligence-relational-systems/assets/08.webp" data-lightbox aria-label="Open figure: Can a GNN learn meaning">
           <img src="/research/graph-intelligence-relational-systems/assets/08.webp" width="1672" height="941" alt="Can a GNN learn meaning? GNNs capture relationships, but whether they grasp meaning, context and purpose remains an open question" loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 06 — Can a GNN Learn Meaning?</figcaption>
+        <figcaption class="figure-caption">Fig. 07 — Can a GNN Learn Meaning?</figcaption>
       </figure>
 
       <figure class="figure figure-wide figure-main">
         <a class="figure-frame" href="/research/graph-intelligence-relational-systems/assets/10.webp" data-lightbox aria-label="Open figure: Meaning from boundary, rule, ontology and human">
           <img src="/research/graph-intelligence-relational-systems/assets/10.webp" width="1672" height="941" alt="Meaning is born from Boundary, Rule, Ontology and Human: the same person can mean patient, customer or employee depending on the frame" loading="lazy">
         </a>
-        <figcaption class="figure-caption">Fig. 07 — Meaning Is Born from Boundary, Rule, Ontology and Human</figcaption>
+        <figcaption class="figure-caption">Fig. 08 — Meaning Is Born from Boundary, Rule, Ontology and Human</figcaption>
       </figure>
 
       <div class="two-col" style="margin-top: clamp(48px, 6vw, 64px);">
@@ -1058,7 +1111,7 @@
             <img src="/research/graph-intelligence-relational-systems/assets/governed-multi-agent-coordination.svg" width="1200" height="675" alt="Governed multi-agent coordination: Research, Planner, Executor and Verifier agents act through an authority control layer independent of agent capability, with Human Authority approving scoped execution and everything recorded in a Decision Trace" loading="lazy">
           </picture>
         </a>
-        <figcaption class="figure-caption">Fig. 08 — Governed Multi-Agent Coordination</figcaption>
+        <figcaption class="figure-caption">Fig. 09 — Governed Multi-Agent Coordination</figcaption>
       </figure>
 
       <p class="scroll-hint" aria-hidden="true"><span>←</span> Swipe sideways to see all columns <span>→</span></p>
@@ -1155,7 +1208,7 @@
             <img src="/research/graph-intelligence-relational-systems/assets/graph-intelligence-roadmap.svg" width="1200" height="675" alt="Maturity roadmap in four rising steps: Connected Retrieval, Evidence-Grounded Answers, Decision Support, Governed Agent Coordination" loading="lazy">
           </picture>
         </a>
-        <figcaption class="figure-caption">Fig. 09 — Maturity Roadmap</figcaption>
+        <figcaption class="figure-caption">Fig. 10 — Maturity Roadmap</figcaption>
       </figure>
 <div class="concept-grid cols-4">
         <div class="concept">
