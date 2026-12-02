@@ -491,8 +491,7 @@
         knowledge only moves when someone adopts it, applies it, corrects
         it, and passes it on. And many failures labeled as missing knowledge
         are <strong>routing failures</strong>: the knowledge existed, but it
-        never reached the person or process that needed it, in a form that
-        fit their situation. Similarity search finds neighbours. It does not
+        never reached the person or process that needed it, in a form that fit their situation (what crosses a handoff is treated in <a href="/research/ai-coordination#evidence">AI Coordination: evidence and shared state</a>). Similarity search finds neighbours. It does not
         weigh role, timing, priority, or what the reader is about to decide.
       </p>
       <p class="prose" style="margin-top:20px;">
@@ -540,7 +539,7 @@
           </thead>
           <tbody>
             <tr><th scope="row">Signal</th><td>What changed, or what is being asked?</td><td>Origin, timestamp, and who or what raised it.</td></tr>
-            <tr><th scope="row">Evidence</th><td>What supports this, and what contradicts it?</td><td>Source, provenance, and the age of each claim.</td></tr>
+            <tr><th scope="row">Evidence</th><td>What supports this, and what contradicts it?</td><td>Source, <a href="https://www.w3.org/TR/prov-o/" target="_blank" rel="noopener noreferrer">provenance</a>, and the age of each claim.</td></tr>
             <tr><th scope="row">Context</th><td>Which situation, scope, and version does this apply to?</td><td>Subject, constraints, effective period, and access rights.</td></tr>
             <tr><th scope="row">Interpretation</th><td>What does it mean here, and what remains unknown?</td><td>Stated uncertainty, open conflicts, and the reasoning offered.</td></tr>
             <tr><th scope="row">Decision</th><td>Who may decide, under which policy, and with what conditions?</td><td>Decider, authority, policy version, and exceptions granted.</td></tr>
@@ -566,7 +565,7 @@
             keeps changing, so what an archive really holds is evidence from
             which knowledge is rebuilt each time it is needed. A reusable
             unit therefore has to carry its context with it and be
-            interpreted again at the point of use.
+            interpreted again at the point of use. Where that knowledge physically sits shapes how fast it can move, as set out in <a href="/research/ai-infrastructure-hardware#memory-chiplet">AI Infrastructure &amp; Hardware: The Memory Wall and the Chiplet Answer</a>. The same flows can be read as assets with economic weight in <a href="/research/ai-economics-intelligence-field-economics#assets">AI Economics: The Assets of an Intelligence Field</a>.
           </p>
         </div>
         <div class="col-text">
@@ -657,8 +656,7 @@
           <p>
             A summary has the same weakness. It is useful for understanding,
             but it drops who said something, when, on what evidence, and under
-            which conditions, so it cannot be the basis of a decision. The
-            chunk is the knowledge underneath the summary.
+            which conditions, so it cannot be the basis of a decision. The chunk is the knowledge underneath the summary. Further reading: <a href="https://deus-ex-machina-ism.com/en/knowledge-flow-semantic-document-chunking/" target="_blank" rel="noopener noreferrer">Semantic Document Chunking</a>.
           </p>
         </div>
         <div class="col-text">
@@ -708,14 +706,12 @@
           <p>
             Sometimes even the existence of related evidence has to stay
             hidden from a requester. That is why the boundary belongs to the
-            chunk itself rather than to a filter bolted on afterwards.
+            chunk itself rather than to a filter bolted on afterwards. Further reading: <a href="https://deus-ex-machina-ism.com/en/semantic-chunk-ai-knowledge-security-boundary/" target="_blank" rel="noopener noreferrer">Semantic Chunks Create Boundaries for Knowledge That May Be Shared with Generative AI</a>.
           </p>
           <p>
             Approved knowledge becomes usable data when it also carries its
             approver, version, and usage constraints, for example reference
-            only, proposal only, or not for automatic execution. Where a rule
-            has been documented but not yet put into operation or verified,
-            that status is recorded too.
+            only, proposal only, or not for automatic execution. Where a rule has been documented but not yet put into operation or verified, that status is recorded too. How a business policy becomes an executable condition is treated in <a href="/research/governance-boundary-systems#policy-conditions">Governance &amp; Boundary Systems: From Business Policy to Executable Conditions</a>. Further reading: <a href="https://deus-ex-machina-ism.com/en/semantic-chunk-authorized-rule-ledger/" target="_blank" rel="noopener noreferrer">Extending Semantic Chunks into an Authorized Rule Ledger</a>.
           </p>
         </div>
       </div>
@@ -729,7 +725,7 @@
         <div class="section-label">04 / Retrieval Is Not Decision</div>
         <h2 id="retrieval-h">Retrieval Widens What Can Be Known. Decision Narrows What May Be Done.</h2>
         <p class="section-lede">
-          Full-text search, vector search, RAG, and Graph RAG are strong
+          Full-text search, vector search, RAG, and <a href="/research/graph-intelligence-relational-systems#architecture">Graph RAG</a> are strong
           ways to find candidates, evidence, and counter-evidence. They are
           components of Knowledge Flow, not the whole of it. Treating the
           best-ranked result as the decision collapses two different jobs
@@ -781,8 +777,7 @@
             A decision carries authority, accountability, and the power to
             commit resources or affect people. A model has none of these. It
             can be wrong without being aware of it, and its confidence says
-            little about whether an action is permitted. A decision is a commitment under
-            uncertainty that someone owns. So the model
+            little about whether an action is permitted. A decision is a commitment under uncertainty that someone owns (see <a href="https://deus-ex-machina-ism.com/en/separating-retrieval-and-decision-in-ai-systems/" target="_blank" rel="noopener noreferrer">Separating Retrieval from Judgment</a>; <a href="/research/governance-boundary-systems#capability-authority">Capability Is Not Authority</a>). So the model
             proposes, compares, and flags, while a person or role with
             stated authority accepts, amends, rejects, or escalates. Lower
             risk actions can be delegated in advance under explicit policy,
@@ -837,8 +832,7 @@
         task?) are made and recorded separately.
       </p>
       <p class="prose" style="margin-top:20px;">
-        Verification also needs three outcomes, not two: pass, fail, and
-        unknown. "Not found" can mean the item does not exist, the search
+        Verification also needs three outcomes, not two (<a href="https://deus-ex-machina-ism.com/en/unknown-is-not-pass-ai-verification/" target="_blank" rel="noopener noreferrer">Unknown Is Not Pass</a>): pass, fail, and unknown. "Not found" can mean the item does not exist, the search
         missed it, or the requester could not access it. If 80 of 100 checks
         match, 5 mismatch, and 15 are unknown, reporting 80 of 85 as a
         match rate hides the 15. Unknown is recorded with its reason and
@@ -882,7 +876,7 @@
         <div class="concept">
           <div class="idx">Receipt</div>
           <h3>Retrieval Receipt</h3>
-          <p>Records how candidates were obtained: the query and filters, the data, index, and knowledge-snapshot version, the as-of time, the permissions applied, and what was returned or excluded. Exclusions carry a coded reason, such as superseded, out of scope, not authorized, stale, insufficient evidence, or an unresolved conflict, so "why was this ignored?" can be answered later. It lets someone repeat or question the search.</p>
+          <p>Records how candidates were obtained: the query and filters, the data, index, and knowledge-snapshot version, the as-of time, the permissions applied, and what was returned or excluded. Exclusions carry a coded reason, such as superseded, out of scope, not authorized, stale, insufficient evidence, or an unresolved conflict, so "why was this ignored?" can be answered later. It lets someone repeat or question the search. Further reading: <a href="https://deus-ex-machina-ism.com/en/retrieval-receipt-verifiable-knowledge-acquisition-boundary/" target="_blank" rel="noopener noreferrer">Retrieval Receipt and Decision Trace for knowledge retrieval</a>.</p>
         </div>
         <div class="concept">
           <div class="idx">Evidence</div>
@@ -903,6 +897,7 @@
         expected with what happened, and find whether the cause was thin
         evidence, a stale source, a missing rule, or a judgment call worth
         encoding. Without the record, feedback has nothing to attach to.
+        How information becomes meaning and then a decision is treated in <a href="/research/philosophy-of-ai#foundations">Philosophy of AI: From Life to Meaning to Decision</a>. How decisions travel between agents and people is treated in <a href="/research/emergent-distributed-intelligence#circulation">Emergent Distributed Intelligence: Circulation of Decisions</a>.
       </p>
       <p class="prose" style="margin-top:20px;">
         Organizations tend to keep outcomes and lose reasoning: the
@@ -967,7 +962,7 @@
         Re-evaluating, the retracted chapter is excluded, v2 applies, and
         because the Decision Trace names the evidence it used, the system
         can list every decision that cited the retracted passage and send
-        them to their owners for review. The trace is not rewritten.
+        them to their owners for review. The trace is not rewritten. Further reading: <a href="https://deus-ex-machina-ism.com/en/bitemporal-evidence-retraction-supersession/" target="_blank" rel="noopener noreferrer">Bitemporal Evidence, Retraction, and Supersession Chains</a>. The same change seen as a graph is in <a href="/research/graph-intelligence-relational-systems#relation-change">Graph Intelligence: when a relation changes</a>; looking back versus re-evaluating is in <a href="/research/decision-trace-model#evidence-time">Decision Trace Model</a>; reopening a decision is in <a href="/research/governance-boundary-systems#re-evaluation">Governance &amp; Boundary Systems: Re-evaluation</a>. A worked correction on a plant is in <a href="/research/physical-ai-cyber-physical-systems#proof">Physical AI &amp; Cyber-Physical Systems: What Must Be Proven Before Acting</a>.
       </p>
 
     </div>
@@ -1103,7 +1098,7 @@
         </div>
       </div>
 
-      <p class="prose fig-lead">Human Review is where proposal and acceptance become concrete. This lighter, earlier illustration shows the exchange: the AI proposes and highlights differences, and a person reviews, edits, approves, rejects, or governs.</p>
+      <p class="prose fig-lead">Human Review is where proposal and acceptance become concrete. This lighter, earlier illustration shows the exchange: the AI proposes and highlights differences, and a person reviews, edits, approves, rejects, or governs. Tying that approval to the exact action is covered in <a href="/research/trust-infrastructure#approval-binding">Trust Infrastructure: Approval Binding</a> and <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">From Human Checks to Approval Binding</a>.</p>
       <figure class="figure figure-standard fig-after-lead">
         <a class="figure-frame" href="assets2/16.png"
            data-lightbox aria-label="Open the human-in-the-loop diagram">

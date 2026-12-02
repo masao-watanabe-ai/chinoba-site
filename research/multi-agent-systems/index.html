@@ -339,8 +339,8 @@
         <span>and accountable cooperation.</span>
       </p>
       <p class="hero-desc">
-        Connecting agents is now the easy part. MCP gives them tools,
-        OpenAPI describes the systems behind those tools, and A2A lets one
+        Connecting agents is now the easy part. <a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener noreferrer">MCP</a> gives them tools,
+        <a href="https://spec.openapis.org/oas/latest.html" target="_blank" rel="noopener noreferrer">OpenAPI</a> describes the systems behind those tools, and <a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener noreferrer">A2A</a> lets one
         agent hand work to another. None of these standards decides who may
         act, on what evidence, under whose approval, or how to stop it. This
         page treats multi-agent systems as a problem of institutional
@@ -573,7 +573,7 @@
       <div class="two-col" style="margin-top:clamp(40px,5vw,56px);">
         <div class="col-text">
           <h3>Three Generations, Three Things Distributed</h3>
-          <p>Multi-agent systems did not simply grow out of microservices. Microservices came from software engineering; multi-agent systems come from distributed AI research on cooperation, negotiation, and distributed problem-solving. LLMs are what joined the two: agents now use existing services as their tools, and a layer of reasoning sits on top of unchanged enterprise APIs.</p>
+          <p>Multi-agent systems did not simply grow out of microservices. Microservices came from software engineering; multi-agent systems come from distributed AI research on cooperation, negotiation, and distributed problem-solving. LLMs are what joined the two: agents now use existing services as their tools, and a layer of reasoning sits on top of unchanged enterprise APIs. Related: <a href="https://deus-ex-machina-ism.com/en/why-microservices-evolved-into-multi-agent-systems-and-why-runtime-os-is-needed/" target="_blank" rel="noopener noreferrer">Why Did Microservices Evolve into Multi-Agent Systems—And Why Do We Need a Runtime OS?</a>.</p>
           <p>A microservice executes a predefined rule such as "VIP gets 20%". It cannot weigh purchase history, competitor offers, inventory, contract limits, and legal risk together. An agent can, and that is exactly why someone must now say who owns the result.</p>
         </div>
         <div class="col-text">
@@ -583,7 +583,7 @@
 Enterprise APIs: CRM, ERP, Inventory, Billing
    ↑↓ run on
 Infrastructure: containers, service mesh, databases</code>
-          <p>Microservices did not disappear. The agents are a new layer on top of them, and every call that crosses the middle boundary is where authority has to be checked.</p>
+          <p>Microservices did not disappear. The agents are a new layer on top of them, and every call that crosses the middle boundary is where authority has to be checked. How the communication layer beneath these calls changes the design is treated in <a href="/research/ai-infrastructure-hardware#communication">AI Infrastructure &amp; Hardware: From Compute-Centric to Communication-Centric</a>.</p>
         </div>
       </div>
       <table class="compare-table is-wrap" aria-label="What each generation of enterprise systems distributed and what it left open">
@@ -674,7 +674,7 @@ Infrastructure: containers, service mesh, databases</code>
       <div class="two-col" style="margin-top:clamp(40px,5vw,56px);">
         <div class="col-text">
           <h3>Having a Tool Is Not Permission to Use It</h3>
-          <p>An MCP server that can read a file is a different thing from one that can delete it. A search tool over internal documents is not a tool that updates a production database. A shell tool hands an agent a very wide reach into the outside world. All three speak the same protocol. The protocol can carry credentials, but which of them an agent should be allowed to call, and when, is a policy decision that lives outside it.</p>
+          <p>An MCP server that can read a file is a different thing from one that can delete it. A search tool over internal documents is not a tool that updates a production database. A shell tool hands an agent a very wide reach into the outside world. All three speak the same protocol. The protocol can carry credentials, but which of them an agent should be allowed to call, and when, is a policy decision that lives outside it. This is the distinction developed in <a href="/research/governance-boundary-systems#capability-authority">Capability Is Not Authority</a>. For how agents actually reach the outside world, see <a href="https://deus-ex-machina-ism.com/en/ai-agent-execution-interface-mcp-a2a-geiger-runtime-os/" target="_blank" rel="noopener noreferrer">How AI Agents Act on the External World: MCP, A2A, Geiger, and Runtime OS</a>.</p>
         </div>
         <div class="col-text">
           <h3>Delegation Is Indirect Permission</h3>
@@ -686,8 +686,8 @@ Having a tool ≠ permission to use it
 Delegation ≠ transfer of authority
 Agent consensus ≠ organizational decision</code>
       <p class="prose" style="margin-top:clamp(40px,5vw,56px);">
-        The agent frameworks sit in the same position. OpenAI Agents SDK,
-        Claude Agent SDK, AutoGen, and LangGraph are routinely compared as
+        The agent frameworks sit in the same position. <a href="https://github.com/openai/openai-agents-python" target="_blank" rel="noopener noreferrer">OpenAI Agents SDK</a>,
+        Claude Agent SDK, <a href="https://microsoft.github.io/autogen/stable/" target="_blank" rel="noopener noreferrer">AutoGen</a>, and <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener noreferrer">LangGraph</a> are routinely compared as
         rivals, but each is built around a different center of gravity —
         the agent, the context, collaboration, and explicit state. They are
         better read as components that cover different responsibilities, and
@@ -734,7 +734,7 @@ Agent consensus ≠ organizational decision</code>
                alt="Diagram titled 'Issues That Frameworks Alone Cannot Solve,' posing four questions around a large question mark — who makes decisions, who authorizes execution, who is accountable, and who performs auditing."
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Four questions no framework or protocol answers on its own: who decides, who authorizes execution, who is accountable, and who audits.</figcaption>
+        <figcaption class="figure-caption">Four questions no framework or protocol answers on its own: who decides, who authorizes execution, who is accountable, and who audits. Related: <a href="https://deus-ex-machina-ism.com/en/agent-frameworks-real-differences/" target="_blank" rel="noopener noreferrer">Are OpenAI, Claude, AutoGen, and LangGraph Really Competing?</a>.</figcaption>
       </figure>
     </div>
   </section>
@@ -951,7 +951,7 @@ Delegate → needs specialist expertise</code>
         </div>
         <div class="col-text">
           <h3>Human-in-Authority, Not Just in the Loop</h3>
-          <p>A person who clicks "approve" on a screen is not automatically an authority. In this flow the Human Approver is there because the organization placed decision rights with that role, and the gate shows them the same evidence, policy result, and verifier objections it used. Their job shifts from checking each action to designing the bounds, deciding exceptions, and answering for the outcome.</p>
+          <p>A person who clicks "approve" on a screen is not automatically an authority. In this flow the Human Approver is there because the organization placed decision rights with that role, and the gate shows them the same evidence, policy result, and verifier objections it used. Their job shifts from checking each action to designing the bounds, deciding exceptions, and answering for the outcome. Related: <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">What Is the Human Gate Layer in Runtime OS?</a>. Autonomy levels and Human Gate design are also treated in <a href="/research/ai-coordination#authority">AI Coordination</a>.</p>
         </div>
       </div>
       <p class="prose">
@@ -982,7 +982,7 @@ Delegate → needs specialist expertise</code>
         </div>
         <div class="col-text">
           <h3>Independence Does Not Require a Different Model</h3>
-          <p>A different model, prompt, or retrieval path helps, but the essential step is separating the role. Even on the same model, an organization can:</p>
+          <p>A different model, prompt, or retrieval path helps, but the essential step is separating the role (see <a href="https://deus-ex-machina-ism.com/en/independent-verifier-agent/" target="_blank" rel="noopener noreferrer">Independent Verifier Agents: Don’t Let AI Grade Its Own Work</a>). Even on the same model, an organization can:</p>
           <ul>
             <li>keep implementation and verification conversations apart</li>
             <li>never make the implementer's self-explanation the only input</li>
@@ -1136,7 +1136,7 @@ Delegate → needs specialist expertise</code>
         (<a href="/research/ai-coordination#parallel-work">parallel work</a>,
         <a href="/research/ai-coordination#hold-resume">hold and resume</a>).
         The difference here is what crosses the boundary between
-        frameworks.
+        frameworks. The scheduling idea is described in <a href="https://deus-ex-machina-ism.com/en/adaptive-parallel-reasoning-decision-scheduler/" target="_blank" rel="noopener noreferrer">When Should AI Think in Parallel? Adaptive Parallel Reasoning and the Decision Scheduler</a>.
       </p>
       <div class="two-col">
         <div class="col-text">
@@ -1146,7 +1146,7 @@ Delegate → needs specialist expertise</code>
         <div class="col-text">
           <h3>Updating Is Not Overwriting</h3>
           <p>New observations and human decisions update the state, but earlier assumptions are not erased. A wrong assumption is retracted with the reason, a new state names the one it replaces, and the system can reconstruct what was known at a given moment. That separates what should be believed now from what the evidence showed when a decision was made.</p>
-          <p>People can review, correct, approve, or hold parts of the state ("this condition changed", "this is not yet approved"), and those edits enter the trace. Working memory, evidence memory, and decision memory stay as separate layers so that compression never deletes the way back to the source. A Belief State is judged on evidence coverage, reproducibility of recent decisions, clarity of conditions, updateability, clarity of the human boundary, and brevity.</p>
+          <p>People can review, correct, approve, or hold parts of the state ("this condition changed", "this is not yet approved"), and those edits enter the trace. Working memory, evidence memory, and decision memory stay as separate layers so that compression never deletes the way back to the source. A Belief State is judged on evidence coverage, reproducibility of recent decisions, clarity of conditions, updateability, clarity of the human boundary, and brevity. See <a href="https://deus-ex-machina-ism.com/en/belief-state-memory-for-ai-agents/" target="_blank" rel="noopener noreferrer">Designing AI Agent Memory as a Belief State, Not a Summary</a>.</p>
         </div>
       </div>
     <table class="compare-table is-wrap" aria-label="Example belief state fields">
@@ -1266,13 +1266,13 @@ Delegate → needs specialist expertise</code>
         </tbody>
       </table>
       <p class="prose" style="margin-top:clamp(32px,4vw,44px);">
-        A kill switch is only as good as its independence. It should
+        A <a href="/research/governance-boundary-systems#exceptions-control">kill switch</a> is only as good as its independence. It should
         be held by an identity the agents cannot use, and it should do
         four things at once: revoke outstanding permits, suspend agent
         credentials, close outbound connections, and freeze queued work.
         Rehearse it. A switch nobody has tested is a diagram. Where an
         action cannot be undone, require a stronger gate before it runs
-        rather than a better apology afterward.
+        rather than a better apology afterward. Who prepares, who approves, and who handles exceptions is set out in <a href="/research/runtime-society#roles">Runtime Society: Who Does What</a>. Admitting a skill or tool as an authority is treated in <a href="/research/trust-infrastructure#capability-authority">Trust Infrastructure: Capability Is Authority: Admitting a Skill or Tool</a>.
       </p>
     </div>
   </section>
@@ -1300,7 +1300,7 @@ Delegate → needs specialist expertise</code>
       <div class="two-col">
         <div class="col-text">
           <h3>More Than a Log</h3>
-          <p>An application log says that something happened. A Decision Trace preserves why it was allowed to happen.</p>
+          <p>An application log says that something happened. A <a href="/research/decision-trace-model#structure">Decision Trace</a> preserves why it was allowed to happen.</p>
           <ul>
             <li>evidence — what the agents saw, with sources</li>
             <li>reasoning — why this plan, and which objections were raised</li>
@@ -1310,7 +1310,7 @@ Delegate → needs specialist expertise</code>
         </div>
         <div class="col-text">
           <h3>Written by Infrastructure, Not by Agents</h3>
-          <p>An agent's own account of what it did is a claim, not evidence. The record has to be captured by the gate, the runner, and the platform around the agents, from what the agents submitted and did, so that an agent that misbehaves cannot also edit the story. That is what lets a person, months later, replay a decision and see what was known at the time.</p>
+          <p>An agent's own account of what it did is a claim, not evidence. The record has to be captured by the gate, the runner, and the platform around the agents, from what the agents submitted and did, so that an agent that misbehaves cannot also edit the story. That is what lets a person, months later, replay a decision and see what was known at the time. How relations among agents, evidence, and decisions are held as a graph is shown in <a href="/research/graph-intelligence-relational-systems#architecture">Graph Intelligence: Graph RAG, Evidence Graph and Decision Trace</a>. What each record contains is set out in <a href="/research/knowledge-flow#trace">Knowledge Flow: What Was Relied On, and Why It Was Allowed</a>.</p>
         </div>
       </div>
       <figure class="figure figure-wide figure-standard">
@@ -1346,7 +1346,7 @@ Delegate → needs specialist expertise</code>
         </div>
         <div class="col-text">
           <h3>Roles, Not Averages</h3>
-          <p>Several agents on the same model, data, and metric only repeat the same error. Voting or averaging is not the value. The value is separating the roles a decision needs and keeping tension between their views. The Challenge Agent is not noise; failure to agree and insufficient evidence are signals.</p>
+          <p>Several agents on the same model, data, and metric only repeat the same error. Voting or averaging is not the value. The value is separating the roles a decision needs and keeping tension between their views. The Challenge Agent is not noise; failure to agree and insufficient evidence are signals. See <a href="https://deus-ex-machina-ism.com/en/multi-agent-governance-beyond-objective-evaluation/" target="_blank" rel="noopener noreferrer">Multi-Agent Governance: What We Should Consider Before Asking AI to “Objectively Evaluate” an Organization</a>.</p>
         </div>
       </div>
       <table class="compare-table is-wrap" aria-label="Review agents and the question each addresses">
@@ -1524,7 +1524,7 @@ Can we reconstruct last Tuesday's decision?</code>
         <div class="col-text">
           <h3>Case: An Agent That Investigates but Does Not Repair</h3>
           <p>A proactive investigation agent starts when an alert fires. Through read-only connections, within its authorized scope, it gathers logs around the event, affected APIs and tenants, recent deployments, configuration and feature-flag changes, dependency status, similar past incidents, runbooks, and the related Decision Trace. It returns an initial report to the on-call engineer. It does not restart databases, replay queues, roll back, toggle flags, widen access, scale resources, or email customers.</p>
-          <p>Recovery stays with people, executed through the approved runbook under the gate described above. The agent's report is a proposal, not a permit.</p>
+          <p>Recovery stays with people, executed through the approved runbook under the gate described above. The agent's report is a proposal, not a permit. Related: <a href="https://deus-ex-machina-ism.com/en/proactive-investigation-agent/" target="_blank" rel="noopener noreferrer">Proactive Investigation Agent</a>.</p>
         </div>
         <div class="col-text">
           <h3>What the Report Separates</h3>
@@ -1562,7 +1562,7 @@ Command Permit  →  Execution</code>
             Agents produce Signals and Candidates. The runtime evaluates
             them against policy, boundary, risk, and human authority, and
             only a Command Permit authorizes execution. Everything is
-            recorded as Decision Trace.
+            recorded as Decision Trace. The permission layer is designed in <a href="https://deus-ex-machina-ism.com/en/runtime-os-boundary-layer-execution-permission/" target="_blank" rel="noopener noreferrer">Runtime OS Architecture #05: Boundary Layer</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1606,7 +1606,7 @@ Distributed Agents ≠ Distributed Authority</code>
         central, or run one agent and spread authority across partners.
         Across organizations the questions sharpen: an explicit delegation
         contract, a federated identity, a basis for trusting another
-        party's decision, and a shared trace. Trust there is not a
+        party's decision, and a shared trace (see <a href="https://deus-ex-machina-ism.com/en/cross-organization-ai-coordination-trust-protocol/" target="_blank" rel="noopener noreferrer">Cross-Organizational AI Coordination: A Trust Protocol</a>, and the <a href="/research/runtime-society#scaling">society of runtimes</a>). Trust there is not a
         credential issued once. It accrues from a counterpart's record of
         staying within declared authority, which is the subject of the
         <a href="/research/trust-infrastructure">Trust Infrastructure</a> research.
@@ -1616,6 +1616,7 @@ Distributed Agents ≠ Distributed Authority</code>
         <a href="/research/runtime-society">Runtime Society</a> line of inquiry.
         The coordination side of this story is developed in
         <a href="/research/ai-coordination/">AI Coordination Engineering</a>.
+        The three runtime models are compared in <a href="https://deus-ex-machina-ism.com/en/runtime-os-central-edge-federated-architecture/" target="_blank" rel="noopener noreferrer">How Should a Runtime OS Be Architected? Centralized, Central–Edge Cooperative, and Federated CDR Edge Models</a>.
       </p>
       <figure class="figure figure-wide figure-standard">
         <a class="figure-frame" href="assets2/301.png"

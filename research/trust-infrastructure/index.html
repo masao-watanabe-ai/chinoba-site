@@ -778,6 +778,7 @@
           The central design decision is a separation. A model may reason
           and propose. Deterministic layers decide what is allowed, verify
           what was approved, control execution, and write the record.
+          Where this separation sits in the hardware and runtime layers is shown in <a href="/research/ai-infrastructure-hardware#runtime-stack">AI Infrastructure &amp; Hardware: The AI Runtime Stack</a>.
         </p>
       </div>
 
@@ -893,7 +894,8 @@
         Skill Trust Pipeline treats it that way, and does not try to prove
         that a Skill is &ldquo;safe&rdquo;. It makes it possible to answer who
         approved which version, for which environment, under which
-        permissions.
+        permissions. The pipeline is described in
+        <a href="https://deus-ex-machina-ism.com/en/skill-trust-pipeline-agent-capability-governance/" target="_blank" rel="noopener noreferrer">Skill Trust Pipeline — Inspecting and Recording the Capabilities Granted to AI Agents Before Deployment</a>.
       </p>
 
       <div class="two-col" style="margin-top: clamp(32px,4vw,44px);">
@@ -903,7 +905,7 @@
             <li><strong>Permissions.</strong> What the Skill can actually do, written in a machine-readable Capability Manifest: read but not write, allowlisted domains only, sending always through a Human Gate. Reduced to the minimum the use needs.</li>
             <li><strong>Data egress.</strong> Which data classes may leave, to which destinations, under which conditions, with what retention and retry behavior.</li>
             <li><strong>Dependencies.</strong> Pinned versions and hashes, and which agent capability each dependency widens. An added HTTP client is a new outbound path.</li>
-            <li><strong>Prompt-injection resilience.</strong> Retrieved text cannot change tool permissions or be treated as an instruction, and high-risk steps reconfirm purpose, target, and evidence.</li>
+            <li><strong><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener noreferrer">Prompt-injection</a> resilience.</strong> Retrieved text cannot change tool permissions or be treated as an instruction, and high-risk steps reconfirm purpose, target, and evidence.</li>
           </ul>
         </div>
         <div class="col-text">
@@ -967,7 +969,9 @@
           </p>
           <p>
             Approval Binding is therefore not extra bureaucracy. It is what
-            gives a human approval a checkable meaning.
+            gives a human approval a checkable meaning. The design is set out in
+            <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">From Human Checks to Approval Binding</a>; how approvals get hijacked without it is in
+            <a href="https://deus-ex-machina-ism.com/en/loopjacking-human-approval-decision-boundary/" target="_blank" rel="noopener noreferrer">Why Can Human Approval Be Hijacked?</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1020,7 +1024,9 @@
         <em>commit</em>: first lock the target and fix the plan and its
         expected impact, then re-verify policy, context, approval, and
         expiry immediately before executing. If the context has changed,
-        the decision is made again.
+        the decision is made again. What reopens a decision after approval is covered in
+        <a href="/research/governance-boundary-systems#re-evaluation">Governance &amp; Boundary Systems</a>.
+        How a human gate is designed as a node is treated in <a href="/research/decision-trace-model#lifecycle">Decision Trace Model: From Signal to Review</a>. The Human Review layer is described in <a href="/research/knowledge-flow#architecture">Knowledge Flow: Nine Layers, With Boundaries Kept</a>. Why approvals bind to an exact action on a relation graph is set out in <a href="/research/graph-intelligence-relational-systems#boundary">Graph Intelligence: Graphs Learn Relations. Design Sets the Boundaries.</a> Who prepares and who approves is described in <a href="/research/runtime-society#roles">Runtime Society: Who Does What</a>.
       </p>
 
       <h3 class="sub-head" id="pre-execution">Right Before Execution: Act, Ask, or Stop</h3>
@@ -1052,7 +1058,7 @@
             decision satisfies limits defined in advance. A changed
             recipient or amount sends the action back to a person, and
             revoked authority ends it. In both cases the refusal is kept in
-            the trace next to the approvals that were granted.
+            the trace next to the approvals that were granted. Autonomy chosen per task is treated in <a href="/research/ai-coordination#authority">AI Coordination: Autonomy Is Generated at Runtime, Not Assigned Once</a>. A full reference flow for enterprise collaboration is in <a href="/research/multi-agent-systems#reference-flow">Multi-Agent Systems: A Reference Flow for Safe Enterprise Collaboration</a>. Defining act, ask, and stop for one scenario before building anything is described in <a href="/research/case-study#capability">Case Study: A Prototype Is a Device for Learning a Decision</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1063,9 +1069,10 @@
             verifier can check only the laws that were written, so a missing
             rule is invisible. Exceptions, rejections at a Human Gate, near
             misses, and audit findings should therefore feed back into the
-            law. Rule candidates that an AI extracts from documents are
+            law (see <a href="https://deus-ex-machina-ism.com/en/decision-law-verifiable-ai-runtime/" target="_blank" rel="noopener noreferrer">Beyond Testing: Building a Verifiable AI Runtime with Decision Law</a>). Rule candidates that an AI extracts from documents are
             reviewed and approved, with an owner, scope, validity period,
-            exceptions, and a way to verify them, before they are enforced.
+            exceptions, and a way to verify them, before they are enforced
+            (<a href="https://deus-ex-machina-ism.com/en/semantic-chunk-authorized-rule-ledger/" target="_blank" rel="noopener noreferrer">Extending Semantic Chunks into an Authorized Rule Ledger</a>).
           </p>
         </div>
       </div>
@@ -1098,7 +1105,7 @@
           bound the proposal, a person approves the exact action, an
           execution boundary enforces that approval, and a record remains.
           The details below are illustrative designs, not claims about
-          any deployed system.
+          any deployed system. Eight further decision cases are worked through in <a href="/research/case-study#worked-cases">Case Study: Where a Recommendation Becomes an Action, a Handoff, or a Hold</a>.
         </p>
       </div>
 
@@ -1388,7 +1395,8 @@ Evaluator × Target × Role × Goal
         transaction: the current state of five relationships, namely company
         and contract, contact and authority, item and quality evidence,
         transaction and execution capability, and data and its intended use.
-        That state maps to a route.
+        That state maps to a route; the argument is made in
+        <a href="https://deus-ex-machina-ism.com/en/b2b-transaction-trust-state/" target="_blank" rel="noopener noreferrer">Trust State for Moving B2B Transactions Forward</a>.
       </p>
       <div class="table-wrap">
         <table class="compare-table is-wrap" aria-label="Trust State and the route a transaction takes">
@@ -1403,7 +1411,7 @@ Evaluator × Target × Role × Goal
           </tbody>
         </table>
       </div>
-      <p class="table-note">A design proposal, not a deployed system. Required freshness is not a flat &ldquo;within 90 days&rdquo;: it rises with transaction risk, size of change, and scope of impact. A stale certificate narrows what may be automated for this transaction. It does not make the supplier permanently unfit. A Transaction Trust Envelope groups these relationships, the authority chain, evidence references with verification times, unknowns, and the permitted action. The order or payment itself runs only after a guarded executor revalidates both the Trust State and the authority, as in the act, ask, or stop check above.</p>
+      <p class="table-note">A design proposal, not a deployed system. Required freshness is not a flat &ldquo;within 90 days&rdquo;: it rises with transaction risk, size of change, and scope of impact. A stale certificate narrows what may be automated for this transaction. It does not make the supplier permanently unfit. A Transaction Trust Envelope groups these relationships, the authority chain, evidence references with verification times, unknowns, and the permitted action. The order or payment itself runs only after a guarded executor revalidates both the Trust State and the authority, as in the act, ask, or stop check above. The cost side of this is treated in <a href="/research/ai-economics-intelligence-field-economics#trust-cost">AI Economics: Trust and Transaction Cost</a>.</p>
     </div>
   </section>
 
@@ -1513,7 +1521,9 @@ Evaluator × Target × Role × Goal
             the judgment, both stay in order, so a reviewer can see what was
             known at each point and whether the change was sound. How a
             retracted source is handled is covered in
-            <a href="/research/knowledge-flow#correction">Knowledge Flow</a>.
+            <a href="/research/knowledge-flow#correction">Knowledge Flow</a>, and the corrected-evidence timeline is in
+            <a href="/research/decision-trace-model#evidence-time">Decision Trace Model</a>. On when such records become independently verifiable, see
+            <a href="https://deus-ex-machina-ism.com/en/when-do-ai-traces-become-provable-decision-trace-ledger-and-unanchored-evidence-window/" target="_blank" rel="noopener noreferrer">When Does AI Evidence Become Provable?</a>.
           </p>
         </div>
       </div>
@@ -1541,7 +1551,7 @@ Evaluator × Target × Role × Goal
           </tbody>
         </table>
       </div>
-      <p class="table-note">Read in order, these show whether the evidence was usable, whether the person approved the action that ran, and whether the authority held at that time. If one record is missing, the questions that depend on it stay open.</p>
+      <p class="table-note">Read in order, these show whether the evidence was usable, whether the person approved the action that ran, and whether the authority held at that time. If one record is missing, the questions that depend on it stay open. The structure of the trace itself is set out in <a href="/research/decision-trace-model#structure">Decision Trace Model: Anatomy of a Trace</a>.</p>
     </div>
   </section>
 
@@ -1633,6 +1643,7 @@ Evaluator × Target × Role × Goal
         and provenance for every node — so a Trust Context evaluated today
         can be re-derived, and a Trust Context evaluated a year ago can
         still be reconstructed as it stood at that moment.
+        How trust propagates across a network of agents and people is treated in <a href="/research/emergent-distributed-intelligence#core">Emergent Distributed Intelligence: Core Structure</a>.
       </p>
     </div>
   </section>
@@ -1647,7 +1658,8 @@ Evaluator × Target × Role × Goal
           The Trust Engine is the runtime structure that turns Decision
           Trace and current Knowledge into an Expectation Graph — a
           structured account of what decision, action, and result can be
-          expected in the current Trust Context, and why.
+          expected in the current Trust Context, and why. Background:
+          <a href="https://deus-ex-machina-ism.com/en/trust-engine-calculating-expectations-for-the-ai-era/" target="_blank" rel="noopener noreferrer">Trust Engine — A Reasoning Engine That Computes Expectations in the Age of AI</a>.
         </p>
       </div>
 
@@ -1775,7 +1787,8 @@ Evaluator × Target × Role × Goal
             presents the evidence behind a recommendation, the candidate
             options, the assessed risk, the potential impact, and the
             deadline for a decision — and it accepts approve, reject,
-            modify, or dispute, not only yes.
+            modify, or dispute, not only yes (see <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">What Is the Human Gate Layer in Runtime OS?</a>). The wider boundary map is in
+            <a href="/research/governance-boundary-systems#boundary-map">Governance &amp; Boundary Systems</a>.
           </p>
           <code class="quote">
             Low risk, cleared thresholds — act.

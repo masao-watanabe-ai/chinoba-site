@@ -770,7 +770,7 @@ and stay done.</code>
             A one-way pipeline from sensor to actuator can only be as good as its first guess. Closing the loop means checking whether the action had the intended effect, recording the gap, and using that gap to correct the next estimate.
           </p>
           <p>
-            It also means that stopping is a valid outcome of every stage. A loop that can only continue is not under control.
+            It also means that stopping is a valid outcome of every stage. A loop that can only continue is not under control. The boundaries that define when to stop are laid out in <a href="/research/governance-boundary-systems#boundary-map">Governance &amp; Boundary Systems — The Boundary Map</a>.
           </p>
         </div>
       </div>
@@ -866,7 +866,7 @@ and stay done.</code>
       <div class="fig-lead">
         <h3>A Semantic Digital Twin Holds the Chunks Together</h3>
         <p>
-          A Semantic Digital Twin is where this state lives as a coherent whole: entities, relationships, current condition, capability, constraints, and change over time — not a copy of telemetry, and not a 3D model alone.
+          A Semantic Digital Twin is where this state lives as a coherent whole: entities, relationships, current condition, capability, constraints, and change over time — not a copy of telemetry, and not a 3D model alone. Its ontology and rule layer is described in <a href="https://deus-ex-machina-ism.com/en/semantic-digital-twin-for-physical-ai-ontology-dsl/" target="_blank" rel="noopener noreferrer">Semantic Digital Twins for Physical AI: How Ontologies and DSLs Transform Real-World Intelligence</a>.
         </p>
       </div>
       <div class="fig-lead" id="state-basis">
@@ -889,13 +889,13 @@ and stay done.</code>
           </tr>
           <tr>
             <th scope="row">Estimated</th>
-            <td>A vision-language model’s answer (“the cable may not be connected”), an anomaly candidate, an inferred association between records.</td>
+            <td>A <a href="https://deus-ex-machina-ism.com/en/can-vlms-be-the-eyes-of-robots-robovista-semantic-digital-twin/" target="_blank" rel="noopener noreferrer">vision-language model</a>’s answer (“the cable may not be connected”), an anomaly candidate, an inferred association between records.</td>
             <td>A candidate for updating the twin, stored with its confidence, image or source, and time.</td>
             <td>A decision to act. It is cross-checked first — against depth sensing, electrical continuity, or work history — and may stay “uncertain”.</td>
           </tr>
           <tr>
             <th scope="row">Simulated</th>
-            <td>A run in a 3D simulation environment such as Omniverse and Isaac Sim, with injected obstacles, sensor errors, or communication delay.</td>
+            <td>A run in a 3D simulation environment such as <a href="https://deus-ex-machina-ism.com/en/integrating-semantic-digital-twin-omniverse-isaac-sim/" target="_blank" rel="noopener noreferrer">Omniverse and Isaac Sim</a>, with injected obstacles, sensor errors, or communication delay.</td>
             <td>Evidence that behavior holds under the conditions that were tested.</td>
             <td>The present state of the real site, or whether the Act / Ask / Stop decisions around that behavior have been designed well.</td>
           </tr>
@@ -946,7 +946,7 @@ and stay done.</code>
             <li>Dialogue — asking for missing context, explaining a recommendation</li>
           </ul>
           <p>
-            These are contributions to judgment. They produce candidates, never authorizations.
+            These are contributions to judgment. They produce candidates, never authorizations. How the language-model side and the fixed control side divide in an enterprise setting is described in <a href="https://deus-ex-machina-ism.com/en/physical-ai-semantic-digital-twin-governed-agent/" target="_blank" rel="noopener noreferrer">Making Physical AI Usable in the Enterprise: From IoT and LLMs to Semantic Digital Twins and Governed Agents</a>.
           </p>
         </div>
         <div class="col-text">
@@ -959,7 +959,7 @@ and stay done.</code>
             <li>Moving to a safe state when anything is uncertain</li>
           </ul>
           <p>
-            These stay verifiable and keep working when a model is slow, wrong, or unavailable.
+            These stay verifiable and keep working when a model is slow, wrong, or unavailable. Verification against a specification is the practice that the functional-safety base standard <a href="https://webstore.iec.ch/en/publication/5515" target="_blank" rel="noopener noreferrer">IEC 61508 (Functional safety of electrical/electronic/programmable electronic safety-related systems)</a> codifies.
           </p>
         </div>
       </div>
@@ -1009,7 +1009,7 @@ and stay done.</code>
       <div class="fig-lead">
         <h3>A Candidate Is Not a Decision</h3>
         <p>
-          A proposal from a model becomes a validated action only after knowledge, context, and policy have checked it — and a validated action still needs limited, expiring authorization before it reaches the safety controller.
+          A proposal from a model becomes a validated action only after knowledge, context, and policy have checked it — and a validated action still needs limited, expiring authorization (see the <a href="/research/runtime-society#architecture">Command Permit</a> in Runtime Society) before it reaches the safety controller.
         </p>
       </div>
       <figure class="figure figure-standard">
@@ -1028,7 +1028,7 @@ and stay done.</code>
             It is tempting to describe a person as whatever the automation cannot handle. That framing makes people the last resort and gives them the least information at the worst moment.
           </p>
           <p>
-            A person in a Physical AI system sets the purpose, supervises the operation, judges what counts as dangerous, intervenes, and answers for the outcome. The design should give them the state, the evidence, and the time to do that.
+            A person in a Physical AI system sets the purpose, supervises the operation, judges what counts as dangerous, intervenes, and answers for the outcome. The design should give them the state, the evidence, and the time to do that. The gate itself is treated in <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">What Is the Human Gate Layer in Runtime OS?</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1173,7 +1173,7 @@ and narrows as it goes.</code>
       <div class="fig-lead">
         <h3>Decision Trace Closes the Loop</h3>
         <p>
-          The observation, the context it was read against, the rule applied, the decision taken, and the reason — recorded together and reviewed, so that the next decision can improve on the last.
+          The observation, the context it was read against, the rule applied, the decision taken, and the reason — recorded together and reviewed, so that the next decision can improve on the last. The structure of such a record is set out in <a href="/research/decision-trace-model#structure">Decision Trace Model — Anatomy of a Trace</a>.
         </p>
       </div>
       <figure class="figure figure-standard">
@@ -1335,6 +1335,7 @@ and narrows as it goes.</code>
           <p>
             Linked to anomaly detection, quality disposition, maintenance, and shipment decisions, it lets someone later trace why a lot was judged affected — or outside the scope.
           </p>
+          <p class="table-note">Related: <a href="https://deus-ex-machina-ism.com/en/semantic-digital-twin-traceability-quality/" target="_blank" rel="noopener noreferrer">Determining Semantic Digital Twin Impact Scope Through Join Quality — Detecting Traceability Deterioration Before the Anomaly</a>.</p>
         </div>
         <div class="col-text">
           <h3>What a Receipt Cannot Settle</h3>
@@ -1352,7 +1353,7 @@ and narrows as it goes.</code>
       <div class="fig-lead" id="join-case">
         <h3>Worked Case: Torque Drift in a Fastening Cell</h3>
         <p>
-          The scenario comes from the Chinoba PF demonstration of a Semantic Field Runtime: three Raspberry Pi devices act as Semantic Field Nodes for a machine, a material station, and a work zone, and a System Twin relates their evidence through time, process, product, lot, and equipment. Torque variation rises in Assembly-20 without any single reading crossing a threshold. The table shows what is confirmed, what is not, and what is deliberately left undecided.
+          The scenario comes from the Chinoba PF demonstration of a Semantic Field Runtime: three Raspberry Pi devices act as <a href="https://deus-ex-machina-ism.com/en/semantic-field-node-manufacturing/" target="_blank" rel="noopener noreferrer">Semantic Field Nodes</a> for a machine, a material station, and a work zone, and a System Twin relates their evidence through time, process, product, lot, and equipment. Torque variation rises in Assembly-20 without any single reading crossing a threshold. The table shows what is confirmed, what is not, and what is deliberately left undecided.
         </p>
       </div>
       <div class="table-wrap">
@@ -1394,7 +1395,7 @@ and narrows as it goes.</code>
         </tbody>
       </table>
       </div>
-      <p class="table-note">The status column applies the three-way scope above to this scenario as a worked reading. The demo itself separates Evidence, Context, Hypothesis, Decision, and Outcome; it does not output the labels “confirmed”, “review required”, or “untraceable”.</p>
+      <p class="table-note">The status column applies the three-way scope above to this scenario as a worked reading. The demo itself separates Evidence, Context, Hypothesis, Decision, and Outcome; it does not output the labels “confirmed”, “review required”, or “untraceable”. Where each node keeps its state when the link to the System Twin drops is shown in <a href="/research/ai-infrastructure-hardware#field-node-state">AI Infrastructure &amp; Hardware — Where State Lives When the Link Drops</a>.</p>
       <div class="two-col" style="margin-top: clamp(40px, 5vw, 56px);">
         <div class="col-text">
           <h3>What the Person Receives, and What Is Recorded</h3>
@@ -1456,7 +1457,7 @@ and narrows as it goes.</code>
         </tbody>
       </table>
       </div>
-      <p class="table-note">These are design consequences drawn from the versioning and receipt design in the manuscripts; no field case of a correction is reported. How evidence is corrected is set out on <a href="/research/knowledge-flow#correction">Knowledge Flow — When Evidence Is Corrected</a>, and how a changed relation is represented on <a href="/research/graph-intelligence-relational-systems#relation-change">Graph Intelligence — When a relation changes</a>. This page asks only what changes in the work of inspection, maintenance, and quality.</p>
+      <p class="table-note">These are design consequences drawn from the versioning and receipt design in the manuscripts; no field case of a correction is reported. How evidence is corrected is set out on <a href="/research/knowledge-flow#correction">Knowledge Flow — When Evidence Is Corrected</a>, and how a changed relation is represented on <a href="/research/graph-intelligence-relational-systems#relation-change">Graph Intelligence — When a relation changes</a>. Re-evaluating a decision after it is made is treated on <a href="/research/governance-boundary-systems#re-evaluation">Governance &amp; Boundary Systems — Re-evaluating a Decision After It Is Made</a>. This page asks only what changes in the work of inspection, maintenance, and quality.</p>
 
       <div class="fig-lead">
         <h3>Autonomy Is Scoped by Consequence</h3>

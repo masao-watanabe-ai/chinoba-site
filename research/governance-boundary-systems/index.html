@@ -636,7 +636,8 @@
             decision are different responsibilities, and each one needs its
             own boundary. Where those boundaries are only understood
             informally, people supply them from experience. An agent cannot,
-            so the unwritten rule has to become an explicit one.
+            so the unwritten rule has to become an explicit one. Related:
+            <a href="https://deus-ex-machina-ism.com/en/multi-agent-governance-beyond-objective-evaluation/" target="_blank" rel="noopener noreferrer">Multi-Agent Governance: What We Should Consider Before Asking AI to “Objectively Evaluate” an Organization</a>.
           </p>
           <code class="quote">
             AI generates signals.
@@ -699,7 +700,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Time is a boundary in its own right. A record can be created on one date, take effect on another, and be revoked on a third; a system that cannot tell these apart cannot reconstruct what it was allowed to know when it acted.</p>
+      <p class="table-note">Time is a boundary in its own right. A record can be created on one date, take effect on another, and be revoked on a third; a system that cannot tell these apart cannot reconstruct what it was allowed to know when it acted. How a later correction is kept apart from the original decision is shown in <a href="/research/decision-trace-model#evidence-time">Decision Trace Model</a>. How one candidate meets different boundaries is shown in <a href="/research/foundational-ai-technologies#boundary-choice">Foundational AI Technologies: The Same Candidate, a Different Transition</a>. The line between AI reasoning and deterministic control is drawn in <a href="/research/physical-ai-cyber-physical-systems#boundary">Physical AI &amp; Cyber-Physical Systems: The Boundary Between AI Reasoning and Control</a>. How boundaries shape who creates and who captures value is treated in <a href="/research/ai-economics-intelligence-field-economics#incentives">AI Economics: Incentives, Boundaries, and Distribution</a>. Related: <a href="https://deus-ex-machina-ism.com/en/ai-boundary-design-stopping-conditions/" target="_blank" rel="noopener noreferrer">Boundary Design: The Seven Boundaries That Safely Stop AI</a>.</p>
 
       <div class="two-col">
         <div class="col-text">
@@ -814,7 +815,7 @@
             For that reason, autonomy is better expressed per action than
             per agent. A level number is a way to talk about autonomy, not
             a permission. What the runtime issues is a limited
-            authorization for one purpose, target, and period.
+            authorization for one purpose, target, and period. A proposal that is not yet a decision, and a decision that does not simply run, are treated in <a href="/research/decision-trace-model#paths">Decision Trace Model: When a Decision Does Not Simply Run</a>. Having a tool available is likewise not permission to use it, as set out in <a href="/research/multi-agent-systems#connection">Multi-Agent Systems: Connection Is Not Governance: MCP, OpenAPI, and A2A</a>. How decisions move between agents is described in <a href="/research/emergent-distributed-intelligence#circulation">Emergent Distributed Intelligence: Circulation of Decisions</a>.
           </p>
         </div>
 
@@ -823,10 +824,12 @@
           <p>
             When one agent asks another to act, it can pass on only
             authority it holds and that policy allows to be passed on. A
-            delegate does not inherit the delegator’s role. A useful
+            delegate does not inherit the delegator’s role (the
+            token-exchange model in <a href="https://www.rfc-editor.org/rfc/rfc8693.html" target="_blank" rel="noopener noreferrer">RFC 8693</a> likewise distinguishes the delegating subject from the acting party). A useful
             delegation record carries its purpose, scope, expiry, and
             whether it may be delegated again, and it stays attached to the
-            trace as the work moves between agents.
+            trace as the work moves between agents. How autonomy and delegation are resolved per decision across several agents is treated in
+            <a href="/research/ai-coordination#authority">AI Coordination</a>. A graph that shows an agent how things connect still grants it no authority, as explained in <a href="/research/graph-intelligence-relational-systems#boundary">Graph Intelligence: Graphs Learn Relations. Design Sets the Boundaries.</a>
           </p>
           <code class="quote is-diagram">Delegation record
 ├── Purpose
@@ -937,6 +940,7 @@
             it does not guess. Low-impact reads may continue for a short,
             stated grace period. Anything that moves money, sends data out,
             or touches the physical world fails closed and goes to a person.
+            How hardware sets the limit on how far AI can act is treated in <a href="/research/ai-infrastructure-hardware#decision-constraint">AI Infrastructure &amp; Hardware: Hardware Decides How Far AI Can Act</a>. How a decision moves through a runtime from end to end is shown in <a href="/research/runtime-society#architecture">Runtime Society: How a Decision Moves Through the Runtime</a>.
           </p>
           <code class="quote">
             Policy is authored by people.
@@ -949,7 +953,8 @@
           <h3>Act, Ask, Stop</h3>
           <p>
             Each evaluation ends in one of three results, with its
-            conditions attached:
+            conditions attached (the Decision Law that fixes these limits in advance is described in
+            <a href="https://deus-ex-machina-ism.com/en/decision-law-verifiable-ai-runtime/" target="_blank" rel="noopener noreferrer">Beyond Testing: Building a Verifiable AI Runtime with Decision Law</a>):
           </p>
           <ul>
             <li><strong>Act</strong> — proceed within a stated scope, limit, and period.</li>
@@ -997,7 +1002,10 @@
             operation that was approved, generate the approval screen from
             that same object, rebuild the operation immediately before
             execution, compare, and on any material difference reject it or
-            ask again.
+            ask again. The design is set out in
+            <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">From Human Checks to Approval Binding</a>, and
+            <a href="https://deus-ex-machina-ism.com/en/loopjacking-human-approval-decision-boundary/" target="_blank" rel="noopener noreferrer">Why Can Human Approval Be Hijacked?</a>
+            describes how approval is taken over when it is not bound.
           </p>
         </div>
         <div class="col-text">
@@ -1113,7 +1121,7 @@
             document is a <em>candidate</em> until someone with authority
             confirms its source, scope, and permitted use. The lifecycle
             runs from candidate to reviewed to authorized, and ends at
-            superseded or expired. Only an authorized rule, inside its
+            superseded or expired (see <a href="https://deus-ex-machina-ism.com/en/semantic-chunk-authorized-rule-ledger/" target="_blank" rel="noopener noreferrer">Extending Semantic Chunks into an Authorized Rule Ledger</a>). Only an authorized rule, inside its
             scope, conditions an action. How such rules are kept as
             evidence is covered in
             <a href="/research/knowledge-flow/#semantic-chunk">Knowledge Flow</a>.
@@ -1288,7 +1296,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-note">Where the permitted delay is set depends on the action’s risk. Policy revisions and source changes should also be traceable forward, to the earlier decisions that relied on the old version.</p>
+      <p class="table-note">Where the permitted delay is set depends on the action’s risk. Policy revisions and source changes should also be traceable forward, to the earlier decisions that relied on the old version. How a correction is handled at the evidence level is in <a href="/research/knowledge-flow#correction">Knowledge Flow: When Evidence Is Corrected</a>. How a changed relation is shown is in <a href="/research/graph-intelligence-relational-systems#relation-change">Graph Intelligence: When a relation changes: what the graph can show</a>. A worked re-evaluation on a plant is in <a href="/research/physical-ai-cyber-physical-systems#proof">Physical AI &amp; Cyber-Physical Systems: What Must Be Proven Before Acting</a>.</p>
     </div>
   </section>
 
@@ -1445,7 +1453,8 @@
             leaves out. How are missing evidence and objections handled?
             They are shown, not averaged away. Who may turn an
             evaluation into a business decision? A named approver, with the
-            evidence in front of them.
+            evidence in front of them. The argument for writing the structure, not only approving at the end, is made in
+            <a href="https://deus-ex-machina-ism.com/en/why-human-in-the-loop-fails-loss-of-responsibility-and-human-as-author/" target="_blank" rel="noopener noreferrer">The Real Reason Human-in-the-Loop Fails</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1528,7 +1537,8 @@
             engineering one. It has to be a practiced procedure with a
             known owner, a tested trigger, and a defined way back to
             normal operation. Autonomy that was widened can be narrowed
-            just as fast, and restored in steps as evidence returns.
+            just as fast, and restored in steps as evidence returns. The kill switch’s separation from the agents it stops is
+            worked through in <a href="/research/multi-agent-systems#separated-powers">Multi-Agent Systems</a>. How controls feed back into the system is treated in <a href="/research/public-ai-algorithmic-governance#controls">Public AI &amp; Algorithmic Governance: Who Checks What, When, and What Remains on Record</a>.
           </p>
           <code class="quote">
             A control that depends on
@@ -1603,7 +1613,8 @@
             to an independent reference protects against a compromised
             ledger being quietly rewritten. Between the two there is a
             window, and the right cadence is a decision about how long that
-            window may be for the actions concerned.
+            window may be for the actions concerned. See
+            <a href="https://deus-ex-machina-ism.com/en/when-do-ai-traces-become-provable-decision-trace-ledger-and-unanchored-evidence-window/" target="_blank" rel="noopener noreferrer">When Does AI Evidence Become Provable? Decision Trace Ledgers and the Unanchored Evidence Window</a>.
           </p>
         </div>
         <div class="col-text">

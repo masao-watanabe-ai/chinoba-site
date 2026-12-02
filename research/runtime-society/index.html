@@ -858,10 +858,10 @@ Execution ≠ Trust</code>
           <div class="arch-core">
             <h4>Decision Runtime — who decides, and under what limits</h4>
             <div class="arch-step"><span class="n">1</span><span><b>Signal input</b><br>Normalize inputs, attach source, time, confidence, and context.</span></div>
-            <div class="arch-step"><span class="n">2</span><span><b>Decision Kernel</b> (with Decision Scheduler)<br>Weigh context, risk, and authority; set priority; arbitrate conflicts. Outcome:
+            <div class="arch-step"><span class="n">2</span><span><b>Decision Kernel</b> (with Decision Scheduler)<br>Weigh context, risk, and authority; set priority; arbitrate conflicts (see <a href="https://deus-ex-machina-ism.com/en/decision-runtime-kernel/" target="_blank" rel="noopener noreferrer">Decision Runtime Kernel</a>). Outcome:
               <span class="arch-pills"><span>Act</span><span>Ask</span><span>Stop</span></span></span></div>
-            <div class="arch-step"><span class="n">3</span><span><b>Policy &amp; Boundary</b><br>Is this allowed, allowed with constraints, in need of approval, or prohibited? A boundary is not offset by confidence or business value.</span></div>
-            <div class="arch-step"><span class="n">4</span><span><b>Human Gate</b><br>A person with the right authority approves, rejects, modifies, overrides, escalates, or stops — on evidence and alternatives.</span></div>
+            <div class="arch-step"><span class="n">3</span><span><b>Policy &amp; Boundary</b><br>Is this allowed, allowed with constraints, in need of approval, or prohibited? A boundary is not offset by confidence or business value (<a href="https://deus-ex-machina-ism.com/en/runtime-os-boundary-layer-execution-permission/" target="_blank" rel="noopener noreferrer">Runtime OS Architecture #05: Boundary Layer</a>).</span></div>
+            <div class="arch-step"><span class="n">4</span><span><b>Human Gate</b><br>A person with the right authority approves, rejects, modifies, overrides, escalates, or stops — on evidence and alternatives (<a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">What Is the Human Gate Layer in Runtime OS?</a>).</span></div>
             <div class="arch-step"><span class="n">5</span><span><b>Command Permit</b><br>A limited, expiring authorization for one target and operation. No permit, no execution.</span></div>
           </div>
 
@@ -885,7 +885,7 @@ Execution ≠ Trust</code>
       </ul>
 
       <p class="src-note">
-        <strong>On terminology.</strong> The Runtime OS guide names the
+        <strong>On terminology.</strong> The Signal Input layer is detailed in <a href="https://deus-ex-machina-ism.com/en/runtime-os-signal-input-layer-design/" target="_blank" rel="noopener noreferrer">Detailed Considerations for the Runtime OS: The Signal Input Layer</a>, the pre-execution check in <a href="https://deus-ex-machina-ism.com/en/runtime-os-execution-layer-decision-to-reality/" target="_blank" rel="noopener noreferrer">The Execution Layer of the Runtime OS</a>, and the trace in <a href="https://deus-ex-machina-ism.com/en/runtime-os-decision-trace-ledger-layer/" target="_blank" rel="noopener noreferrer">The Decision Trace / Ledger Layer of Runtime OS</a>. The Runtime OS guide names the
         Decision Kernel, Human Gate, Command Permit, and Decision Trace
         Ledger. “Decision Scheduler” and the Signal Input/Normalization
         layers come from Chinoba's Runtime OS article series. Knowledge /
@@ -967,7 +967,7 @@ Execution ≠ Trust</code>
             <li>Give each agent a local goal and the organization a shared global goal.</li>
             <li>Decide how conflicts resolve in advance: priority rules, policy constraints, risk level, mediation, or escalation to a person.</li>
             <li>Agent agreement or a majority vote does not create authority to act.</li>
-            <li>Keep an intervention path: pause, override, or kill any agent.</li>
+            <li>Keep an intervention path: pause, override, or kill any agent (see <a href="/research/governance-boundary-systems#exceptions-control">Exceptions, Revocation, and Kill Switch</a>).</li>
           </ul>
         </div>
       </div>
@@ -1043,9 +1043,9 @@ Execution ≠ Trust</code>
             <h3>Approval conditions become the execution scope</h3>
             <ul>
               <li>A permit covers one target and one operation. “Prepare this estimate,” “send it to the customer,” “finalize the price,” and “execute payment” are separate Decisions with separate permits.</li>
-              <li>What the approver reviewed is what is permitted. If the content changes after approval, it returns for re-approval (see <a href="/research/trust-infrastructure/#approval-binding">Approval Binding</a>).</li>
+              <li>What the approver reviewed is what is permitted. If the content changes after approval, it returns for re-approval (see <a href="/research/trust-infrastructure/#approval-binding">Approval Binding</a>, and <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">From Human Checks to Approval Binding: Making the Reviewed Action Identical to the Executed Action</a>).</li>
               <li>For knowledge, the verifier is a reviewer who did not extract the claim. Quality assurance sample-audits their approvals independently; a failing lot is held, not released. Each approved claim states its permitted and prohibited uses.</li>
-              <li>Several agents that agree do not amount to verification. A Verifier Agent integrates their results by evidence and conditions, not by majority vote, and hands unresolved issues to a person.</li>
+              <li>Several agents that agree do not amount to verification. A Verifier Agent integrates their results by evidence and conditions, not by majority vote, and hands unresolved issues to a person (<a href="https://deus-ex-machina-ism.com/en/independent-verifier-agent/" target="_blank" rel="noopener noreferrer">Independent Verifier Agents: Don't Let AI Grade Its Own Work</a>).</li>
             </ul>
           </div>
           <div class="col-text">
@@ -1092,7 +1092,7 @@ Execution ≠ Trust</code>
         <li><b>Policy</b><span>What is normally allowed, denied, or needs approval — versioned, testable, evaluated before the decision. An exception is a recorded artifact, not a deleted rule.</span></li>
         <li><b>Boundary</b><span>What must not be crossed, regardless of confidence, trust, or business value. Evaluated first; unknown never counts as clear.</span></li>
         <li><b>Permit</b><span>Execution authorization limited by target, operation, scope, expiry, and use count, re-verified immediately before the external call.</span></li>
-        <li><b>Decision Trace &amp; audit</b><span>A causal record of why each action was allowed — not a log of activity and not the model's chain of thought. Corrections are added, never overwritten.</span></li>
+        <li><b>Decision Trace &amp; audit</b><span>A causal record of why each action was allowed — not a log of activity and not the model's chain of thought. Corrections are added, never overwritten (see <a href="/research/decision-trace-model#evidence-time">When evidence is corrected after the decision</a>).</span></li>
         <li><b>Change management</b><span>Failures and human overrides become reviewed proposals to policies, boundaries, and thresholds — never applied to production automatically.</span></li>
       </ol>
 
@@ -1171,6 +1171,7 @@ Execution ≠ Trust</code>
         <a href="/research/knowledge-flow/">Knowledge Flow</a>, and
         hard boundaries and autonomy control in
         <a href="/research/governance-boundary-systems/">Governance &amp; Boundary Systems</a>.
+        How a runtime applies policy to each decision is treated in <a href="/research/governance-boundary-systems#runtime">Governance &amp; Boundary Systems: Governance at Runtime</a>.
       </p>
     </div>
   </section>
@@ -1191,7 +1192,7 @@ Execution ≠ Trust</code>
       <div class="scenarios">
         <article class="scenario" aria-labelledby="sc1-h">
           <h3 id="sc1-h">Manufacturing: an equipment anomaly</h3>
-          <p class="basis">Basis: Runtime OS guide (manufacturing) and Runtime OS articles</p>
+          <p class="basis">Basis: Runtime OS guide (manufacturing) and Runtime OS articles. The same loop on a plant floor is worked through in <a href="/research/physical-ai-cyber-physical-systems#boundary">Physical AI &amp; Cyber-Physical Systems — The Boundary Between AI Reasoning and Control</a>.</p>
           <ol class="steps">
             <li><b>Signal</b>A temperature sensor reports an anomaly, an inspection agent flags a possible defect, and a worker reports unusual noise. Each is normalized with source, confidence, and context.</li>
             <li><b>Decision</b>The Kernel prioritizes the safety-related Signals and weighs risk and context. The candidate: stop the machine.</li>
@@ -1215,7 +1216,7 @@ Execution ≠ Trust</code>
 
         <article class="scenario" aria-labelledby="sc3-h">
           <h3 id="sc3-h">Finance: a corporate loan with competing priorities</h3>
-          <p class="basis">Basis: Runtime OS article on organizational conflict in financial services</p>
+          <p class="basis">Basis: Runtime OS article on organizational conflict in financial services — <a href="https://deus-ex-machina-ism.com/en/organizational-conflict-in-financial-ai/" target="_blank" rel="noopener noreferrer">AI Can Produce the "Correct Loan Approval," But Organizations Still Stop</a></p>
           <ol class="steps">
             <li><b>Signal</b>An accelerated-approval request arrives for a high-value client. Sales, risk, and compliance agents report different views: retention pressure, foreign-exchange exposure, incomplete regulatory reporting.</li>
             <li><b>Decision</b>The Runtime detects an organizational conflict with low consensus. The question is not whether the model is right but which risk the organization accepts.</li>
@@ -1245,7 +1246,7 @@ Execution ≠ Trust</code>
         <p class="section-lede">
           The same primitives can be placed centrally, at the edge, or
           across independent organizations. “No center” must never mean
-          “no governance.”
+          “no governance.” The buyer, supplier, and logistics scenario is worked through in <a href="/research/ai-coordination#applications">AI Coordination: Five Scenarios, One Pattern</a>.
         </p>
       </div>
 
@@ -1280,7 +1281,7 @@ Execution ≠ Trust</code>
         </div>
         <div class="col-text">
           <h3>What a Delegation Contract defines</h3>
-          <p>Purpose, scope, authority, constraints, expiration, responsibility, re-delegation limits, and revocation. A partner runtime can act, but only inside terms that were explicit from the start and remain traceable to the party that granted them.</p>
+          <p>Purpose, scope, authority, constraints, expiration, responsibility, re-delegation limits, and revocation (see <a href="https://deus-ex-machina-ism.com/en/runtime-os-central-edge-federated-architecture/" target="_blank" rel="noopener noreferrer">How Should a Runtime OS Be Architected? Comparing Centralized, Central–Edge Cooperative, and Federated CDR Edge Models</a>). A partner runtime can act, but only inside terms that were explicit from the start and remain traceable to the party that granted them.</p>
           <p>Trust across runtimes is not a credential. It accrues from how closely a counterpart's past decisions stayed within declared authority and boundary — see <a href="/research/trust-infrastructure/">Trust Infrastructure</a>.</p>
         </div>
       </div>
@@ -1293,7 +1294,7 @@ Execution ≠ Trust</code>
           the terms it relies on; the receiving side decides under its own
           policy. Each organization keeps its own authority, responsibility,
           and full Decision Trace. Only what the contract and the record
-          name moves across.
+          name moves across. Delegation, federated identity, and trace across companies are discussed in <a href="https://deus-ex-machina-ism.com/en/cross-organization-ai-coordination-trust-protocol/" target="_blank" rel="noopener noreferrer">Cross-Organizational AI Coordination — A Trust Protocol Connecting Delegation, Federated Identity, and Decision Trace</a>.
         </p>
 
         <figure class="figure" style="margin:0;">
@@ -1540,7 +1541,7 @@ Execution ≠ Trust</code>
           <div class="idx">03</div>
           <h3>No design for exceptions, stops, escalation</h3>
           <p>Without them, uncertainty becomes action — or silent approval at a timeout.</p>
-          <p class="fix"><b>Instead</b> Treat Ask and Stop as valid outcomes; define escalation paths and fail closed.</p>
+          <p class="fix"><b>Instead</b> Treat Ask and Stop as valid outcomes; define escalation paths and fail closed (see <a href="https://deus-ex-machina-ism.com/en/ai-boundary-design-stopping-conditions/" target="_blank" rel="noopener noreferrer">Boundary Design: The Seven Boundaries That Safely Stop AI</a>).</p>
         </div>
         <div class="concept">
           <div class="idx">04</div>

@@ -395,7 +395,7 @@
         <h2 id="why-h">Accuracy Does Not Justify a Public Decision</h2>
         <p class="section-lede">
           Public AI appears in government procedures, healthcare policy, education,
-          transportation, disaster response, and welfare. In each, the output can
+          transportation, disaster response, and welfare (see <a href="https://deus-ex-machina-ism.com/en/what-is-public-ai/" target="_blank" rel="noopener noreferrer">What Is Public AI? — How AI Is Transforming Public Services</a>). In each, the output can
           change what a person receives, owes, or is able to access.
         </p>
       </div>
@@ -482,7 +482,7 @@
           </tbody>
         </table>
       </div>
-      <p class="table-caption">If one actor or one system fills several rows at once, the later rows stop being independent checks.</p>
+      <p class="table-caption">If one actor or one system fills several rows at once, the later rows stop being independent checks. Related: <a href="https://deus-ex-machina-ism.com/en/why-ai-cannot-bear-responsibility-judgment-and-responsibility-are-inseparable/" target="_blank" rel="noopener noreferrer">Why AI Cannot Bear Responsibility — Why Judgment and Responsibility Cannot Be Separated</a>.</p>
 
       <div class="two-col spaced">
         <div class="col-text">
@@ -490,7 +490,7 @@
           <p>
             AI is good at generating signals: a risk score, a trend, a match.
             What matters socially is which signals are adopted, under which
-            boundaries, and under whose responsibility. Decision Trace Model
+            boundaries, and under whose responsibility. <a href="/research/decision-trace-model#lifecycle">Decision Trace Model</a>
             describes that path:
           </p>
           <code class="quote is-diagram">Event
@@ -521,6 +521,7 @@ Trace</code>
           <p>
             Law, minority protection, safety, and exceptions still have to
             be applied by someone. Observation does not replace that step.
+            Related: <a href="https://deus-ex-machina-ism.com/en/government-ai-decision-runtime/" target="_blank" rel="noopener noreferrer">Can AI “Decide Policy”? — Why DTM and Government Runtime Will Become Necessary</a>.
           </p>
         </div>
       </div>
@@ -608,10 +609,10 @@ Trace</code>
             <tr><th scope="row">Data minimization and privacy</th><td data-label="Who checks, and when">Data protection officer, before data preparation and annually</td><td data-label="What must be true">Only fields needed for the decision are used; sensitive attributes are excluded or tightly governed; retention is limited; consent applies where required, as in health data.</td><td data-label="Record kept">Data inventory, privacy impact assessment, access log, retention schedule</td></tr>
             <tr><th scope="row">Fairness assessment</th><td data-label="Who checks, and when">Analyst independent of the vendor, before deployment and each period after</td><td data-label="What must be true">Error rates and outcomes are compared across groups and across proxies such as postcode or language. <em>E.g. do applicants from one district get flagged more for the same facts?</em></td><td data-label="Record kept">Metrics report, thresholds, mitigation decisions</td></tr>
             <tr><th scope="row">Explainability fit to the decision</th><td data-label="Who checks, and when">Decision owner with communications staff, at design and for each notice template</td><td data-label="What must be true">The citizen gets reasons they can act on: which facts, which rule, how to correct them. Staff see the factors, not only a score.</td><td data-label="Record kept">Explanation templates, comprehension testing with real users</td></tr>
-            <tr><th scope="row">Human review for consequential decisions</th><td data-label="Who checks, and when">Case officer with authority, on every adverse or high-impact case</td><td data-label="What must be true">The reviewer sees the evidence beyond the score, has time and training, and can override without penalty.</td><td data-label="Record kept">Reviewer, evidence viewed, decision, reasons, override flag</td></tr>
-            <tr><th scope="row">Audit logs and decision trace</th><td data-label="Who checks, and when">System owner continuously; internal audit periodically</td><td data-label="What must be true">Input version, model version, recommendation, reviewer, final decision, and notice are linked for each case.</td><td data-label="Record kept">Tamper-evident trace with a defined retention period</td></tr>
+            <tr><th scope="row">Human review for consequential decisions</th><td data-label="Who checks, and when">Case officer with authority, on every adverse or high-impact case</td><td data-label="What must be true">The reviewer sees the evidence beyond the score, has time and training, and can override without penalty (see <a href="/research/governance-boundary-systems#capability-authority">Capability Is Not Authority</a>).</td><td data-label="Record kept">Reviewer, evidence viewed, decision, reasons, override flag</td></tr>
+            <tr><th scope="row">Audit logs and decision trace</th><td data-label="Who checks, and when">System owner continuously; internal audit periodically</td><td data-label="What must be true">Input version, model version, recommendation, reviewer, final decision, and notice are linked for each case.</td><td data-label="Record kept">Tamper-evident trace (see <a href="https://deus-ex-machina-ism.com/en/decision-trace-model-and-ledger-why-ai-systems-need-immutable-history/" target="_blank" rel="noopener noreferrer">Decision Trace Model and Ledger — Why AI Systems Need “Immutable History”</a>) with a defined retention period</td></tr>
             <tr><th scope="row">Independent evaluation</th><td data-label="Who checks, and when">Audit office or outside evaluator, before launch and periodically</td><td data-label="What must be true">The evaluator tests the process as well as the model, with access to logs and contract terms.</td><td data-label="Record kept">Evaluation report and management response</td></tr>
-            <tr><th scope="row">Incident response and suspension</th><td data-label="Who checks, and when">Operations lead and decision owner, when a threshold is crossed</td><td data-label="What must be true">The AI can be paused while the service continues manually; affected people are identified and informed.</td><td data-label="Record kept">Incident record, suspension decision, remediation</td></tr>
+            <tr><th scope="row">Incident response and suspension</th><td data-label="Who checks, and when">Operations lead and decision owner, when a threshold is crossed</td><td data-label="What must be true">The AI can be paused while the service continues manually (see <a href="/research/governance-boundary-systems#exceptions-control">Exceptions, Revocation, and Kill Switch</a>); affected people are identified and informed.</td><td data-label="Record kept">Incident record, suspension decision, remediation</td></tr>
             <tr><th scope="row">Public participation and data governance</th><td data-label="Who checks, and when">Policy owner with resident and community representatives, at design and at each major change</td><td data-label="What must be true">AI does not set society’s rules on its own. Residents can take part in design and oversight through consultation or co-design. Public data is treated as a shared asset: quality, sharing rules, and privacy are governed.</td><td data-label="Record kept">Consultation record, how input changed the design, data-sharing rules</td></tr>
             <tr><th scope="row">Procurement and vendor accountability</th><td data-label="Who checks, and when">Procurement officer and legal counsel, at contract and at renewal</td><td data-label="What must be true">The contract requires logs, documentation, audit access, change notice, subcontractor disclosure, and exit support. The agency keeps accountability.</td><td data-label="Record kept">Contract clauses, change notices, service reports</td></tr>
             <tr><th scope="row">Citizen notice, appeal, and remedy</th><td data-label="Who checks, and when">Appeals office independent of the recommendation, for every adverse decision</td><td data-label="What must be true">The notice says AI supported the decision, gives reasons, deadlines, and how to appeal. Review looks at the case itself, and remedy is real.</td><td data-label="Record kept">Notice sent, appeal file, outcome, time to resolution</td></tr>
@@ -754,16 +755,16 @@ Trace</code>
           <tbody>
             <tr><th scope="row">Historical bias becomes automated exclusion</th><td data-label="How it arises">Training on past decisions that reflected unequal access or enforcement</td><td data-label="Design safeguard">Question whether the label (for example, past “detected fraud”) measures the policy outcome</td><td data-label="Operating safeguard">Disparity monitoring by group; approval before retraining</td></tr>
             <tr><th scope="row">Proxy variables conceal discrimination</th><td data-label="How it arises">Postcode, language, school, or employment gaps stand in for protected traits</td><td data-label="Design safeguard">Feature review and an allow-list of permitted inputs</td><td data-label="Operating safeguard">Test outcomes across groups, not only inputs</td></tr>
-            <tr><th scope="row">Automation bias weakens review</th><td data-label="How it arises">Staff defer to a confident score, especially under workload pressure</td><td data-label="Design safeguard">Show evidence before the score; require reasons when agreeing with high-impact recommendations</td><td data-label="Operating safeguard">Track agreement and override rates; sample audits; training</td></tr>
+            <tr><th scope="row"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng" target="_blank" rel="noopener noreferrer">Automation bias</a> weakens review</th><td data-label="How it arises">Staff defer to a confident score, especially under workload pressure</td><td data-label="Design safeguard">Show evidence before the score; require reasons when agreeing with high-impact recommendations</td><td data-label="Operating safeguard">Track agreement and override rates; sample audits; training</td></tr>
             <tr><th scope="row">Opaque vendor systems prevent accountability</th><td data-label="How it arises">Proprietary models, no log access, undisclosed updates</td><td data-label="Design safeguard">Contract for logs, documentation, and audit rights</td><td data-label="Operating safeguard">Change notification and independent testing</td></tr>
             <tr><th scope="row">Model drift changes outcomes silently</th><td data-label="How it arises">Population, policy, or data sources change; the model is updated</td><td data-label="Design safeguard">Version pinning and release approval</td><td data-label="Operating safeguard">Drift thresholds and re-assessment before updates go live</td></tr>
-            <tr><th scope="row">Citizens cannot contest a decision</th><td data-label="How it arises">Notice says “the system decided” with no reasons or route</td><td data-label="Design safeguard">Contestability built into the notice and process</td><td data-label="Operating safeguard">Appeal time targets; independent reviewers; outcomes feed audit</td></tr>
+            <tr><th scope="row">Citizens cannot contest a decision</th><td data-label="How it arises">Notice says “the system decided” with no reasons or route</td><td data-label="Design safeguard"><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener noreferrer">Contestability</a> built into the notice and process</td><td data-label="Operating safeguard">Appeal time targets; independent reviewers; outcomes feed audit</td></tr>
             <tr><th scope="row">A technically correct model violates policy intent</th><td data-label="How it arises">It optimizes a proxy such as throughput or predicted fraud rather than the policy goal</td><td data-label="Design safeguard">Tie metrics to policy outcomes, such as successful access to support and missed-support rate</td><td data-label="Operating safeguard">Periodic policy review of what the system actually does</td></tr>
             <tr><th scope="row">“Human-in-the-loop” becomes a rubber stamp</th><td data-label="How it arises">The reviewer lacks authority, time, or information</td><td data-label="Design safeguard">Authority to override; escalation path; reasons recorded</td><td data-label="Operating safeguard">Measure review time, override rate, and reversal on appeal</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="table-caption">A near-zero override rate is not proof the system is right. It may mean no one is really reviewing.</p>
+      <p class="table-caption">A near-zero override rate is not proof the system is right. It may mean no one is really reviewing. Related: <a href="https://deus-ex-machina-ism.com/en/why-human-in-the-loop-fails-loss-of-responsibility-and-human-as-author/" target="_blank" rel="noopener noreferrer">The Real Reason Human-in-the-Loop Fails — Why “Human-at-the-End” Loses Responsibility, and the Shift Toward Human-as-Author</a>.</p>
 
       <figure class="figure figure-wide figure-standard">
         <a class="figure-frame" href="assets/16.png"
@@ -825,7 +826,7 @@ Trace</code>
           <h3>Inquiry and application support</h3>
           <p>Helping residents find the right program and complete the right steps in order.</p>
           <p class="eg"><b>AI supports</b>Answers questions, checks missing documents, and sequences related procedures such as those after a birth or job loss.</p>
-          <p class="eg human"><b>Humans decide</b>Legal judgments. Uncertain or rights-affecting cases return to a responsible professional through a Human Gate.</p>
+          <p class="eg human"><b>Humans decide</b>Legal judgments. Uncertain or rights-affecting cases return to a responsible professional through a <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">Human Gate</a>.</p>
           <p class="eg"><b>Evidence and record</b>Policy documents cited, their version, and the handoff.</p>
           <p class="eg recourse"><b>Explanation and remedy</b>A clear route to a person and to written confirmation of what applies.</p>
         </div>
@@ -872,7 +873,7 @@ Trace</code>
         <p class="section-lede">
           Residents live one life across government, healthcare, education, and
           welfare. Public AI can help connect support across those boundaries
-          without erasing them.
+          without erasing them (see <a href="https://deus-ex-machina-ism.com/en/public-ai-relationship-economy-public-economy/" target="_blank" rel="noopener noreferrer">Public AI and the Relationship Economy: Public Economics for the AI Era Connecting Government, Healthcare, and Education</a>).
         </p>
       </div>
 
@@ -895,7 +896,7 @@ Trace</code>
           <p>
             The aim is not one giant database. Each domain keeps its own
             responsibility and authority, and information moves only under
-            informed consent and clear boundaries, when necessary.
+            informed consent and clear boundaries, when necessary. How runtimes across independent organizations keep their own authority while cooperating is treated in <a href="/research/runtime-society#scaling">Runtime Society: From One Runtime to a Society of Runtimes</a>.
           </p>
         </div>
 
@@ -916,14 +917,14 @@ Trace</code>
           <p>
             In education, inferences must be separated from facts and open to
             correction by learners, guardians, and teachers. Judging friendships or
-            personalities is highly risky, and AI should support change rather than assign fixed scores.
+            personalities is highly risky, and AI should support change rather than assign fixed scores. Related: <a href="https://deus-ex-machina-ism.com/en/decision-driven-education/" target="_blank" rel="noopener noreferrer">Transforming Education: A Next-Generation Learning Solution with Decision Trace Model × Multi-Agent Systems</a>.
           </p>
         </div>
       </div>
 
       <div class="callout">
         <div class="callout-label">Measure public value, not only volume</div>
-        <p>Public value is whether people who need support are connected to it, and whether that relationship continues. It is not how many times a service was used, how many cases were processed, or how much cost was cut.</p>
+        <p>Public value is whether people who need support are connected to it, and whether that relationship continues. It is not how many times a service was used, how many cases were processed, or how much cost was cut. The same measure is discussed from the economic side in <a href="/research/ai-economics-intelligence-field-economics#incentives">AI Economics &amp; Intelligence Field Economics</a>.</p>
       </div>
 
       <p class="table-title">Indicators of public value by domain</p>

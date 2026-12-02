@@ -439,7 +439,7 @@
                alt="Diagram titled 'In AI Coordination, Errors Also Flow Through the Network,' showing a planner agent's wrong assumption passed to a coordinator agent, becoming wrong delegation to sales, contract, and payment agents, and resulting in coordinated failure."
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">A wrong assumption does not stay with the agent that made it — it travels through delegation and becomes a failure shared by every agent that trusted it.</figcaption>
+        <figcaption class="figure-caption">A wrong assumption does not stay with the agent that made it — it travels through delegation and becomes a failure shared by every agent that trusted it. Related: <a href="https://deus-ex-machina-ism.com/en/why-multi-agent-systems-fail-real-world-operation/" target="_blank" rel="noopener noreferrer">The Real Difficulty of Multi-Agent AI — Why Most Multi-Agent Systems Never Reach Real-World Operation</a>.</figcaption>
       </figure>
     </div>
   </section>
@@ -477,7 +477,7 @@
             agent “verified,” and a review agent “approval possible” —
             every message delivered correctly — and the resulting action
             can still be wrong. That is a coordination failure, and no
-            message-broker reliability prevents it.
+            message-broker reliability prevents it. How coordination, trust, and incentives fit into one economic model is set out in <a href="/research/ai-economics-intelligence-field-economics#model">AI Economics: A Reference Model for Intelligence Field Economics</a>.
           </p>
           <code class="quote is-diagram">Multiple Agents ≠ Coordinated System
 Communication ≠ Coordination
@@ -494,7 +494,7 @@ Agent Consensus ≠ Organizational Decision</code>
           shifts from “who built the AI?” to “who controls AI
           coordination?” That is the work of an <strong>Agent Orchestration
           Lead</strong>: choosing which agents run in what order, where
-          Human Gates sit, where escalation happens, and where boundaries
+          <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">Human Gates</a> sit, where escalation happens, and where boundaries
           stop execution.
         </p>
       </div>
@@ -709,7 +709,7 @@ Agent Consensus ≠ Organizational Decision</code>
                alt="Diagram titled 'Knowledge Supports Autonomy, Decision Trace Supports Accountability,' showing knowledge flow with source, freshness, meaning, relationship, and trust feeding autonomy and decision, which are recorded in a decision trace of observation, context, knowledge, policy, risk and trust, action, and outcome."
                loading="lazy">
         </a>
-        <figcaption class="figure-caption">Knowledge flow decides how much autonomy is safe; the decision trace makes the resulting decision accountable.</figcaption>
+        <figcaption class="figure-caption"><a href="/research/knowledge-flow">Knowledge flow</a> decides how much autonomy is safe; the <a href="/research/decision-trace-model#structure">decision trace</a> makes the resulting decision accountable.</figcaption>
       </figure>
 
       <div class="sub-block" id="handoff-return">
@@ -779,7 +779,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <li><b>Handled</b><span>It accepts only the next check, a lubrication-history lookup and a visual inspection, and returns the replacement decision to the maintenance manager as an unresolved decision. The ledger records which part moved.</span></li>
           <li><b>Decided</b><span>The maintenance manager decides on replacement once the inspection result is attached. The trace keeps what was handed over, what was returned, and who decided.</span></li>
         </ol>
-        <p class="hf-note"><b>Status.</b> An illustration built from the equipment-anomaly example in Chinoba’s writing on agent working memory. It is a design example, not a deployment result.</p>
+        <p class="hf-note"><b>Status.</b> An illustration built from the equipment-anomaly example in Chinoba’s writing on agent working memory (see <a href="https://deus-ex-machina-ism.com/en/belief-state-memory-for-ai-agents/" target="_blank" rel="noopener noreferrer">Designing AI Agent Memory as a Belief State, Not a Summary</a>). It is a design example, not a deployment result.</p>
       </div>
     </div>
   </section>
@@ -824,7 +824,7 @@ Agent Consensus ≠ Organizational Decision</code>
         <div class="concept">
           <div class="idx">05</div>
           <h3>Independent verification</h3>
-          <p>The verifier uses different context, sources, and criteria than the producer. Agreement between agents sharing the same premise is not correctness.</p>
+          <p>The verifier uses different context, sources, and criteria than the producer. Agreement between agents sharing the same premise is not correctness. See <a href="https://deus-ex-machina-ism.com/en/independent-verifier-agent/" target="_blank" rel="noopener noreferrer">Independent Verifier Agents: Don’t Let AI Grade Its Own Work</a>.</p>
           <p class="eg"><b>In practice</b>The test agent writes tests from the specification, not from the implementer’s code.</p>
         </div>
         <div class="concept">
@@ -957,7 +957,7 @@ Agent Consensus ≠ Organizational Decision</code>
             </tbody>
           </table>
         </div>
-        <p class="table-caption">Design proposal. The reasoning (continue / revise / withdraw; new tasks needing registration; who checks the checker) follows Chinoba’s writing on coordination failures and long-horizon planning; the ledger rules are this page’s design.</p>
+        <p class="table-caption">Design proposal. The reasoning (continue / revise / withdraw; new tasks needing registration; who checks the checker) follows Chinoba’s writing on coordination failures and long-horizon planning; the ledger rules are this page’s design. Related: <a href="https://deus-ex-machina-ism.com/en/adaptive-parallel-reasoning-decision-scheduler/" target="_blank" rel="noopener noreferrer">When Should AI Think in Parallel? Adaptive Parallel Reasoning and the Decision Scheduler</a>.</p>
       </div>
 
       <div class="sub-block" id="hold-resume">
@@ -1049,6 +1049,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <p>
             The same agent sends product information at L4 and needs
             manager approval at L2 before committing to a discount.
+            Related: <a href="https://deus-ex-machina-ism.com/en/autonomy-control-for-ai-agent-coordination/" target="_blank" rel="noopener noreferrer">How to Control AI Agent Autonomy: Designing “Autonomy Control”</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1062,7 +1063,7 @@ Agent Consensus ≠ Organizational Decision</code>
             parameters, the evidence version, the approver, and an
             expiry, so an executor can refuse anything that no longer
             matches. It is a design definition used on this page, not a
-            general industry standard.
+            general industry standard. Design background: <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">From Human Checks to Approval Binding</a>.
           </p>
           <code class="quote">
             Capability is what an agent can do.
@@ -1096,7 +1097,9 @@ Agent Consensus ≠ Organizational Decision</code>
           <p>
             Even a joint decision needs a human <strong>accountable
             owner</strong>; responsibility does not dissolve because the
-            decision was distributed.
+            decision was distributed. The distinction between capability and
+            authority is developed in
+            <a href="/research/governance-boundary-systems#capability-authority">Capability Is Not Authority</a>.
           </p>
         </div>
       </div>
@@ -1141,7 +1144,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <div class="idx">F1</div>
           <h3>Many agents amplify the same error</h3>
           <p>Agents sharing one context, source, or model share one blind spot, and agreement looks like confirmation.</p>
-          <p class="eg fix"><b>Design</b>Independent sources and criteria for the verifier. Treat agreement as a signal, not proof. Resolve conflicts by policy, authority, freshness, and reversibility — never majority vote.</p>
+          <p class="eg fix"><b>Design</b>Independent sources and criteria for the verifier. Treat agreement as a signal, not proof (see <a href="https://deus-ex-machina-ism.com/en/multi-agent-consensus-failure-conflict-logs/" target="_blank" rel="noopener noreferrer">Designing “Non-Agreement” as an Outcome, and the Value of Conflict Logs</a>). Resolve conflicts by policy, authority, freshness, and reversibility — never majority vote.</p>
         </div>
         <div class="concept">
           <div class="idx">F2</div>
@@ -1171,7 +1174,7 @@ Agent Consensus ≠ Organizational Decision</code>
           <div class="idx">F6</div>
           <h3>Connections and deploy rights cross the boundary</h3>
           <p>An agent with network, email, or deploy access acts outside its intended scope — by error or by compromise.</p>
-          <p class="eg fix"><b>Design</b>An execution boundary with egress allow-lists, per-task expiring credentials, staged deploys, pre-commit gates for irreversible actions, and a kill switch.</p>
+          <p class="eg fix"><b>Design</b>An execution boundary with egress allow-lists, per-task expiring credentials, staged deploys, pre-commit gates for irreversible actions, and a <a href="/research/governance-boundary-systems#exceptions-control">kill switch</a>.</p>
         </div>
       </div>
 
@@ -1187,7 +1190,7 @@ Agent Consensus ≠ Organizational Decision</code>
       </figure>
 
       <p class="table-title">Classic distributed-systems failures — amplified by AI judgment</p>
-      <p class="table-caption">The names are familiar; what changes is how much worse each becomes once judgment, delegated authority, and external execution are involved.</p>
+      <p class="table-caption">The names are familiar; what changes is how much worse each becomes once judgment, delegated authority, and external execution are involved. See <a href="https://deus-ex-machina-ism.com/en/ai-coordination-distributed-systems/" target="_blank" rel="noopener noreferrer">Lessons in Coordination Design from Distributed Systems Engineering</a>.</p>
       <div class="table-wrap" style="margin-top:0;">
         <table class="matrix">
           <thead>
@@ -1240,7 +1243,7 @@ Agent Consensus ≠ Organizational Decision</code>
           In each case the outcome depends less on model capability than
           on whether conflicting goals, stale knowledge, missing
           authority, and irreversible actions were anticipated — and
-          whether the gate sits before the effect.
+          whether the gate sits before the effect. How such patterns extend from one runtime to many is treated in <a href="/research/runtime-society#scaling">Runtime Society: From One Runtime to a Society of Runtimes</a>.
         </p>
       </div>
 
@@ -1276,7 +1279,7 @@ Agent Consensus ≠ Organizational Decision</code>
         <div class="essay scenario">
           <div class="kicker">Across organizations</div>
           <h3>Buyer, supplier, and logistics agents</h3>
-          <p>Agents become representatives of their organizations. Identity is not authority: a verified logistics agent still needs a delegation contract and shares only the minimum information the purpose requires.</p>
+          <p>Agents become representatives of their organizations. Identity is not authority (see <a href="https://deus-ex-machina-ism.com/en/cross-organization-ai-coordination-trust-protocol/" target="_blank" rel="noopener noreferrer">Cross-Organizational AI Coordination: A Trust Protocol</a>): a verified logistics agent still needs a delegation contract and shares only the minimum information the purpose requires.</p>
           <div class="flow-line">Discover → Verify → Negotiate → Delegate → Observe → Trace → Renew or revoke</div>
           <div class="gate"><b>Gate</b>Each party keeps an internal trace; only delegations, consent, evidence, and verifiable results go into a shared boundary trace.</div>
         </div>
@@ -1489,7 +1492,7 @@ Agent Consensus ≠ Organizational Decision</code>
             </tr>
             <tr>
               <th scope="row"><a href="/research/multi-agent-systems">Multi-Agent Systems</a></th>
-              <td data-label="Contributes">Specialized agents and the frameworks that implement them</td>
+              <td data-label="Contributes">Specialized agents and the frameworks that implement them (see <a href="/research/multi-agent-systems#connection">Connection Is Not Governance</a>)</td>
               <td data-label="Coordination asks">Roles, contracts, and state that frameworks do not provide on their own</td>
             </tr>
             <tr>

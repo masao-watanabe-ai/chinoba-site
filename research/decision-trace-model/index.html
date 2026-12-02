@@ -550,7 +550,7 @@
             <em>decision</em>: execute, stop, escalate, prioritize. When the
             relationship between the two is never defined, the same signal
             leads one person to execute, another to hold, and another to
-            escalate — and nobody can later say why.
+            escalate — and nobody can later say why. How information becomes meaning and then a decision is treated in <a href="/research/philosophy-of-ai#foundations">Philosophy of AI: From Life to Meaning to Decision</a>.
           </p>
 
           <h3>Mature records, missing reasoning</h3>
@@ -727,7 +727,7 @@
           as knowledge about what to avoid.
         </p>
         <p>
-          The expanded structure may be better named a Meaning Trace. It
+          The expanded structure may be better named a Meaning Trace (see <a href="https://deus-ex-machina-ism.com/en/dtm-2-0-from-decision-trace-to-meaning-trace/" target="_blank" rel="noopener noreferrer">DTM 2.0: From Decision Trace to Meaning Trace</a>). It
           connects this line of work to
           <a href="/research/runtime-society">Runtime Society</a> and
           <a href="/research/trust-infrastructure">Trust Infrastructure</a>.
@@ -819,7 +819,7 @@
         <div class="note-label">Reading the ledger in layers</div>
         <p>
           <strong>Keep what was observed, what was decided, and what
-          happened apart.</strong> A Chinoba article on enterprise traces
+          happened apart.</strong> A Chinoba article on <a href="https://deus-ex-machina-ism.com/en/enterprise-decision-trace-judgment-assets/" target="_blank" rel="noopener noreferrer">collecting enterprise decision traces and turning them into decision assets</a>
           groups records into six layers: Reality (Event, Context),
           Evidence (the sources relied on), Decision (selected, approved,
           deferred, or rejected), Action (Execution), Outcome, and Learning
@@ -874,8 +874,8 @@
         The guides’ ledger example also stores a policy name and version
         next to the boundary (for instance <code>fraud_policy_v2</code>).
         Chinoba’s <a href="/research/knowledge-flow">Knowledge Flow</a>
-        research adds the Evidence Pack and Retrieval Receipt as the records
-        of what a decision relied on.
+        research adds the Evidence Pack and <a href="https://deus-ex-machina-ism.com/en/retrieval-receipt-verifiable-knowledge-acquisition-boundary/" target="_blank" rel="noopener noreferrer">Retrieval Receipt</a> as the records
+        of what a decision relied on. The full set of records is set out in <a href="/research/knowledge-flow#trace">Knowledge Flow: What Was Relied On, and Why It Was Allowed</a>. How records are kept for several cooperating agents is treated in <a href="/research/multi-agent-systems#evidence">Multi-Agent Systems: Evidence and Decision Trace at the Center</a>. Why prediction, decision, and authority are kept apart in public systems is described in <a href="/research/public-ai-algorithmic-governance#principle">Public AI &amp; Algorithmic Governance: Separate Prediction, Decision, and Authority</a>. What an AI economy must be able to prove is treated in <a href="/research/ai-economics-intelligence-field-economics#prove">AI Economics: What an AI Economy Must Prove</a>.
       </p>
     </div>
   </section>
@@ -911,7 +911,8 @@
             “A human reviews if needed” leaves unclear when people should
             step in and what they are responsible for. A designed gate
             states when to escalate, what the person decides, what
-            authority they hold, and how far an override may go.
+            authority they hold, and how far an override may go (see
+            <a href="https://deus-ex-machina-ism.com/en/runtime-os-human-gate-layer/" target="_blank" rel="noopener noreferrer">Human Gate Design: Escalation Triggers, Authority, and Override Scope</a>).
           </p>
           <p>
             The reviewer is not rubber-stamping AI output. In the
@@ -924,6 +925,7 @@
           <h3>Approval Binding</h3>
           <p>
             Approving a summary is not approving an action. Approval Binding
+            (<a href="/research/trust-infrastructure#approval-binding">What the Human Saw Must Be What Runs</a>; <a href="https://deus-ex-machina-ism.com/en/human-check-approval-binding/" target="_blank" rel="noopener noreferrer">blog design article</a>)
             ties what the person reviewed to what is executed — for example
             by hash — and sends the case back for reapproval if the
             content, recipient, or policy changes. It is one of five
@@ -937,7 +939,7 @@
         <div class="col-text">
           <h3>Why the record resists tampering and substitution</h3>
           <ul>
-            <li><strong>Append-only.</strong> Events are never overwritten or deleted. Improvements are recorded as new traces; the past is not rewritten.</li>
+            <li><strong><a href="https://deus-ex-machina-ism.com/en/decision-trace-model-and-ledger-why-ai-systems-need-immutable-history/" target="_blank" rel="noopener noreferrer">Append-only</a>.</strong> Events are never overwritten or deleted. Improvements are recorded as new traces; the past is not rewritten.</li>
             <li><strong>One trace per decision.</strong> A shared <code>trace_id</code> and event order keep causality, not just time order, so the path can be replayed.</li>
             <li><strong>Hash chain.</strong> Each event references the hash of the previous one, so tampering or a missing event is detectable. No full blockchain is required.</li>
             <li><strong>Replay.</strong> Re-run a past decision under the same conditions, or with a different rule or boundary, to compare results.</li>
@@ -976,7 +978,7 @@
           A candidate can be approved, approved with conditions, sent back for
           evidence, held, or stopped. Only the first two may execute, and a
           trace that records only executed decisions loses the cases that
-          matter most.
+          matter most. How candidates are narrowed by conditions before they become a transition is shown in <a href="/research/foundational-ai-technologies#verification-flow">Foundational AI Technologies: Narrowing Candidates With Conditions</a>.
         </p>
       </div>
 
@@ -1080,7 +1082,7 @@
           <ul>
             <li><strong>Policy requires it.</strong> Pricing, credit, and contract exceptions go to the business, finance, or legal owner named for them, and approvals can be required in sequence.</li>
             <li><strong>Risk or impact is high.</strong> Permission changes, refunds, contract changes, continued operation past a threshold, shutdown or restart, quality acceptance, and part substitution are routed to an approver or specialist.</li>
-            <li><strong>Authority is missing.</strong> A requester can submit or revise a plan but cannot approve it, and a final permit cannot issue without the earlier approvals.</li>
+            <li><strong>Authority is missing.</strong> A requester can submit or revise a plan but cannot approve it (<a href="/research/governance-boundary-systems#capability-authority">Capability Is Not Authority</a>), and a final permit cannot issue without the earlier approvals.</li>
             <li><strong>Something is unknown.</strong> Missing access, logs that did not arrive, or outdated evidence are not a pass. They narrow the scope of approval, escalate, ask for more evidence, or allow only reversible, time-limited action.</li>
           </ul>
         </div>
@@ -1132,7 +1134,7 @@
             </ul>
           </div>
         </div>
-        <div class="usecase-source">Source: the Asterion Deal Desk demo article. The customer, figures, and roles belong to a fictional scenario and are not real deal guidance.</div>
+        <div class="usecase-source">Source: the <a href="https://deus-ex-machina-ism.com/en/asterion-deal-desk-commercial-decision-trace-demo/" target="_blank" rel="noopener noreferrer">Asterion Deal Desk demo article</a>. The customer, figures, and roles belong to a fictional scenario and are not real deal guidance. More decision cases are worked through in <a href="/research/case-study#worked-cases">Case Study: Where a Recommendation Becomes an Action, a Handoff, or a Hold</a>.</div>
       </article>
 
       <h3 class="subhead" id="evidence-time" style="scroll-margin-top: 80px;">When evidence is corrected after the decision</h3>
@@ -1188,9 +1190,12 @@
           <p class="dd-note">
             Source versions, a <code>superseded</code> state, and an
             append-only correction policy come from Chinoba’s Decision Trace
-            Fabric article. The DTM guides specify the append-only ledger and
+            Fabric article. Compare
+            <a href="/research/knowledge-flow#correction">Knowledge Flow — When Evidence Is Corrected</a>
+            and <a href="/research/governance-boundary-systems#re-evaluation">Re-evaluating a Decision After It Is Made</a>. The DTM guides specify the append-only ledger and
             never rewriting the past; finding affected decisions through
             evidence references is design guidance, not a defined step.
+            Re-evaluation while a decision is live is treated in <a href="/research/runtime-society#governance">Runtime Society: Governing Decisions While They Happen</a>. A worked correction on a plant is in <a href="/research/physical-ai-cyber-physical-systems#proof">Physical AI &amp; Cyber-Physical Systems: What Must Be Proven Before Acting</a>.
           </p>
         </div>
         <figcaption class="figure-caption">Fig. 06 — A correction is appended and linked. The question asked of the trace decides whether it is read as of then or as of now.</figcaption>
@@ -1246,7 +1251,7 @@
             </ul>
           </div>
         </div>
-        <div class="usecase-source">Source: scenario in the DTM article on decision ambiguity at the boundary. The scores belong to that illustrative scenario.</div>
+        <div class="usecase-source">Source: scenario in the <a href="https://deus-ex-machina-ism.com/en/dtm-runtime-handling-ambiguity/" target="_blank" rel="noopener noreferrer">DTM article on decision ambiguity at the boundary</a>. The scores belong to that illustrative scenario.</div>
       </article>
 
       <article class="usecase" aria-labelledby="uc2-h">
@@ -1283,7 +1288,7 @@
             </ul>
           </div>
         </div>
-        <div class="usecase-source">Source: the article on verifiable autonomy and Decision Law. Autonomy is not binary: Act, Ask, and Stop are decided against laws written in advance, not by model confidence alone.</div>
+        <div class="usecase-source">Source: the article on verifiable autonomy and <a href="https://deus-ex-machina-ism.com/en/decision-law-verifiable-ai-runtime/" target="_blank" rel="noopener noreferrer">Decision Law</a>. Autonomy is not binary: Act, Ask, and Stop are decided against laws written in advance, not by model confidence alone.</div>
       </article>
 
       <article class="usecase" aria-labelledby="uc3-h">
@@ -1470,8 +1475,7 @@
 
       <h3 class="subhead" id="fabric" style="scroll-margin-top: 80px;">Built in, or attached</h3>
       <p class="subhead-lede">
-        Two ways to get a trace, from the Chinoba article on a Decision Trace
-        Fabric. They are meant to share one specification, not become two
+        Two ways to get a trace, from the Chinoba article on a <a href="https://deus-ex-machina-ism.com/en/built-in-attached-decision-trace-fabric/" target="_blank" rel="noopener noreferrer">Decision Trace Fabric</a>. They are meant to share one specification, not become two
         mechanisms. The article suggests running one of each in a single
         high-value domain first, then widening the common specification.
         This is a design proposal, not a shipped component.
@@ -1532,7 +1536,7 @@
         <div class="note-label">A minimal runtime</div>
         <p>
           <strong>The article’s minimum viable kernel has five
-          components.</strong> Chinoba’s Decision Runtime Kernel article
+          components.</strong> Chinoba’s <a href="https://deus-ex-machina-ism.com/en/decision-runtime-kernel/" target="_blank" rel="noopener noreferrer">Decision Runtime Kernel</a> article
           names a Decision Manager, a Policy Engine, a Boundary Enforcement
           Engine, a Human Authority Manager, and a Trace Writer, and says
           the essential architecture is already in place with them. A
@@ -1603,7 +1607,7 @@
         <h2 id="principles-h">Principles and Anti-Patterns</h2>
         <p class="section-lede">
           Four principles from the guides, and nine failure patterns to
-          design against, each with a short fix.
+          design against, each with a short fix. How decisions circulate without a central commander is treated in <a href="/research/emergent-distributed-intelligence#circulation">Emergent Distributed Intelligence: Circulation of Decisions</a>.
         </p>
       </div>
 

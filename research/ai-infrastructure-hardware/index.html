@@ -552,7 +552,8 @@
           <code class="quote">AI infrastructure becomes part of the decision system itself.</code>
 
           <p>
-            Once agents coordinate across boundaries, the
+            Once agents coordinate across boundaries (see
+            <a href="/research/multi-agent-systems#overview">Multi-Agent Systems</a>), the
             infrastructure stops being a neutral substrate
             and starts shaping the decision behavior.
           </p>
@@ -707,8 +708,8 @@
         <div class="col-text">
           <h3>Two Threads Through Every Layer</h3>
           <p>
-            <strong>Knowledge Flow</strong> carries context, state, and
-            meaning between components. <strong>Decision Trace</strong>
+            <strong><a href="/research/knowledge-flow#flow">Knowledge Flow</a></strong> carries context, state, and
+            meaning between components. <strong><a href="/research/decision-trace-model#definition">Decision Trace</a></strong>
             records when, what, and why at each step, so that execution
             can be reproduced, verified, and learned from.
           </p>
@@ -901,6 +902,7 @@
         This table is a qualitative design aid, not a benchmark. Where
         each workload actually belongs depends on the workload, which is
         why the first design principle below is workload first.
+        Related: <a href="https://deus-ex-machina-ism.com/en/chinoba-decision-runtime-edge-governed-agent-execution/" target="_blank" rel="noopener noreferrer">Chinoba Decision Runtime Edge — a lightweight runtime that governs AI agents and operates them safely at the edge</a>.
       </div>
 
       <h3 id="scarce-capacity" style="margin-top: clamp(48px, 6vw, 64px);">When Capacity Is the Constraint</h3>
@@ -990,7 +992,7 @@
           <p>
             A conventional AI stack of CPU, GPU, memory, storage, and
             network can accelerate inference and process data. From a
-            Decision Trace Model perspective, it has no unit for
+            <a href="/research/decision-trace-model#structure">Decision Trace Model</a> perspective, it has no unit for
             deciding: no explicit place where a decision is made,
             constrained, and recorded.
           </p>
@@ -1047,7 +1049,7 @@
         <div class="concept">
           <div class="idx">i</div>
           <h3>Physical AI</h3>
-          <p>Sensors, actuators, and on-board compute decide which observations exist and how quickly a response can reach the physical world.</p>
+          <p>Sensors, actuators, and on-board compute decide which observations exist and how quickly a response can reach the physical world (see <a href="/research/physical-ai-cyber-physical-systems#loop">Physical AI &amp; Cyber-Physical Systems</a>).</p>
         </div>
         <div class="concept">
           <div class="idx">ii</div>
@@ -1081,7 +1083,7 @@
           <p>
             The nodes do not infer causes. A System Twin joins their
             evidence into context, and agents with separated
-            responsibilities propose hypotheses.
+            responsibilities propose hypotheses. Related: <a href="https://deus-ex-machina-ism.com/en/raspberry-pi-virtual-agents-semantic-field-runtime-demo/" target="_blank" rel="noopener noreferrer">Building a Semantic Field Runtime for Manufacturing with Raspberry Pi and Virtual Agents</a>.
           </p>
         </div>
         <div class="col-text">
@@ -1094,9 +1096,10 @@
             <li><strong>Outcome</strong> — the result observed after the response.</li>
           </ul>
           <p>
-            Placing evidence at the edge and judgment behind a human
-            gate is an infrastructure choice. It is also part of the
-            Trust Infrastructure that lets people use AI safely in
+            Placing evidence at the edge and judgment behind a
+            <a href="/research/governance-boundary-systems#runtime">human gate</a>
+            is an infrastructure choice. It is also part of the
+            <a href="/research/trust-infrastructure#architecture">Trust Infrastructure</a> that lets people use AI safely in
             operations.
           </p>
         </div>
@@ -1168,6 +1171,9 @@
         can be L2 or L3; what separates them is whether it implements
         signing keys, a policy cache, a trace, authorization checks, and
         a safe state during communication loss — not CPU or memory.
+        The torque-drift worked case, which asks what must be proven
+        before such a node acts, is in
+        <a href="/research/physical-ai-cyber-physical-systems#proof">Physical AI &amp; Cyber-Physical Systems: What Must Be Proven Before Acting</a>.
       </div>
     </div>
   </section>
@@ -1332,7 +1338,8 @@
           <p>
             A single monolithic die cannot keep scaling. Chiplet
             architecture breaks one large chip into smaller functional
-            dies and reconnects them at high density — trading the
+            dies and reconnects them at high density (die-to-die links are
+            standardized in the <a href="https://www.uciexpress.org/specifications" target="_blank" rel="noopener noreferrer">UCIe specification</a>) — trading the
             limits of one piece of silicon for a system of cooperating
             ones.
           </p>
@@ -1534,16 +1541,18 @@
           <p>
             Responses include new transistor structures, EUV lithography,
             new materials, 3D stacking, better cooling, and chiplet-style
-            integration. AI is also being applied to EDA tools, process
+            integration (see <a href="https://deus-ex-machina-ism.com/en/issues-and-trends-in-semiconductor-technology-and-ai-technology/" target="_blank" rel="noopener noreferrer">Issues and trends in semiconductor technology and AI technology</a>).
+            AI is also being applied to EDA tools, process
             optimization, and, with graph neural networks, to modeling
-            the complex interdependencies in devices and manufacturing.
+            the complex interdependencies in devices and manufacturing
+            (see <a href="https://deus-ex-machina-ism.com/en/semiconductor-technology-and-gnn/" target="_blank" rel="noopener noreferrer">Semiconductor technology and GNN</a>).
           </p>
         </div>
 
         <div class="col-text">
           <h3>LLMs as Explorers, Hardware as the Judge</h3>
           <p>
-            Work extending K-Search to Apple Silicon, in collaboration
+            Work extending <a href="https://deus-ex-machina-ism.com/en/will-llms-replace-gpu-experts-k-search-cuda-to-apple-silicon/" target="_blank" rel="noopener noreferrer">K-Search to Apple Silicon</a>, in collaboration
             with UC Berkeley Sky Lab, treats an LLM not as a one-shot code
             writer but as an explorer that forms hypotheses about
             bottlenecks, while measurement on the real hardware decides
