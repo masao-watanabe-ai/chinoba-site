@@ -1382,7 +1382,7 @@
             </tr>
             <tr>
               <th scope="row">Rule and policy version</th>
-              <td>The decision contract, applied rules, and priorities, with the policy name and version.</td>
+              <td>The decision contract, applied rules, and priorities, with the policy name and version, and who set a threshold and when it changed.</td>
               <td>Replay needs the rules as they stood on the day, not today’s.</td>
               <td>Ledger example; Knowledge Flow</td>
             </tr>
@@ -1531,13 +1531,17 @@
       <div class="note-box">
         <div class="note-label">A minimal runtime</div>
         <p>
-          <strong>Five components are enough to start.</strong> Chinoba’s
-          Decision Runtime Kernel article proposes a Decision Manager, a
-          Policy Engine, a Boundary Enforcement Engine, a Human Authority
-          Manager, and a Trace Writer. The path they enforce is AI inference,
-          policy, boundary, human authority, execution permission, then
-          trace. Context management, agent orchestration, escalation
-          control, and conflict arbitration are added as complexity grows.
+          <strong>The article’s minimum viable kernel has five
+          components.</strong> Chinoba’s Decision Runtime Kernel article
+          names a Decision Manager, a Policy Engine, a Boundary Enforcement
+          Engine, a Human Authority Manager, and a Trace Writer, and says
+          the essential architecture is already in place with them. A
+          rule-based Policy Engine is enough at first. The path they enforce
+          is AI inference, policy, boundary, human authority, execution
+          permission, then trace. Context management, agent orchestration,
+          escalation control, and runtime arbitration are added
+          incrementally as complexity grows. This is a design proposal, not
+          a requirement of the DTM guides.
         </p>
       </div>
 
