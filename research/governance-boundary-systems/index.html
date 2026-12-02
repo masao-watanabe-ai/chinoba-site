@@ -382,6 +382,63 @@
     @media (max-width: 520px) {
       .topbar { flex-wrap: wrap; gap: 8px 16px; }
     }
+
+    /* ---------- Flow figures (HTML/CSS): evaluation and re-evaluation ---------- */
+    .gb-fig {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      padding: clamp(18px, 3vw, 32px);
+    }
+    .gb-fig-title {
+      margin: 0 0 18px;
+      font-size: 12px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--fg-faint);
+    }
+    .gb-sr {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .gb-node {
+      display: block;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--bg-elev-2);
+      padding: 14px 16px;
+      min-width: 0;
+    }
+    .gb-k { display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--fg-faint); }
+    .gb-h { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--fg); }
+    .gb-t { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--fg-mute); }
+    .gb-rec { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-strong); font-size: 13px; line-height: 1.6; color: var(--fg-dim); }
+    .gb-rec strong { color: var(--fg-mute); font-weight: 600; }
+    .gb-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .gb-arrow { margin: 10px 0; text-align: center; font-size: 20px; line-height: 1; color: var(--fg-faint); }
+    .gb-label { margin: 0 0 10px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--fg-dim); }
+    .gb-check { border-color: #60a5fa; }
+    .gb-check .gb-h { color: #60a5fa; }
+    .gb-act { border: 2px solid #4ade80; }
+    .gb-act .gb-h { color: #4ade80; }
+    .gb-ask { border: 2px dashed #fb923c; }
+    .gb-ask .gb-h { color: #fb923c; }
+    .gb-stop { border: 4px double #f87171; }
+    .gb-stop .gb-h { color: #f87171; }
+    .gb-hold { border: 2px dotted #a78bfa; }
+    .gb-hold .gb-h { color: #a78bfa; }
+    .gb-pairs { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .gb-pair { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; gap: 8px; }
+    .gb-pair .gb-ar { align-self: center; text-align: center; color: var(--fg-faint); font-size: 18px; }
+    .gb-pair .gb-ar::before { content: "\2192"; }
+    .gb-bar { margin-top: 14px; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.6; color: var(--fg-mute); background: var(--bg-elev-2); }
+    .gb-bar strong { color: var(--fg); font-weight: 600; }
+    @media (max-width: 720px) {
+      .gb-row { grid-template-columns: 1fr; }
+      .gb-pair { grid-template-columns: 1fr; gap: 4px; }
+      .gb-pair .gb-ar::before { content: "\2193"; }
+      .gb-pair .gb-ar { line-height: 1; }
+    }
   </style>
 </head>
 
@@ -963,11 +1020,283 @@
     </div>
   </section>
 
-  <!-- ============ 05 REFERENCE ARCHITECTURE ============ -->
+  <!-- ============ 05 POLICY AS EXECUTABLE CONDITIONS ============ -->
+  <section class="research-section" id="policy-conditions" aria-labelledby="policy-conditions-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">05 / Policy as Executable Conditions</div>
+        <h2 id="policy-conditions-h">From Business Policy to Executable Conditions</h2>
+        <p class="section-lede">
+          “Payments of one million yen or more require department-head
+          approval” is a sentence people read. A runtime needs the same
+          rule as conditions it can evaluate: which operation, under which
+          version, within which scope, on whose authority — and what to do
+          when any of those cannot be established. Which rule applies,
+          when it is evaluated, and who approved it are governance
+          questions before they are engineering ones.
+        </p>
+      </div>
+
+      <figure class="figure figure-wide figure-standard fig-lead">
+        <div class="gb-fig" role="group" aria-labelledby="gb-a-title" aria-describedby="gb-a-desc">
+          <p class="gb-fig-title" id="gb-a-title">Fig. — One operation candidate, three checks, three outcomes</p>
+          <p class="gb-sr" id="gb-a-desc">An operation candidate is checked for evidence, applicable policy, and authority. If all three are established and within limits, the outcome is Act and the evidence pack, policy version, and permit are recorded. If evidence is insufficient, sources conflict, a threshold is crossed, or the rule allows proposal only, the outcome is Ask and the matter goes to a named person. If no applicable authorized rule exists, a fixed limit is hit, or authority is missing, the outcome is Stop and the reason is recorded.</p>
+
+          <div class="gb-node">
+            <span class="gb-k">Input</span>
+            <span class="gb-h">Operation candidate</span>
+            <span class="gb-t">The tool, arguments, target, and requester the agent proposes to act on.</span>
+          </div>
+          <div class="gb-arrow" aria-hidden="true">↓</div>
+
+          <p class="gb-label">Checked together</p>
+          <ol class="gb-row" role="list">
+            <li class="gb-node gb-check">
+              <span class="gb-k">Check 1</span>
+              <span class="gb-h">Evidence</span>
+              <span class="gb-t">Is there current, in-scope, authorized knowledge for this request?</span>
+            </li>
+            <li class="gb-node gb-check">
+              <span class="gb-k">Check 2</span>
+              <span class="gb-h">Applicable policy</span>
+              <span class="gb-t">Which version and scope apply, and does the rule allow automatic execution?</span>
+            </li>
+            <li class="gb-node gb-check">
+              <span class="gb-k">Check 3</span>
+              <span class="gb-h">Authority</span>
+              <span class="gb-t">Who delegated this, up to what limit, and until when?</span>
+            </li>
+          </ol>
+          <div class="gb-arrow" aria-hidden="true">↓</div>
+
+          <p class="gb-label">Result and the record it leaves</p>
+          <ol class="gb-row" role="list">
+            <li class="gb-node gb-act">
+              <span class="gb-k">Solid green</span>
+              <span class="gb-h">Act</span>
+              <span class="gb-t">All three established and within limits. Proceed within the stated scope and period.</span>
+              <span class="gb-rec"><strong>Record:</strong> Evidence Pack, policy version, permit.</span>
+            </li>
+            <li class="gb-node gb-ask">
+              <span class="gb-k">Dashed orange</span>
+              <span class="gb-h">Ask</span>
+              <span class="gb-t">Evidence short, sources in conflict, a threshold crossed, or a proposal-only rule. A named person decides.</span>
+              <span class="gb-rec"><strong>Record:</strong> what was missing or exceeded, the options, the decision.</span>
+            </li>
+            <li class="gb-node gb-stop">
+              <span class="gb-k">Double red</span>
+              <span class="gb-h">Stop</span>
+              <span class="gb-t">No applicable authorized rule, a fixed limit hit, or authority absent. Nothing executes.</span>
+              <span class="gb-rec"><strong>Record:</strong> the reason and the gap, such as “no applicable authorized rule found.”</span>
+            </li>
+          </ol>
+        </div>
+        <figcaption class="figure-caption">A rule is applied only when its evidence, version, scope, and authority can all be shown. Otherwise the request is routed, not guessed.</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>A Sentence Is Not a Condition</h3>
+          <p>
+            A rule written for readers leaves out what a runtime needs.
+            To be evaluated, a rule carries its scope (organization,
+            product, region, process, period), a version with effective and
+            expiry dates, the person who approved it, and a usage
+            constraint — reference only, proposal only, human check
+            required, no automatic execution. Expressed as policy or in a
+            domain-specific language, it can be tested and applied the
+            same way each time, while the source text stays attached as
+            its evidence.
+          </p>
+          <p>
+            Extraction is not authorization. A rule a model pulled from a
+            document is a <em>candidate</em> until someone with authority
+            confirms its source, scope, and permitted use. The lifecycle
+            runs from candidate to reviewed to authorized, and ends at
+            superseded or expired. Only an authorized rule, inside its
+            scope, conditions an action. How such rules are kept as
+            evidence is covered in
+            <a href="/research/knowledge-flow/#semantic-chunk">Knowledge Flow</a>.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>When the Rule Cannot Be Established</h3>
+          <ul>
+            <li><strong>No applicable authorized rule.</strong> The runtime does not borrow a similar-looking one. It stops and says that none was found.</li>
+            <li><strong>Evidence insufficient, or rules in conflict.</strong> It asks. A conflict is not settled by ranking.</li>
+            <li><strong>Rule authorized, but implementation unverified, or proposal-only.</strong> The agent may propose; it does not execute automatically.</li>
+            <li><strong>Unknown stays unknown.</strong> A missing fact is never read as “no problem.”</li>
+          </ul>
+          <p>
+            Technical limits are not business authorization. A sandbox
+            budget — time, memory, input and output — says what can be
+            done. A risk budget — amount, data, impact, autonomy — says
+            what may be done, and exceeding it produces Ask, even when the
+            execution itself succeeded.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="One contract-review request under three conditions, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="One contract-review request under three conditions">
+          <thead>
+            <tr><th scope="col">Condition found</th><th scope="col">Result</th><th scope="col">What proceeds, or who decides</th><th scope="col">Record left</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Within standard terms, risk low, latest review criteria confirmed</th><td><strong>Act</strong></td><td>The agent prepares the internal review result. Signing and sending stay with a person.</td><td>Clause-to-standard mapping, criteria version, Evidence Pack.</td></tr>
+            <tr><th scope="row">No liability cap, or another deviation from standard terms</th><td><strong>Ask</strong></td><td>Legal and the accountable approver, shown the deviation, related cases, and alternatives. A past exception is not applied automatically; its conditions are checked first.</td><td>The deviation, rule and version, the approver’s decision and its expiry.</td></tr>
+            <tr><th scope="row">Latest criteria cannot be confirmed, or no applicable authorized rule</th><td><strong>Stop</strong> automatic approval</td><td>Recommendation only, or hold. The owner of the criteria is notified.</td><td>What could not be confirmed, the scope searched, who was told.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A design illustration drawn from a contract-review design, not a report from a deployed system. Contract execution and external transmission go through a Human Gate in every row. Thresholds depend on the organization.</p>
+    </div>
+  </section>
+
+  <!-- ============ 06 RE-EVALUATION ============ -->
+  <section class="research-section" id="re-evaluation" aria-labelledby="re-evaluation-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">06 / Re-evaluation</div>
+        <h2 id="re-evaluation-h">Re-evaluating a Decision After It Is Made</h2>
+        <p class="section-lede">
+          An approval is a judgment about conditions at one moment. The
+          evidence behind it can be superseded, the policy revised, the
+          delegation withdrawn, the operation edited, the risk raised. A
+          governed system states in advance which changes reopen a
+          decision, which check it returns to, and what it keeps.
+        </p>
+      </div>
+
+      <figure class="figure figure-wide figure-standard fig-lead">
+        <div class="gb-fig" role="group" aria-labelledby="gb-b-title" aria-describedby="gb-b-desc">
+          <p class="gb-fig-title" id="gb-b-title">Fig. — A decision on record, and what reopens it</p>
+          <p class="gb-sr" id="gb-b-desc">A decision on record, bound to its evidence version, policy revision, authority, and operation, reopens when a condition changes. Superseded evidence returns to the evidence check. A policy revision returns to policy evaluation. Withdrawn authority or an expired or used approval returns to authorization. An edited operation becomes a new decision. Rising risk or degraded evidence assurance returns to the autonomy level. The result is Hold, Re-approve, or Stop. The trace keeps the original decision, the change, and the re-evaluation linked to the original.</p>
+
+          <div class="gb-node">
+            <span class="gb-k">Start</span>
+            <span class="gb-h">Decision on record</span>
+            <span class="gb-t">Bound to an evidence version, policy revision, authority, operation, and expiry. Execution proceeds only while the rebuilt operation still matches.</span>
+          </div>
+          <div class="gb-arrow" aria-hidden="true">↓</div>
+
+          <p class="gb-label">A condition changes → the check it returns to</p>
+          <ol class="gb-pairs" role="list">
+            <li class="gb-pair">
+              <span class="gb-node">Evidence superseded, expired, or revoked</span>
+              <span class="gb-ar" aria-hidden="true"></span>
+              <span class="gb-node gb-check"><span class="gb-h">Evidence check</span></span>
+            </li>
+            <li class="gb-pair">
+              <span class="gb-node">Policy revision changes</span>
+              <span class="gb-ar" aria-hidden="true"></span>
+              <span class="gb-node gb-check"><span class="gb-h">Policy evaluation</span></span>
+            </li>
+            <li class="gb-pair">
+              <span class="gb-node">Delegation withdrawn; approval expired or already used</span>
+              <span class="gb-ar" aria-hidden="true"></span>
+              <span class="gb-node gb-check"><span class="gb-h">Authorization</span></span>
+            </li>
+            <li class="gb-pair">
+              <span class="gb-node">Operation edited after approval</span>
+              <span class="gb-ar" aria-hidden="true"></span>
+              <span class="gb-node gb-check"><span class="gb-h">New decision</span> <span class="gb-t">child of the original</span></span>
+            </li>
+            <li class="gb-pair">
+              <span class="gb-node">Risk or anomaly rises; evidence assurance degrades</span>
+              <span class="gb-ar" aria-hidden="true"></span>
+              <span class="gb-node gb-check"><span class="gb-h">Autonomy level</span></span>
+            </li>
+          </ol>
+          <div class="gb-arrow" aria-hidden="true">↓</div>
+
+          <p class="gb-label">Result</p>
+          <ol class="gb-row" role="list">
+            <li class="gb-node gb-hold">
+              <span class="gb-k">Dotted purple</span>
+              <span class="gb-h">Hold</span>
+              <span class="gb-t">Pause until the changed condition is re-established. Nothing executes meanwhile.</span>
+            </li>
+            <li class="gb-node gb-ask">
+              <span class="gb-k">Dashed orange</span>
+              <span class="gb-h">Re-approve</span>
+              <span class="gb-t">Ask again. A named approver sees what changed since the first decision.</span>
+            </li>
+            <li class="gb-node gb-stop">
+              <span class="gb-k">Double red</span>
+              <span class="gb-h">Stop</span>
+              <span class="gb-t">Authority gone or a boundary hit. Unused permits are withdrawn.</span>
+            </li>
+          </ol>
+          <div class="gb-bar"><strong>Trace keeps:</strong> the original decision, unchanged · the change that reopened it · the re-evaluation, linked back to the original.</div>
+        </div>
+        <figcaption class="figure-caption">Each change returns to the earliest check that no longer holds, and ends in Hold, Re-approve, or Stop.</figcaption>
+      </figure>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Return to the Check That Changed</h3>
+          <p>
+            Not every change restarts the whole path. Superseded evidence
+            reopens the evidence check; a revised policy reopens policy
+            evaluation; a withdrawn delegation reopens authorization. What
+            matters is that the triggers are named beforehand, and that a
+            change which could alter the decision is treated as a new
+            decision, not as a minor edit.
+          </p>
+          <p>
+            The state of the evidence infrastructure is a trigger too.
+            When the commitment that makes records independently
+            verifiable falls behind its permitted window, high-impact
+            actions go to a person first, and are suspended if the delay
+            continues. The runtime should not keep doing what it can no
+            longer prove.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Modify Is a New Decision</h3>
+          <p>
+            If an approver changes the amount, the destination, or a
+            condition, the original approval is not overwritten. The change
+            creates a child decision: policy and boundary are evaluated
+            again on the new inputs, and a new binding is issued. A timeout
+            invalidates the request. An override is its own decision, with
+            explicit authority, reason, scope, and expiry.
+          </p>
+          <p>
+            Mechanics of binding an approval to its operation are in
+            <a href="/research/trust-infrastructure/#approval-binding">Trust Infrastructure</a>.
+            Here the point is narrower: the first decision stays on record
+            as made, so a reviewer can see what was decided, what changed,
+            and what was decided next.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="Re-evaluation triggers, return points, and records, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Re-evaluation triggers, where each returns to, typical result, and what the trace keeps">
+          <thead>
+            <tr><th scope="col">Trigger</th><th scope="col">Returns to</th><th scope="col">Typical result</th><th scope="col">Trace keeps</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Evidence superseded, expired, revoked, or newly in conflict</th><td>Evidence check</td><td>Hold until a current Evidence Pack exists; Ask if sources conflict.</td><td>Old and new source versions; the changed Evidence Pack hash.</td></tr>
+            <tr><th scope="row">Policy revision changes</th><td>Policy evaluation</td><td>Re-evaluate; Re-approve if the change could alter the decision.</td><td>Policy revision before and after; the new result.</td></tr>
+            <tr><th scope="row">Delegation withdrawn, approval expired or already used</th><td>Authorization</td><td>Stop; withdraw unused permits.</td><td>Who revoked, why, what it affected; permit state.</td></tr>
+            <tr><th scope="row">Operation differs from the approved one</th><td>New decision</td><td>Reject, or Ask again as a child decision.</td><td>Approved and rebuilt operation side by side; the difference.</td></tr>
+            <tr><th scope="row">Risk or anomaly rises</th><td>Boundary and autonomy level</td><td>Narrow autonomy: Ask, throttle, isolate, or Stop.</td><td>What was observed; the state change and who made it.</td></tr>
+            <tr><th scope="row">Evidence assurance degrades, such as a delayed external commitment</th><td>Autonomy level</td><td>High-impact actions to a person; suspend if it persists; deny where external evidence is required.</td><td>Age of the oldest unconfirmed record; the policy that applied.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Where the permitted delay is set depends on the action’s risk. Policy revisions and source changes should also be traceable forward, to the earlier decisions that relied on the old version.</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 REFERENCE ARCHITECTURE ============ -->
   <section class="research-section" id="architecture" aria-labelledby="architecture-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">05 / Reference Architecture</div>
+        <div class="section-label">07 / Reference Architecture</div>
         <h2 id="architecture-h">Reference Architecture</h2>
         <p class="section-lede">
           A conceptual arrangement, not a product design. The important
@@ -1102,14 +1431,53 @@
           </p>
         </div>
       </div>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Governing the Agents That Evaluate</h3>
+          <p>
+            When several agents assess evidence, rule compliance,
+            counter-arguments, or outcomes, what they produce is a
+            candidate for judgment, not a verdict. Three questions still
+            belong to people. Who sets the criteria? People with the
+            authority to write them, in versions that can be reviewed,
+            because criteria carry values and a metric cannot add what it
+            leaves out. How are missing evidence and objections handled?
+            They are shown, not averaged away. Who may turn an
+            evaluation into a business decision? A named approver, with the
+            evidence in front of them.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>Gaps and Dissent Stay Visible</h3>
+          <p>
+            Several agents built on the same model, data, and metrics
+            repeat one another’s errors, so counting votes is not
+            governance. When evaluators disagree, or evidence is absent,
+            the result is the point of disagreement and the missing
+            piece, passed to a named person to hold, return, or approve as
+            an exception. Unknown is a state to resolve, not a pass.
+          </p>
+          <p>
+            A monitoring coordinator is a control plane that integrates
+            observations and moves an operating state — normal, observe,
+            ask, throttle, isolate, stop. It does not decide what is
+            correct. What is observed is the structure of decisions, not
+            individuals, using the minimum data the purpose needs, and the
+            evaluation mechanism is itself reviewed for the behavior it
+            produces. Role separation among reviewers is worked through in
+            <a href="/research/multi-agent-systems/#review-roles">Multi-Agent Systems</a>.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ============ 06 EXCEPTIONS, REVOCATION, AND KILL SWITCH ============ -->
+  <!-- ============ 08 EXCEPTIONS, REVOCATION, AND KILL SWITCH ============ -->
   <section class="research-section" id="exceptions-control" aria-labelledby="exceptions-control-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / Exceptions, Revocation, and Kill Switch</div>
+        <div class="section-label">08 / Exceptions, Revocation, and Kill Switch</div>
         <h2 id="exceptions-control-h">Exceptions, Revocation, and Kill Switch</h2>
         <p class="section-lede">
           A boundary that cannot bend will be bypassed, and a boundary that
@@ -1193,11 +1561,11 @@
     </div>
   </section>
 
-  <!-- ============ 07 WHAT A GOVERNANCE BOUNDARY MUST PROVE ============ -->
+  <!-- ============ 09 WHAT A GOVERNANCE BOUNDARY MUST PROVE ============ -->
   <section class="research-section" id="prove" aria-labelledby="prove-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / What a Governance Boundary Must Prove</div>
+        <div class="section-label">09 / What a Governance Boundary Must Prove</div>
         <h2 id="prove-h">What a Governance Boundary Must Prove</h2>
         <p class="section-lede">
           A boundary is only as good as what it can show afterwards. For an
@@ -1251,6 +1619,21 @@
         </div>
       </div>
 
+      <div class="table-wrap" role="region" aria-label="Which boundary leaves which record, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Which boundary evaluates what, and what each record can and cannot show">
+          <thead>
+            <tr><th scope="col">Boundary</th><th scope="col">What is evaluated</th><th scope="col">Record, and what it lets you confirm later</th><th scope="col">What it does not show</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Capability admission</th><td>Permissions, data egress, dependencies, resilience to injected instructions.</td><td>Skill approval record: which version was approved, for which environment, under which conditions and expiry.</td><td>That it stays acceptable after a change. Defined re-review triggers cover that.</td></tr>
+            <tr><th scope="row">Knowledge retrieval</th><td>Whether a source may be read, and separately whether it may be used for this purpose.</td><td>Retrieval Receipt and Evidence Pack: what was accepted and what was excluded, with reasons such as superseded, out of scope, or not authorized.</td><td>That the corpus was complete, the inputs correct, or the policy appropriate.</td></tr>
+            <tr><th scope="row">Decision and approval</th><td>Purpose, evidence, policy, authority, and Act, Ask, or Stop.</td><td>Decision Trace: who approved what, bound to which operation, on which evidence.</td><td>That the rule applied was the right one.</td></tr>
+            <tr><th scope="row">External execution</th><td>Destination, payload, secrets, and policy at the moment of the call.</td><td>Execution-boundary receipt (for example Pipelock): which communication was allowed or denied under which policy version.</td><td>That the rule was right, that no traffic bypassed the boundary, or that the business decision was correct.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A communication that conforms to policy can still be the wrong business action, which is why the receipts are read together with the Decision Trace. How retrieval receipts are built is in <a href="/research/knowledge-flow/#retrieval-not-decision">Knowledge Flow</a>; their place in the wider record chain is in <a href="/research/trust-infrastructure/">Trust Infrastructure</a>.</p>
+
       <figure class="figure figure-wide figure-standard">
         <a class="figure-frame" href="assets3/14.png"
            data-lightbox aria-label="Open the worked example of a Decision Trace log">
@@ -1263,11 +1646,11 @@
     </div>
   </section>
 
-  <!-- ============ 08 PRACTICAL BOUNDARY PATTERNS ============ -->
+  <!-- ============ 10 PRACTICAL BOUNDARY PATTERNS ============ -->
   <section class="research-section" id="patterns" aria-labelledby="patterns-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">08 / Practical Boundary Patterns</div>
+        <div class="section-label">10 / Practical Boundary Patterns</div>
         <h2 id="patterns-h">Practical Boundary Patterns</h2>
         <p class="section-lede">
           The same boundaries take different shapes in different work.
@@ -1296,11 +1679,11 @@
     </div>
   </section>
 
-  <!-- ============ 09 ADOPTION SEQUENCE ============ -->
+  <!-- ============ 11 ADOPTION SEQUENCE ============ -->
   <section class="research-section" id="adoption" aria-labelledby="adoption-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">09 / Adoption Sequence</div>
+        <div class="section-label">11 / Adoption Sequence</div>
         <h2 id="adoption-h">Adoption Sequence</h2>
         <p class="section-lede">
           No one needs to build the whole architecture before starting.
