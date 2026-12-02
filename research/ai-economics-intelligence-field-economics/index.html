@@ -322,6 +322,79 @@
       background: rgba(125, 183, 255, 0.04);
     }
 
+    /* ---------- Flows-before-money figure (HTML/CSS) ---------- */
+    .vflow {
+      margin: clamp(20px, 3vw, 28px) 0 0;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      border-radius: 4px;
+      padding: 26px clamp(16px, 3vw, 32px) 24px;
+    }
+    .vflow-chain {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      column-gap: 22px;
+    }
+    .vflow-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      padding: 12px 10px;
+      background: rgba(255,255,255,0.015);
+    }
+    .vflow-step + .vflow-step::before {
+      content: "→";
+      position: absolute;
+      left: -19px;
+      top: 14px;
+      color: var(--fg-faint);
+      font-size: 14px;
+    }
+    .vflow-step.is-money { border-style: dotted; }
+    .vflow-idx { font-size: 11px; letter-spacing: 2px; color: var(--fg-faint); }
+    .vflow-name { font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.35; }
+    .vflow-moves { font-size: 12.5px; color: var(--fg-mute); line-height: 1.55; }
+    .vflow-cap {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      font-family: "Courier New", monospace;
+    }
+    .vflow-return {
+      margin: 18px 0 0;
+      padding: 10px 14px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--fg-mute);
+    }
+    .vflow-return strong { color: var(--fg); font-weight: 600; }
+    .vflow-key {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--fg-faint);
+    }
+    .vflow-key strong { color: var(--fg-mute); font-weight: 600; }
+    @media (max-width: 900px) {
+      .vflow-chain { grid-template-columns: 1fr; row-gap: 26px; }
+      .vflow-step + .vflow-step::before { content: "↓"; left: 14px; top: -22px; }
+    }
+
     /* ---------- Tables ---------- */
     .table-wrap {
       margin-top: clamp(40px, 5vw, 56px);
@@ -807,6 +880,81 @@ but the best intelligence field.</code>
         <figcaption class="figure-caption">The value creation loop: knowledge, evidence, trust, incentives, governance, and learning.</figcaption>
       </figure>
 
+      <div class="fig-lead" id="flows-before-money">
+        <h3>Value Circulates Before Money Appears</h3>
+        <p>Conventional accounting starts where money changes hands. Before that point, an organization has already acquired knowledge, understood a situation, compared options, chosen safely, and built enough trust for the relationship to continue. Treating those as flows in their own right shows where value is made, and why revenue is better read as an outcome of the earlier flows than as their starting point.</p>
+      </div>
+      <figure class="vflow" aria-labelledby="vflow-cap">
+        <ol class="vflow-chain">
+          <li class="vflow-step">
+            <span class="vflow-idx">01</span>
+            <span class="vflow-name">Knowledge Flow</span>
+            <span class="vflow-moves">Documents, rules, and past cases reach the person or AI that needs them.</span>
+            <span class="vflow-cap">Knowledge Capital</span>
+          </li>
+          <li class="vflow-step">
+            <span class="vflow-idx">02</span>
+            <span class="vflow-name">Context Flow</span>
+            <span class="vflow-moves">The current situation, goal, and constraints are understood.</span>
+          </li>
+          <li class="vflow-step">
+            <span class="vflow-idx">03</span>
+            <span class="vflow-name">Decision Flow</span>
+            <span class="vflow-moves">Options are compared, one is chosen, and the reasons are recorded.</span>
+            <span class="vflow-cap">Decision Capital</span>
+          </li>
+          <li class="vflow-step">
+            <span class="vflow-idx">04</span>
+            <span class="vflow-name">Trust Flow</span>
+            <span class="vflow-moves">Authority, boundaries, and human gates are checked before action.</span>
+            <span class="vflow-cap">Trust Capital</span>
+          </li>
+          <li class="vflow-step">
+            <span class="vflow-idx">05</span>
+            <span class="vflow-name">Relationship Flow</span>
+            <span class="vflow-moves">Continued use, collaboration, and standing accumulate.</span>
+            <span class="vflow-cap">Relationship Capital</span>
+          </li>
+          <li class="vflow-step">
+            <span class="vflow-idx">06</span>
+            <span class="vflow-name">Value Flow</span>
+            <span class="vflow-moves">Benefits arise for participants, whether or not they are paid for.</span>
+          </li>
+          <li class="vflow-step is-money">
+            <span class="vflow-idx">07</span>
+            <span class="vflow-name">Money Flow</span>
+            <span class="vflow-moves">Revenue and profit appear as an outcome.</span>
+          </li>
+        </ol>
+        <p class="vflow-return"><strong>Learning return (dashed frame).</strong> Results and decision records update knowledge, rules, and relationships, which feed the next cycle at step 01.</p>
+        <ul class="vflow-key">
+          <li><strong>→ Arrow:</strong> the earlier stage makes the next one possible. It does not mean that money or data is transferred.</li>
+          <li><strong>Blue label:</strong> the form of capital that stage builds.</li>
+          <li><strong>Dotted box:</strong> money is the last stage, an outcome, and not where value starts.</li>
+        </ul>
+        <figcaption class="figure-caption" id="vflow-cap">Seven flows from knowledge to money, read left to right on wide screens and top to bottom on narrow ones. A conceptual reading aid, not measured data.</figcaption>
+      </figure>
+
+      <div class="fig-lead">
+        <h3>Four Forms of Capital</h3>
+        <p>The same circulation can be read as four stocks that it builds up or wears down. They overlap with the eight assets above and are a coarser grouping of them; each has a condition under which it counts.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Four forms of capital, what each makes possible, and when it counts, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Four forms of capital in an intelligence field">
+          <thead>
+            <tr><th scope="col">Capital</th><th scope="col">What it is</th><th scope="col">What it makes possible</th><th scope="col">Condition for it to count</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Knowledge Capital</th><td>Knowledge held by an organization or region.</td><td>Better and more consistent decisions.</td><td>It is in a state people and AI can use for a decision. Volume of documents alone does not count.</td></tr>
+            <tr><th scope="row">Decision Capital</th><td>Past decisions, the reasons behind them, their outcomes, and what was learned.</td><td>Organizational learning; a successor does not start from zero.</td><td>Decisions are recorded with reasons and outcomes, and can be reused in later decisions.</td></tr>
+            <tr><th scope="row">Trust Capital</th><td>A state in which people and organizations collaborate with confidence and delegate roles to AI.</td><td>Collaboration and delegation without re-verifying every step.</td><td>Explainability, consistency, accountability, boundaries, and human gates are in place.</td></tr>
+            <tr><th scope="row">Relationship Capital</th><td>Relationships among people, AI, organizations, and regions: continued use, collaboration, reputation, community.</td><td>New value that neither party could create alone.</td><td>The history is kept current (when it began, how strong, recently active), and stale relationships are not treated as live.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Relationship Capital in particular is not an accounting asset, and its history can be wrong or out of date. Inferring relationships a person does not know about, or unilaterally evaluating people through them, is among the misuses to guard against.</p>
+
       <div class="capital-note">
         <h3>Assets, Not Scores</h3>
         <p>
@@ -908,10 +1056,128 @@ Trust is what they can rely on.</code>
     </div>
   </section>
 
+  <section class="research-section" id="trust-cost" aria-labelledby="trust-cost-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">05 / Trust and Transaction Cost</div>
+        <h2 id="trust-cost-h">Trust and Transaction Cost</h2>
+        <p class="section-lede">
+          Trust changes economic activity by changing which checks have to be repeated. Where evidence, authority, and boundaries can be verified once and reused, routine work moves faster and attention goes to cases that need judgment. This section follows one concrete setting, business-to-business purchasing, to show where the cost sits and what replaces a single trust score.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Trust Reduces the Cost of Verification</h3>
+          <p>
+            Every purchase rests on expectations: the goods will arrive, payment will be taken at the displayed price, personal data will not be misused, a defective item can be returned. If each condition had to be checked from scratch every time, transactions would cost far more time and effort. Trust, in this sense, is not only a feeling. It is a mechanism that lowers the friction of verifying and negotiating so that exchange can be repeated.
+          </p>
+          <p>
+            The same holds between companies. A partner is expected to honor the contract, keep the agreed quality, report delivery problems, and handle confidential information. Such expectations are what let companies collaborate over the long term, and what a single failure can remove.
+          </p>
+        </div>
+        <div class="col-text">
+          <h3>One Supplier, Many Separate Facts</h3>
+          <p>
+            A supplier can be reliable for standard parts and lack quality evidence for a new material. A contract can remain valid while the account manager’s authority to approve a purchase order has expired. Delivery may have been strong in the past, while the commitment after a specification change has not been verified.
+          </p>
+          <p>
+            A single rating of “preferred, cautionary, or ineligible” hides these differences. What a buyer needs to know is how far this transaction, under these conditions and at this point in time, may safely proceed automatically.
+          </p>
+          <code class="quote is-diagram">Not “is this supplier good?”
+but “how far may this action
+proceed, now?”</code>
+        </div>
+      </div>
+
+      <div class="fig-lead">
+        <h3>Four Trust States, Four Routes</h3>
+        <p>The state belongs to a transaction, not to a company: it combines the contract, the contact’s authority, the quality evidence, the capacity to deliver, and the intended use of data. AI selects a route rather than issuing pass or fail.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Four trust states and the route each one takes, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Four trust states and the route each one takes">
+          <thead>
+            <tr><th scope="col">Trust state</th><th scope="col">What is true</th><th scope="col">What may proceed</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Eligible for automated processing</th><td>Required evidence, authority, constraints, and freshness are all met.</td><td>Purchase orders, quote comparison, routine approvals, and priority access can be automated.</td></tr>
+            <tr><th scope="row">Conditionally eligible</th><td>Some uncertainty or additional conditions remain.</td><td>Proceeds under guardrails: an amount cap, restricted items, or an added approver.</td></tr>
+            <tr><th scope="row">Review required</th><td>Evidence or verification is insufficient.</td><td>Routed to procurement, quality, legal, finance, or another accountable function.</td></tr>
+            <tr><th scope="row">Prohibited</th><td>The contract has expired, authority is exceeded, a material contradiction exists, or a sanction or regulation applies.</td><td>Excluded from decision evidence, automated execution, and priority access.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">“Priority access” here is not favored treatment. It is the ability to move faster to the next action, such as a request for quotation, an order, or a payment, because verifiable evidence is already in place. How a trust state is built and enforced at the point of execution is covered in <a href="/research/trust-infrastructure/#trust-state">Trust Infrastructure — A Trust State per Transaction</a>.</p>
+
+      <div class="fig-lead">
+        <h3>Example: Four Suppliers for a New Part</h3>
+        <p>Who provides what, who uses it, and where value arises can be followed row by row. This is an illustrative design example, not an observed result: the suppliers are hypothetical.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Example of four suppliers handled by trust state for a new part, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Example of four suppliers handled by trust state for a new part">
+          <thead>
+            <tr><th scope="col">Candidate</th><th scope="col">What the supplier has provided</th><th scope="col">Trust state</th><th scope="col">What the buyer does next</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Supplier A</th><td>Valid NDA and master agreement; qualified material; current lot-quality records; a contact with valid authority.</td><td>Eligible for automated processing</td><td>Issues a priority request for quotation; moves to standard approval within the authorized limit.</td></tr>
+            <tr><th scope="row">Supplier B</th><td>Valid contract and quality status, but no approval for the changed specification.</td><td>Conditionally eligible</td><td>Issues the request, but requires quality approval before ordering.</td></tr>
+            <tr><th scope="row">Supplier C</th><td>Strong price history, but an expired quality certification.</td><td>Review required</td><td>Requests updated evidence and sends the case to quality; the supplier is not labelled permanently unfit.</td></tr>
+            <tr><th scope="row">Supplier D</th><td>Outside the contract scope, or in conflict with disclosure restrictions.</td><td>Prohibited</td><td>Sends no drawings or specifications; excludes the supplier from the candidates.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Supplier A is prioritized because the transaction can proceed with every condition met, not because it has a high score. Evidence also has a shelf life, and the required freshness depends on the transaction.</p>
+
+      <div class="two-col">
+        <div class="col-text">
+          <h3>Freshness Follows Risk</h3>
+          <p>
+            A document existing does not make it valid evidence for today’s transaction. Certification expiry, quality-agreement revisions, bank-account changes, capacity confirmation, and export screening all renew on different cycles, and large orders, safety-related parts, new regions, and design changes need stricter freshness than routine work. Stale evidence does not make a counterparty untrustworthy; it narrows what can safely be automated.
+          </p>
+        </div>
+        <div class="col-text">
+          <code class="quote is-diagram">Required evidence freshness
+= transaction risk
+× magnitude of change
+× scope of impact</code>
+        </div>
+      </div>
+
+      <div class="fig-lead">
+        <h3>Where the Economic Effect Is Expected</h3>
+        <p>The benefit is not mainly fraud reduction. It is a lower cost of verification and less waiting, together with more transactions with counterparties whose evidence is current. The right-hand column states design intent; no figure is reported here.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Where trust state is expected to change purchasing friction, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Where trust state is expected to change purchasing friction">
+          <thead>
+            <tr><th scope="col">Friction today</th><th scope="col">Change a trust state enables</th><th scope="col">Expected economic effect (design intent)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Staff search ledgers and email for evidence</th><td>Required relationship states and evidence are shown in the transaction workspace.</td><td>Less review effort and shorter lead times.</td></tr>
+            <tr><th scope="row">Trusted suppliers are re-checked every time</th><td>Valid evidence is reused and re-verified only when it expires.</td><td>Lower cost of recurring transactions.</td></tr>
+            <tr><th scope="row">Uncertain transactions proceed ambiguously</th><td>They are routed to review with an accountable owner.</td><td>Less rework, fewer quality incidents, lower audit burden.</td></tr>
+            <tr><th scope="row">More information is disclosed than necessary</th><td>Disclosure is controlled by purpose, contract, and authority.</td><td>Lower risk of leakage and breach of contract.</td></tr>
+            <tr><th scope="row">Distrust of automation forces review of everything</th><td>The automatable scope is defined by evidence.</td><td>People are freed for exceptions, negotiation, and improvement.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="capital-note">
+        <h3>Priority Access Must Not Become a Closed Privilege</h3>
+        <p>
+          If a single published score decides transaction privileges, large companies that can produce documents easily gain an unfair advantage, small firms and new entrants are shut out, and effort goes into polishing paperwork rather than improving operations. Priority is therefore limited to a transaction, an item, a region, and a period rather than held as a status. New entrants are shown the evidence required and a path to conditional eligibility, and appeals, corrections, expirations, and reassessments are recorded in the decision record.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <section class="research-section" id="incentives" aria-labelledby="incentives-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">05 / Incentives, Boundaries, and Distribution</div>
+        <div class="section-label">06 / Incentives, Boundaries, and Distribution</div>
         <h2 id="incentives-h">Incentives, Boundaries, and Distribution</h2>
         <p class="section-lede">
           Whether a field compounds or extracts depends less on its models than on who creates the value, who captures it, and who bears the risk. Those are design questions, and they must be answered in rules, records, and boundaries, not only in goodwill.
@@ -994,6 +1260,41 @@ not the activity that was easy to count.</code>
         </div>
       </div>
 
+      <div class="fig-lead" id="reward-not-sales">
+        <h3>A Reward That Is Not Sales Alone</h3>
+        <p>A proof-of-concept retail demo shows one way to keep a learning system from chasing a single number. Product placement, ordering, leftover-risk prevention, and promotion are treated as one decision problem. The system learns by a contextual bandit: it exploits actions with enough evidence and explores uncertain ones in small, reversible trials, such as a few stores, a short period, and caps on budget and markdown rate. The demo uses fictional, synthetic data, so it reports no operating results.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="What the retail demo reward counts and how side effects are handled, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="What the retail demo reward counts and how side effects are handled">
+          <thead>
+            <tr><th scope="col">Element</th><th scope="col">How the design treats it</th><th scope="col">Side effect it guards against</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Sales and margin contribution</th><td>Counted as gain.</td><td>Selling more at a margin that does not hold.</td></tr>
+            <tr><th scope="row">Stockouts, waste, excessive markdowns</th><td>Counted as penalties against the same reward.</td><td>“It sold” hiding what was sacrificed to sell it.</td></tr>
+            <tr><th scope="row">Actions crossing an important boundary</th><td>Routed to human review; the person accepts, replaces, or defers.</td><td>Excessive orders or deep markdowns executed because a prediction looked favorable.</td></tr>
+            <tr><th scope="row">Missing or stale data</th><td>Shown as Unknown, and unsupported automation stops. Unknown is not a pass.</td><td>Treating what cannot be seen as acceptable.</td></tr>
+            <tr><th scope="row">A person choosing differently from the AI</th><td>The reason is recorded as knowledge about operating constraints and exceptions.</td><td>Overrides discarded as noise, so the same exception is relearned.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The point for incentive design is that the reward combines gain and cost, and that outcomes after the action, such as next-day and next-week results, return to the next choice. Whether this holds in real stores is not shown here.</p>
+
+      <div class="capital-note">
+        <h3>Money Can Change What a Contribution Means</h3>
+        <p>
+          Behavioral economics, as summarized in the source notes behind this page, distinguishes social norms from market norms: asking a friend for help for free and offering a small payment can be received very differently, and the payment may turn a favor into a business transaction. For reward design this is a caution that adding money or points to a contribution people already make willingly can change its meaning. The same notes describe AI nudging people toward desired behavior, such as less crowded routes or energy saving, and also AI amplifying existing bias. Who defines the desired behavior, and whether participants can see and decline the nudge, are therefore part of the incentive design.
+        </p>
+      </div>
+
+      <div class="capital-note" id="public-value">
+        <h3>Public Value Is Not Revenue</h3>
+        <p>
+          Where AI serves public services, the value to measure is different in kind. Corporate AI emphasizes revenue, profit, productivity, and customer lifetime value. Public AI emphasizes public benefit, fairness, safety, accountability, and inclusion, and its indicators include procedure completion, successful access to support, missed support opportunities, treatment or learning continuation, and equity of access. Case volume or cost reduction can rise while people unfamiliar with digital tools lose access, so public value is not the number of uses; it is whether people who need support are connected to it and whether that relationship continues. Governance of such systems is covered in <a href="/research/public-ai-algorithmic-governance/">Public AI &amp; Algorithmic Governance</a>.
+        </p>
+      </div>
+
       <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
       <div class="table-wrap" role="region" aria-label="Concentrated platform compared with bounded, distributed field, scrollable" tabindex="0">
         <table class="compare-table is-wrap" aria-label="Concentrated platform compared with bounded, distributed field">
@@ -1017,7 +1318,7 @@ not the activity that was easy to count.</code>
   <section class="research-section" id="model" aria-labelledby="model-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">06 / A Reference Model for Intelligence Field Economics</div>
+        <div class="section-label">07 / A Reference Model for Intelligence Field Economics</div>
         <h2 id="model-h">A Reference Model for Intelligence Field Economics</h2>
         <p class="section-lede">
           The model below is a reading aid, not a standard. Seven layers describe what a field needs for value to be created, exchanged, bounded, and learned from. Each depends on the others, and none is optional once AI acts inside the field.
@@ -1099,6 +1400,7 @@ not the activity that was easy to count.</code>
       <div class="fig-lead">
         <h3>Price Becomes One Signal Among Many</h3>
         <p>In a price-coordinated market, one signal did most of the coordinating. AI adds recommendation, ranking, priority, negotiation, and trust to the signals that move behavior. Whoever designs those signals shapes outcomes, and the more powerful the coordination, the larger the failure when it goes wrong. Signal design is therefore an economic decision, not a technical detail.</p>
+        <p style="margin-top:12px;">Take a hotel approaching full occupancy. A price-only market raises the rate. A field with more signals might offer families an alternative date, give long-term members priority or points, suggest a nearby hotel, add cleaning staff, and adjust restaurant reservations, so that load is smoothed without relying on price alone. The price that finally appears is then one result of many signals, and the useful questions become why that price or priority appeared, what constraints applied, and who is responsible. That is why such a market needs traceability, and why its design is a choice rather than something that simply emerges.</p>
       </div>
       <figure class="figure figure-wide figure-standard">
         <a class="figure-frame" href="assets2/07.png"
@@ -1137,7 +1439,7 @@ not the activity that was easy to count.</code>
   <section class="research-section" id="prove" aria-labelledby="prove-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">07 / What an AI Economy Must Prove</div>
+        <div class="section-label">08 / What an AI Economy Must Prove</div>
         <h2 id="prove-h">What an AI Economy Must Prove</h2>
         <p class="section-lede">
           An AI economy earns legitimacy by being able to show, not merely claim, certain things. The table lists seven questions, what an honest answer would require, and what it looks like when the answer is missing.
@@ -1168,7 +1470,7 @@ not the activity that was easy to count.</code>
   <section class="research-section" id="patterns" aria-labelledby="patterns-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">08 / Practical Patterns</div>
+        <div class="section-label">09 / Practical Patterns</div>
         <h2 id="patterns-h">Practical Patterns</h2>
         <p class="section-lede">
           The patterns below are generalized illustrations of how the framework reads in different settings. They are not descriptions of any particular organization’s deployment, and none implies a result, a scale, or a market outcome.
@@ -1257,13 +1559,53 @@ not the activity that was easy to count.</code>
           </dl>
         </article>
       </div>
+
+      <div class="fig-lead" id="regional-circulation">
+        <h3>A Regional Case: Who Provides, Who Uses, What Arises</h3>
+        <p>The patterns above are generalized. This case follows a published vision for EZOCA, Hokkaido’s regional shared point service, which the vision describes as having more than 1.4 million members and about 600 participating stores. It is a design proposal for evolving a point service into a regional platform. Nothing in this case is a measured result.</p>
+        <p style="margin-top:12px;">The idea is that the asset is the set of relationships among residents, visitors, stores, events, sports, tourism, transport, and local government, not the points themselves. Directing many users to one popular store raises that store’s sales but can add congestion and starve nearby stores, so the recommendation is chosen for value to both the user and the region. Points then become one incentive among several: for visiting less crowded stores, joining local events, using public transport, or spreading visits across destinations.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Regional circulation case: what each participant provides, uses, gains, and bears, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Regional circulation case: what each participant provides, uses, gains, and bears">
+          <thead>
+            <tr><th scope="col">Participant</th><th scope="col">Provides</th><th scope="col">Uses</th><th scope="col">Value that arises (vision)</th><th scope="col">Burden or risk</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Residents and visitors</th><td>Participation, visits, and event attendance, with consent.</td><td>Proposals fitted to their situation, such as family-friendly places before a game and routes that avoid congestion.</td><td>More convenient and rewarding experiences.</td><td>Data exposure; an inference treated as fact.</td></tr>
+            <tr><th scope="row">Participating stores</th><td>Store information and, where used, available capacity.</td><td>Referred visitors and decision support.</td><td>Visitors and sales; less congestion.</td><td>Traffic redirected away from them; paid influence on a recommendation must be disclosed.</td></tr>
+            <tr><th scope="row">Local governments, sports teams, transport operators</th><td>Event, transport, and tourism information; partnership.</td><td>A view of how people move through the region.</td><td>Regional revitalization and tourism promotion; stronger fan relationships; travel demand and circulation.</td><td>Data-use rules among organizations must be agreed.</td></tr>
+            <tr><th scope="row">The platform operator</th><td>The community graph, decision support, and execution across coupons, reservations, payments, events, and transport.</td><td>Participants’ knowledge and services connected through APIs.</td><td>New revenue opportunities as a platform.</td><td>Must be able to explain why a store was chosen and whose interests were weighed.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">The vision lists possible revenue beyond points, such as AI services, regional data analytics, decision support for stores, regional DX support, and API fees. They are possibilities, not realized income, and each depends on the same consent and boundary conditions. The operator is described as an orchestrator, not an owner of every service.</p>
+
+      <div class="fig-lead">
+        <h3>Three Kinds of Indicator</h3>
+        <p>The vision moves evaluation from one company’s point statistics to the region. The regional indicators fall into different kinds, which should not be read as the same thing. The grouping below is this page’s reading of the vision’s lists.</p>
+      </div>
+      <p class="scroll-hint" aria-hidden="true">Swipe the table sideways →</p>
+      <div class="table-wrap" role="region" aria-label="Observed values, indicators of regional value, and economic outcomes in the regional case, scrollable" tabindex="0">
+        <table class="compare-table is-wrap" aria-label="Observed values, indicators of regional value, and economic outcomes in the regional case">
+          <thead>
+            <tr><th scope="col">Kind</th><th scope="col">Examples in the vision</th><th scope="col">What it can and cannot tell</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Observed in the point business</th><td>Point redemption rate, store visit rate, average purchase value, repeat purchase rate, member sales.</td><td>Counts what happened. It shows activity within one program, not value to the region.</td></tr>
+            <tr><th scope="row">Indicators of relationship value</th><td>Regional circulation rate, referrals among participating stores, length of stay, event participation, return visits.</td><td>Stand in for value created through relationships. Each depends on how it is defined and observed.</td></tr>
+            <tr><th scope="row">Economic outcomes</th><td>Local consumption, tourism spending, participating-store sales, user lifetime value.</td><td>The results the other two are meant to lead to. They arrive later and have many causes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">A platform’s own scale, such as the number of partner organizations or API integrations, is also listed in the vision. It describes the platform, not the benefit to the region.</p>
     </div>
   </section>
 
   <section class="research-section" id="adoption" aria-labelledby="adoption-h">
     <div class="wrap">
       <div class="section-head">
-        <div class="section-label">09 / Adoption Sequence</div>
+        <div class="section-label">10 / Adoption Sequence</div>
         <h2 id="adoption-h">Adoption Sequence</h2>
         <p class="section-lede">
           A field is not installed; it is grown. The sequence below starts small, keeps AI’s authority narrow while evidence accumulates, and widens scope only when outcomes, distribution, and participants’ own experience justify it.
@@ -1445,6 +1787,11 @@ not the activity that was easy to count.</code>
         <a href="/research/graph-intelligence-relational-systems" data-slug="graph-intelligence-relational-systems">
           <span class="related-label">07 / Inquiry</span>
           <span class="related-name">Graph Intelligence &amp; Relational Systems</span>
+          <span class="related-status">Available</span>
+        </a>
+        <a href="/research/public-ai-algorithmic-governance" data-slug="public-ai-algorithmic-governance">
+          <span class="related-label">08 / Inquiry</span>
+          <span class="related-name">Public AI &amp; Algorithmic Governance</span>
           <span class="related-status">Available</span>
         </a>
       </div>
