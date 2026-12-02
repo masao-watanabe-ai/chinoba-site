@@ -612,6 +612,7 @@ Trace</code>
             <tr><th scope="row">Audit logs and decision trace</th><td data-label="Who checks, and when">System owner continuously; internal audit periodically</td><td data-label="What must be true">Input version, model version, recommendation, reviewer, final decision, and notice are linked for each case.</td><td data-label="Record kept">Tamper-evident trace with a defined retention period</td></tr>
             <tr><th scope="row">Independent evaluation</th><td data-label="Who checks, and when">Audit office or outside evaluator, before launch and periodically</td><td data-label="What must be true">The evaluator tests the process as well as the model, with access to logs and contract terms.</td><td data-label="Record kept">Evaluation report and management response</td></tr>
             <tr><th scope="row">Incident response and suspension</th><td data-label="Who checks, and when">Operations lead and decision owner, when a threshold is crossed</td><td data-label="What must be true">The AI can be paused while the service continues manually; affected people are identified and informed.</td><td data-label="Record kept">Incident record, suspension decision, remediation</td></tr>
+            <tr><th scope="row">Public participation and data governance</th><td data-label="Who checks, and when">Policy owner with resident and community representatives, at design and at each major change</td><td data-label="What must be true">AI does not set society’s rules on its own. Residents can take part in design and oversight through consultation or co-design. Public data is treated as a shared asset: quality, sharing rules, and privacy are governed.</td><td data-label="Record kept">Consultation record, how input changed the design, data-sharing rules</td></tr>
             <tr><th scope="row">Procurement and vendor accountability</th><td data-label="Who checks, and when">Procurement officer and legal counsel, at contract and at renewal</td><td data-label="What must be true">The contract requires logs, documentation, audit access, change notice, subcontractor disclosure, and exit support. The agency keeps accountability.</td><td data-label="Record kept">Contract clauses, change notices, service reports</td></tr>
             <tr><th scope="row">Citizen notice, appeal, and remedy</th><td data-label="Who checks, and when">Appeals office independent of the recommendation, for every adverse decision</td><td data-label="What must be true">The notice says AI supported the decision, gives reasons, deadlines, and how to appeal. Review looks at the case itself, and remedy is real.</td><td data-label="Record kept">Notice sent, appeal file, outcome, time to resolution</td></tr>
           </tbody>
@@ -922,7 +923,38 @@ Trace</code>
 
       <div class="callout">
         <div class="callout-label">Measure public value, not only volume</div>
-        <p>Useful indicators include procedure completion, successful access to support, time from consultation to resolution, missed-support rate, and reduction of the digital divide, rather than cases processed or cost cut alone.</p>
+        <p>Public value is whether people who need support are connected to it, and whether that relationship continues. It is not how many times a service was used, how many cases were processed, or how much cost was cut.</p>
+      </div>
+
+      <p class="table-title">Indicators of public value by domain</p>
+      <div class="table-wrap">
+        <table class="matrix">
+          <thead>
+            <tr><th scope="col">Domain</th><th scope="col">Indicators</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Government</th><td data-label="Indicators">Procedure completion rate; rate of successful access to support programs; time from consultation to resolution; rate of missed support opportunities; resident satisfaction; reduction of the digital divide</td></tr>
+            <tr><th scope="row">Healthcare</th><td data-label="Indicators">Prevention rate; treatment-continuation rate; readmission rate; medication-adherence rate; patient quality of life; healthcare and long-term care coordination rate</td></tr>
+            <tr><th scope="row">Education</th><td data-label="Indicators">Learning-continuation rate; level of understanding; motivation to learn; rate of connection to support; prevention of school refusal and disengagement; equity of learning opportunities</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption">Indicators as framed in the Chinoba Public AI manuscript. Which ones fit a given service, and how they are measured, is a local choice.</p>
+
+      <div class="fig-lead">
+        <div class="col-text">
+          <h3>Next best action is not revenue</h3>
+          <p>
+            In commercial AI, a next best action often means the step that raises revenue or customer lifetime value.
+            In the public sphere it has to support a person’s rights, safety, growth, and stability in daily life.
+            That can include doing nothing.
+          </p>
+          <ul>
+            <li><b>Government:</b> guide to the right program, notify of a deadline, connect to a specialist office, prioritize emergency support, or take no action and wait for the person’s own decision.</li>
+            <li><b>Healthcare:</b> recommend a consultation, escalate to a physician, give medication-support guidance, coordinate with family or caregivers, or prompt an emergency response.</li>
+            <li><b>Education:</b> suggest different materials, consult a teacher, recommend rest, connect the learner to an activity of interest, or propose specialized support.</li>
+          </ul>
+        </div>
       </div>
 
       <figure class="figure figure-wide figure-standard">
@@ -956,6 +988,7 @@ Trace</code>
           <label><input type="checkbox"><span>The <b>decision owner</b> is named.</span></label>
           <label><input type="checkbox"><span>AI recommendations are <b>distinguishable from final decisions</b> in screens, records, and notices.</span></label>
           <label><input type="checkbox"><span>Any change of purpose or scope needs fresh approval.</span></label>
+          <label><input type="checkbox"><span>Residents can <b>take part in design and oversight</b>, and public data is governed as a shared asset.</span></label>
         </fieldset>
 
         <fieldset class="check-group">
@@ -972,6 +1005,7 @@ Trace</code>
           <label><input type="checkbox"><span>Citizens receive an <b>understandable explanation</b> with reasons they can act on.</span></label>
           <label><input type="checkbox"><span>Staff are trained on automation bias; agreement and override rates are tracked.</span></label>
           <label><input type="checkbox"><span>High-impact or uncertain cases route to a responsible professional.</span></label>
+          <label><input type="checkbox"><span>Suggested actions can include <b>taking no action</b> and leaving the decision to the person.</span></label>
         </fieldset>
 
         <fieldset class="check-group">
@@ -983,7 +1017,7 @@ Trace</code>
           <label><input type="checkbox"><span>A past case can be reconstructed from the decision trace alone.</span></label>
         </fieldset>
       </form>
-      <p class="check-tally" id="check-tally" aria-live="polite"><output id="check-count">0</output> of <span id="check-total">17</span> checked. Selections stay in your browser and are not saved.</p>
+      <p class="check-tally" id="check-tally" aria-live="polite"><output id="check-count">0</output> of <span id="check-total">19</span> checked. Selections stay in your browser and are not saved.</p>
     </div>
   </section>
 
