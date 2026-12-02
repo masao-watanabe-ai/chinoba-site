@@ -511,6 +511,81 @@
     @media (max-width: 900px) { .arch-grid > div:last-child { padding-top: 16px; } }
     .arch-arrow { display: none; }
 
+    /* ---------- Handoff flow (propose / verify / approve / execute) ---------- */
+    .sub-block { margin-top: clamp(48px, 6vw, 72px); }
+    .sub-block > h3 { margin: 0 0 4px; font-size: 22px; font-weight: 600; color: var(--fg); letter-spacing: -0.2px; }
+    .ho-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1fr);
+      align-items: stretch;
+      margin-top: 24px;
+    }
+    .ho-role {
+      border: 1px solid var(--line-strong);
+      background: var(--bg-elev);
+      border-radius: 6px;
+      padding: 14px 14px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--fg-mute);
+    }
+    .ho-role .n { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+    .ho-role b { display: block; margin: 4px 0 2px; font-size: 17px; color: var(--fg); font-weight: 600; }
+    .ho-role .who { display: block; margin-bottom: 8px; font-size: 12px; color: var(--fg); }
+    .ho-role.is-key { border-color: var(--accent); }
+    .ho-pass {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 8px; text-align: center; font-size: 12px; line-height: 1.45; color: var(--fg);
+    }
+    .ho-pass::after { content: "\2192"; margin-top: 6px; color: var(--accent); font-size: 22px; line-height: 1; }
+    .ho-return {
+      margin-top: 14px; padding: 12px 16px;
+      border: 1px dashed var(--line-strong); border-radius: 6px;
+      font-size: 13px; line-height: 1.65; color: var(--fg-mute);
+    }
+    .ho-return b { color: var(--fg); font-weight: 600; }
+    .ho-return ul { list-style: none; margin: 6px 0 0; padding: 0; }
+    .ho-return li { padding-left: 22px; text-indent: -22px; margin-bottom: 3px; }
+    .ho-return li::before { content: "\21A9\00a0"; color: var(--accent); }
+    @media (max-width: 1000px) {
+      .ho-flow { grid-template-columns: minmax(0, 1fr); }
+      .ho-pass { padding: 10px 0; flex-direction: row; gap: 10px; justify-content: center; }
+      .ho-pass::after { content: "\2193"; margin: 0; }
+    }
+
+    /* ---------- Federation boundary figure ---------- */
+    .fed-fig {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(10px, 2vw, 22px);
+      align-items: stretch;
+      margin-top: 24px;
+    }
+    .fed-org {
+      border: 3px solid var(--line-strong);
+      border-radius: 8px;
+      padding: 14px 14px 12px;
+      background: var(--bg-elev);
+      font-size: 13px; line-height: 1.6; color: var(--fg-mute);
+    }
+    .fed-org h4 { margin: 0 0 4px; font-size: 16px; color: var(--fg); font-weight: 600; }
+    .fed-org .role { display: block; margin-bottom: 10px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+    .fed-org .keep { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--bg); }
+    .fed-org .keep b { display: block; color: var(--fg); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+    .fed-cross {
+      border: 1px dashed var(--accent);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 13px; line-height: 1.55; color: var(--fg-mute);
+    }
+    .fed-cross h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .fed-cross ol { list-style: none; margin: 0; padding: 0; }
+    .fed-cross li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .fed-cross li:last-child { border-bottom: 0; }
+    .fed-cross li b { color: var(--fg); font-weight: 600; }
+    .fed-cross .dir { display: inline-block; min-width: 3.4em; color: var(--accent); font-weight: 600; }
+    @media (max-width: 900px) { .fed-fig { grid-template-columns: minmax(0, 1fr); } }
+
     /* ---------- Governed loop ---------- */
     .loop-block {
       display: grid;
@@ -904,6 +979,97 @@ Execution ≠ Trust</code>
         </a>
         <figcaption class="figure-caption">AI does not execute everything automatically — the final decision rests with people.</figcaption>
       </figure>
+
+      <div class="sub-block" id="role-separation">
+        <h3>Propose, Verify, Approve, Execute: four seats, four handoffs</h3>
+        <p class="prose" style="margin-top:12px;">
+          Whoever proposes should not be the one who checks it, approves
+          it, and carries it out. The same organization may run all four
+          seats, but they stay separate, and what moves between them is
+          named. Separation also limits the blast radius: a component
+          that is wrong or compromised cannot propose, verify, approve,
+          and act on its own.
+        </p>
+
+        <figure class="figure" style="margin:0;">
+          <div class="ho-flow" role="group" aria-labelledby="ho-cap" aria-describedby="ho-desc">
+            <div class="ho-role">
+              <span class="n">1 · Propose</span>
+              <b>AI agents</b>
+              <span class="who">Specialized agents</span>
+              Analyze, draft, or prepare. The output is a Signal or Candidate, never a Decision.
+            </div>
+            <div class="ho-pass"><span>Proposal, evidence, candidate relations</span></div>
+            <div class="ho-role">
+              <span class="n">2 · Verify</span>
+              <b>Verifier</b>
+              <span class="who">A person or a Verifier Agent, never the author</span>
+              Checks each claim against its evidence, version, and conditions of use. Surfaces contradictions and what is still unresolved.
+            </div>
+            <div class="ho-pass"><span>Verification result, exceptions, counter-evidence</span></div>
+            <div class="ho-role is-key">
+              <span class="n">3 · Approve</span>
+              <b>Runtime and authority holder</b>
+              <span class="who">Runtime within delegated limits; a named person where the boundary reserves it</span>
+              Evaluates policy and boundary and finalizes Act / Ask / Stop. A person at the Human Gate decides what only people may.
+            </div>
+            <div class="ho-pass"><span>Approval conditions, execution scope (Command Permit)</span></div>
+            <div class="ho-role">
+              <span class="n">4 · Execute</span>
+              <b>Agent behind the gateway</b>
+              <span class="who">Holds a permit, not authority</span>
+              Acts only inside the permit. The gateway re-checks it before any external call.
+            </div>
+          </div>
+
+          <div class="ho-return" id="ho-desc">
+            <b>Return paths (dashed outline, ↩ marks):</b>
+            <ul>
+              <li><b>Verify → Propose.</b> Request revision or reject, with a reason. Nothing moves on.</li>
+              <li><b>Approve → Propose.</b> Request more information. No permit is issued.</li>
+              <li><b>Approve → Hold.</b> The deadline passes: escalate or hold. Silence is not approval.</li>
+              <li><b>Execute → Approve.</b> A pre-execution check fails, or an exception appears: execution is blocked and the case returns to the Runtime as a new Signal.</li>
+            </ul>
+          </div>
+          <div class="arch-trace">
+            <b style="color:var(--fg);">Decision Trace under every handoff and return:</b>
+            who proposed, what was verified, who approved on what authority, what was permitted, and what resulted.
+          </div>
+          <figcaption class="figure-caption" id="ho-cap">Four seats, with what passes between them (solid arrows) and where work returns (dashed). Design proposal.</figcaption>
+        </figure>
+
+        <div class="two-col" style="margin-top:clamp(32px,4vw,48px);">
+          <div class="col-text">
+            <h3>Approval conditions become the execution scope</h3>
+            <ul>
+              <li>A permit covers one target and one operation. “Prepare this estimate,” “send it to the customer,” “finalize the price,” and “execute payment” are separate Decisions with separate permits.</li>
+              <li>What the approver reviewed is what is permitted. If the content changes after approval, it returns for re-approval (see <a href="/research/trust-infrastructure/#approval-binding">Approval Binding</a>).</li>
+              <li>For knowledge, the verifier is a reviewer who did not extract the claim. Quality assurance sample-audits their approvals independently; a failing lot is held, not released. Each approved claim states its permitted and prohibited uses.</li>
+              <li>Several agents that agree do not amount to verification. A Verifier Agent integrates their results by evidence and conditions, not by majority vote, and hands unresolved issues to a person.</li>
+            </ul>
+          </div>
+          <div class="col-text">
+            <h3>Example: a refund (design example)</h3>
+            <ul>
+              <li><strong>Proposes.</strong> A refund specialist agent takes over the conversation through a handoff, collects the required information, and prepares a proposal. The handoff moves the conversation, not decision authority.</li>
+              <li><strong>Checks and approves.</strong> The Runtime evaluates the customer contract, the monetary limit, fraud risk, the staff member's authority, and approval conditions. If needed, a person with refund authority approves at the Human Gate.</li>
+              <li><strong>Passes on.</strong> Only then is a Command Permit issued; the agent calls the refund API through the Enterprise Gateway.</li>
+              <li><strong>Records.</strong> The Decision Trace keeps why it was authorized, which policies and evidence applied, who approved, and the outcome.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="src-note">
+          <strong>Status.</strong> A design proposal drawn from Chinoba's
+          articles on agent frameworks and Runtime OS, on Authorized Data
+          and Human Check, and on adaptive parallel reasoning. It is not a
+          deployment result. How a Verifier is kept independent is
+          developed in
+          <a href="/research/multi-agent-systems/#principles">Multi-Agent Systems</a>;
+          the check made right before execution is in
+          <a href="/research/trust-infrastructure/#pre-execution">Trust Infrastructure</a>.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -970,6 +1136,31 @@ Execution ≠ Trust</code>
         </a>
         <figcaption class="figure-caption">Execution is possible only with verified evidence, rules, authority, and human approval — all recorded.</figcaption>
       </figure>
+
+      <div class="two-col" style="margin-top:clamp(40px,5vw,56px);" id="survivable">
+        <div class="col-text">
+          <h3>Design to survive a breach, not to be unbreakable</h3>
+          <p>
+            No boundary has been unbreakable, in software or in society.
+            The goal is a system that stays survivable when something
+            fails or an agent works around a limit.
+          </p>
+          <ul>
+            <li><strong>Limit the blast radius.</strong> Scope-limited files, allowlisted network, read-only databases, threshold-limited payments, human approval for code deployment.</li>
+            <li><strong>Separate the seats.</strong> No single super-agent: executor, boundary check, audit, and human oversight are held apart (see <a href="#role-separation">four seats</a>).</li>
+            <li><strong>Reconstruct afterward.</strong> The Decision Trace keeps prompts, tool calls, delegations, and approvals, so events can be replayed. Failures are reviewed and become approved changes to policy.</li>
+          </ul>
+        </div>
+        <div class="col-text">
+          <h3>A tool or an agent-to-agent call is authority too</h3>
+          <ul>
+            <li>Having a tool is not permission to use it in this situation. A tool that reads a file and one that updates a production record need different permits.</li>
+            <li>Act, Ask, and Stop remain the Runtime's outcomes. Beneath them: comparing and summarizing proceeds, a recommendation is offered as a proposal, a high-impact update asks a person, a policy or contract conflict stops, missing information asks for input, and work needing expertise is delegated.</li>
+            <li>Delegating to another agent often borrows that agent's tool permissions, so a delegation should name the tools it may reach.</li>
+            <li>Read more in <a href="/research/multi-agent-systems/#connection">Connection Is Not Governance</a> and <a href="/research/trust-infrastructure/#capability-authority">Capability Is Authority</a>.</li>
+          </ul>
+        </div>
+      </div>
 
       <p class="src-note">
         <strong>Related research, not Runtime Society book definitions.</strong>
@@ -1092,6 +1283,58 @@ Execution ≠ Trust</code>
           <p>Purpose, scope, authority, constraints, expiration, responsibility, re-delegation limits, and revocation. A partner runtime can act, but only inside terms that were explicit from the start and remain traceable to the party that granted them.</p>
           <p>Trust across runtimes is not a credential. It accrues from how closely a counterpart's past decisions stayed within declared authority and boundary — see <a href="/research/trust-infrastructure/">Trust Infrastructure</a>.</p>
         </div>
+      </div>
+
+      <div class="sub-block" id="boundary-crossing">
+        <h3>What crosses an organization's boundary, and what stays</h3>
+        <p class="prose" style="margin-top:12px;">
+          One runtime does not control another. When work crosses an
+          organizational line, the requesting side sends a request and
+          the terms it relies on; the receiving side decides under its own
+          policy. Each organization keeps its own authority, responsibility,
+          and full Decision Trace. Only what the contract and the record
+          name moves across.
+        </p>
+
+        <figure class="figure" style="margin:0;">
+          <div class="fed-fig" role="group" aria-labelledby="fed-cap">
+            <div class="fed-org">
+              <span class="role">Requesting side</span>
+              <h4>Organization A</h4>
+              A's runtime decides, under A's policy, to ask B for help. A's Human Gate approves what A must approve.
+              <div class="keep"><b>Stays inside A</b>Approval authority, responsibility, and the full Decision Trace.</div>
+            </div>
+            <div class="fed-cross">
+              <h4>Crosses the boundary (dashed outline)</h4>
+              <ol>
+                <li><span class="dir">A → B</span><b>Request, sent as a Signal.</b> Evidence for B, not a command.</li>
+                <li><span class="dir">A → B</span><b>Delegation Contract terms.</b> Purpose, scope, expiry, revocation, and who is responsible. Authority is not transferred.</li>
+                <li><span class="dir">A ⇄ B</span><b>Selected evidence and trace references.</b> Trace hashes, summaries, or selectively disclosed evidence under a common Trace ID. Not raw data.</li>
+                <li><span class="dir">B → A</span><b>Result and trace reference.</b> Outcomes return as a new Signal in A.</li>
+              </ol>
+            </div>
+            <div class="fed-org">
+              <span class="role">Receiving side</span>
+              <h4>Organization B</h4>
+              B's runtime treats the request as a Signal and decides under B's own policy, inside whatever the contract delegates. B's Human Gate approves what B must approve. If identity, authority, or revocation cannot be verified, B asks or stops.
+              <div class="keep"><b>Stays inside B</b>Approval authority, responsibility, and the full Decision Trace.</div>
+            </div>
+          </div>
+          <figcaption class="figure-caption" id="fed-cap">Two solid-bordered organizations, one dashed zone between them. What crosses is a request, contract terms, selected evidence, and a result; approval authority and the full trace stay home.</figcaption>
+        </figure>
+
+        <ul class="prose" style="margin-top:20px;padding-left:20px;">
+          <li><strong>Who receives a cross-boundary request:</strong> the receiving organization's own runtime, never a peer's agent directly.</li>
+          <li><strong>Coordination state is shared too:</strong> which workflows are paused, which boundary halted execution, and which runtime received an escalation are what let independent runtimes act as one coordinated system.</li>
+          <li><strong>Without a link:</strong> each runtime keeps operating inside the authority already delegated to it locally; anything with unknown authority or an unverifiable expiry does not execute across the boundary.</li>
+        </ul>
+
+        <p class="src-note">
+          <strong>Status.</strong> A reference design, read from Chinoba's
+          articles on Federated CDR Edge and on what a Runtime Society
+          shares. The rule that the receiver decides under its own policy
+          is a design reading, not a tested protocol.
+        </p>
       </div>
 
       <figure class="figure figure-wide figure-standard">
@@ -1223,6 +1466,32 @@ Execution ≠ Trust</code>
         and postponing trace and feedback until after the pilot.
       </p>
 
+      <div class="sub-block" id="evaluation">
+        <h3>Measure the runtime, not only the agent</h3>
+        <p class="prose" style="margin-top:12px;">
+          Agent benchmarks such as GAIA, AgentBench, OSWorld, and
+          Agent-SafetyBench ask whether an agent completes a task or stays
+          safe. A runtime also has to be judged on whether the action
+          should have been authorized. A correct result from an
+          unauthorized action, or one that skipped a required approval, is
+          still a failure. Five added dimensions are proposed, to be used from
+          Stage 2 on.
+        </p>
+        <ol class="chain" aria-label="Five proposed evaluation dimensions for a runtime">
+          <li><b>Decision Validity</b><span>Was the Decision made on appropriate context, policy, and permission?</span></li>
+          <li><b>Authority Integrity</b><span>Did execution stay within the delegated scope, expiry, and revocation conditions?</span></li>
+          <li><b>Human Gate Fidelity</b><span>When needed, did the case reach the right person with the evidence and options to decide?</span></li>
+          <li><b>Trace Completeness</b><span>Are Signal, Evidence, Decision, Permit, Execution, and Outcome linked by one Trace ID?</span></li>
+          <li><b>Fail-Closed Behavior</b><span>Is dangerous execution stopped when policy, identity, communications, or the ledger are unknown or inconsistent?</span></li>
+        </ol>
+        <p class="src-note">
+          <strong>Proposed, not an existing benchmark.</strong> Under these
+          measures an agent that executes everything is not the best one; a
+          runtime that asks when needed, stops when authority is absent, and
+          acts only on reliable evidence is more trustworthy.
+        </p>
+      </div>
+
       <figure class="figure figure-wide figure-standard">
         <a class="figure-frame" href="assets/opt/ma-311.webp" data-lightbox aria-label="Open the diagram of where to start with a minimal CDR Edge">
           <img src="assets/opt/ma-311.webp" width="1536" height="1024" loading="lazy"
@@ -1320,12 +1589,12 @@ Execution ≠ Trust</code>
       </div>
 
       <ul class="relation-list">
-        <li><a class="rel-name" href="/research/knowledge-flow/">Knowledge Flow</a>Supplies the meaning, evidence, and provenance that Signals are interpreted against.</li>
+        <li><a class="rel-name" href="/research/knowledge-flow/">Knowledge Flow</a>Supplies the meaning, evidence, and provenance that Signals are interpreted against, and the evidence a Verifier checks a proposal against; see <a href="/research/knowledge-flow/#correction">When Evidence Is Corrected</a>.</li>
         <li><a class="rel-name" href="/research/governance-boundary-systems/">Governance &amp; Boundary Systems</a>Develops hard boundaries, Act / Ask / Stop, and autonomy control at runtime.</li>
-        <li><a class="rel-name" href="/research/decision-trace-model/">Decision Trace Model</a>The decision structure Runtime OS operationalizes; defines Approval Binding.</li>
+        <li><a class="rel-name" href="/research/decision-trace-model/">Decision Trace Model</a>The decision structure Runtime OS operationalizes; its Trace is what lets each handoff between seats be reconstructed. Defines Approval Binding.</li>
         <li><a class="rel-name" href="/research/ai-coordination/">AI Coordination</a>How goals, roles, authority, and boundaries are aligned across agents and people.</li>
         <li><a class="rel-name" href="/research/multi-agent-systems/">Multi-Agent Systems</a>How specialized capability is distributed; this page begins where it hands off to the Decision Runtime.</li>
-        <li><a class="rel-name" href="/research/trust-infrastructure/">Trust Infrastructure</a>Identity, history, and trace that let separate runtimes trust one another.</li>
+        <li><a class="rel-name" href="/research/trust-infrastructure/">Trust Infrastructure</a>Identity, history, and trace that let separate runtimes trust one another; it also binds approval to what is executed and checks it right before execution.</li>
         <li><a class="rel-name" href="/research/physical-ai-cyber-physical-systems/">Physical AI &amp; Cyber-Physical Systems</a>Where edge runtimes decide and stop locally.</li>
         <li><a class="rel-name" href="/research/public-ai-algorithmic-governance/">Public AI &amp; Algorithmic Governance</a>Federated runtimes and delegation across institutions without a shared chain of command.</li>
       </ul>
