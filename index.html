@@ -1818,6 +1818,29 @@
         <div class="talks-grid">
           <div class="talk">
             <div class="kicker">Latest Talk</div>
+            <h3>From Answering Questions to Building Knowledge and Decision Infrastructure</h3>
+            <p class="talk-sub">Applying Knowledge Flow and Decision Trace to Enterprise AI</p>
+            <p>Presented at VTI Japan</p>
+            <p>Masao Watanabe, Chinoba Research</p>
+            <div class="talk-meta">
+              <span>October 16, 2026</span>
+            </div>
+            <p>Starting with a RAG-based question-answering system, this talk explores how enterprises can structure knowledge for reuse and trace the evidence, rules, and human decisions behind AI-assisted work. It introduces Knowledge Flow and Decision Trace, and shows how rapid prototyping can help teams test when an AI system should act, ask for clarification, or stop and hand the decision to a human expert.</p>
+          </div>
+
+          <div class="talk">
+            <div class="kicker">Past Talk</div>
+            <h3>デジタル社会とホスピタリティ</h3>
+            <p>Presented at the 10th Annual Conference of ASHHE (Association for the Study of Hospitality and Hospitality Education)</p>
+            <div class="talk-meta">
+              <span>September 5, 2026</span>
+              <span>10:30–15:30 JST</span>
+            </div>
+            <p class="talk-theme">Theme: 「デジタル社会とホスピタリティ」</p>
+          </div>
+
+          <div class="talk">
+            <div class="kicker">Past Talk</div>
             <h3>Designing AI Systems with Embedded Decision-Making</h3>
             <p class="talk-sub">Structuring Human Thought and Judgment into AI Systems</p>
             <p>Presented at the 178th Square Free Seminar: “The Frontline of Trust and Systems Built with AI”</p>
@@ -1827,19 +1850,6 @@
               <span>May 28, 2026 · 19:00–20:30 JST</span>
               <span>Zoom / YouTube Live</span>
             </div>
-            <span class="compiled-link disabled">Coming Soon</span>
-          </div>
-
-          <div class="talk">
-            <div class="kicker">Upcoming Talk</div>
-            <h3>デジタル社会とホスピタリティ</h3>
-            <p>Presented at the 10th Annual Conference of ASHHE (Association for the Study of Hospitality and Hospitality Education)</p>
-            <div class="talk-meta">
-              <span>September 5, 2026</span>
-              <span>10:30–15:30 JST</span>
-            </div>
-            <p class="talk-theme">Theme: 「デジタル社会とホスピタリティ」</p>
-            <span class="compiled-link disabled">Coming Soon</span>
           </div>
 
           <div class="talk">
@@ -2031,45 +2041,9 @@
       </div>
       <div class="card">
         <div class="kicker">Recent Talk</div>
-        <h3>Designing AI Systems with Embedded Decision-Making</h3>
-        <p>178th Square Free Seminar — May 28, 2026, 19:00–20:30 JST.</p>
-        <a class="meta" href="#upcoming">See Session →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ UPCOMING SESSION (highlight) ============ -->
-  <section id="upcoming">
-    <div class="section-head">
-      <div class="section-label">06 / Next Public Window</div>
-      <h2>Next Public Window</h2>
-      <p class="section-description">
-        An open invitation to enter the research mid-flow.
-      </p>
-    </div>
-
-    <div class="talk">
-      <div class="kicker">May 28, 2026 — JST</div>
-      <h3>
-        <a href="http://square.corcocu.com/meeting/" target="_blank" style="color: inherit;">Designing AI Systems with Embedded Decision-Making</a>
-      </h3>
-      <p class="talk-sub">— Structuring Human Thought and Judgment into AI Systems —</p>
-
-      <p style="color: var(--fg-mute); font-size: 14px; margin: 0 0 20px; max-width: 600px;">
-        Presented at the 178th Square Free Seminar:<br>
-        <span style="color: var(--fg);">“The Frontline of Trust and Systems Built with AI”</span>
-      </p>
-
-      <div class="talk-meta">
-        <span>Remote</span>
-        <span>Free</span>
-        <span>May 28, 2026 · 19:00–20:30 JST</span>
-        <span>Zoom / YouTube Live</span>
-      </div>
-
-      <div style="margin-top: 4px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; letter-spacing: 0.3px;">
-        <a href="http://square.corcocu.com/meeting/registration.html" target="_blank">Register →</a>
-        <a href="http://square.corcocu.com/meeting/" target="_blank">Details →</a>
+        <h3>From Answering Questions to Building Knowledge and Decision Infrastructure</h3>
+        <p>VTI Japan — October 16, 2026.</p>
+        <a class="meta" href="#compiled-panel-talks" data-open-compiled-tab="talks">View Talks →</a>
       </div>
     </div>
   </section>
@@ -2310,6 +2284,19 @@
             var isActive = panel.getAttribute('data-compiled-panel') === key;
             panel.classList.toggle('active', isActive);
           });
+        });
+      });
+
+      /* In-page links that open a specific tab (e.g. Recent Talk → Talks) */
+      document.querySelectorAll('[data-open-compiled-tab]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var key = link.getAttribute('data-open-compiled-tab');
+          var tab = document.querySelector('[data-compiled-tab="' + key + '"]');
+          if (!tab) return;
+          e.preventDefault();
+          tab.click();
+          var target = document.getElementById('artifacts');
+          if (target) target.scrollIntoView();
         });
       });
     })();
