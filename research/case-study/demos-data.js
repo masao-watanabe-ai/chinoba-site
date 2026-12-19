@@ -8,6 +8,16 @@
  */
 window.CS_DEMOS = [
   {
+    slug: 'asterion-causal-operations-platform',
+    title: 'Asterion Causal Operations Platform',
+    description: 'Connects causal inference, evidence-grounded causal claims, intervention comparison, and runtime governance in a traceable decision-making cycle — from equipment anomalies to controlled execution and knowledge updates.',
+    tags: ['Causal Semantics', 'Decision Trace', 'Runtime Governance'],
+    poster: 'media/causal-operations-en.jpg',
+    posters: { en: 'media/causal-operations-en.jpg', ja: 'media/causal-operations-ja.jpg' },
+    status: 'published',
+    youtube: { en: '8bZ1vLRCLNM', ja: 'ETetMsCySSg' }
+  },
+  {
     slug: 'asterion-deal-desk',
     title: 'Asterion Deal Desk',
     description: 'A decision-trace demonstration for discount, commercial-term, and contract-exception approvals.',
