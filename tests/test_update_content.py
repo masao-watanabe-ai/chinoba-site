@@ -106,13 +106,34 @@ class Display(unittest.TestCase):
     def test_video_has_play_overlay_and_image_fallback(self):
         v = uc.render_card(item(type="video", image="https://img.youtube.com/vi/AAAAAAAAAAA/hqdefault.jpg"))
         self.assertIn("wn-play", v)
-        self.assertIn("wn-fallback", uc.render_card(item(image=None)))
+        self.assertIn("wn-fallback", uc.render_card(item(type="video", image=None)))
     def test_updated_date_only_on_change(self):
         import tempfile
         with tempfile.TemporaryDirectory() as d:
             a = uc.render_section([item()], "2026-02-01", "2026-02-01")
             self.assertIn("Updated", a)
             self.assertEqual(uc.render_section([item()], "2026-02-01"), uc.render_section([item()], "2026-03-01"))
+
+class SharedImage(unittest.TestCase):
+    def test_essay_uses_shared_image_not_og(self):
+        h = uc.render_card(item(image="https://i0.wp.com/deus-ex-machina-ism.com/x.jpg", url_ja="https://deus-ex-machina-ism.com/x/"))
+        self.assertIn("blog-homepage-en.webp", h); self.assertNotIn("i0.wp.com", h)
+        self.assertIn('href="https://deus-ex-machina-ism.com/en/"', h)
+        self.assertIn('alt="Deus Ex Machina — Research Blog"', h)
+        self.assertIn('https://deus-ex-machina-ism.com/en/x/', h)   # title/lang links stay per-article
+    def test_fallback_when_config_missing(self):
+        old = uc.site_config; uc.site_config = lambda: None
+        try:
+            h = uc.render_card(item(image="https://i0.wp.com/deus-ex-machina-ism.com/x.jpg"))
+        finally:
+            uc.site_config = old
+        self.assertIn("i0.wp.com", h)
+    def test_other_types_unchanged(self):
+        self.assertIn("img.youtube.com", uc.render_card(item(type="video", image="https://img.youtube.com/vi/AAAAAAAAAAA/hqdefault.jpg")))
+    def test_refresh_keeps_config(self):
+        before = (uc.DATA / "site-config.json").read_text()
+        uc.merge([], [], uc.blog_keys)
+        self.assertEqual(before, (uc.DATA / "site-config.json").read_text())
 
 class Safety(unittest.TestCase):
     def test_empty_or_failed_feed_keeps_existing(self):

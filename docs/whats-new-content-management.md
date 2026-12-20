@@ -32,6 +32,18 @@ site image CDN), YouTube uses the video thumbnail with a play overlay, books use
 centered, never cropped). "Updated <date>" next to the heading is stored in `data/whats-new-state.json`
 and only changes when the rendered section content changes.
 
+## Featured Essay shared image
+The Featured Essay card shows a fixed screenshot of the English blog home page
+(`assets/topics/blog-homepage-en.webp`, 1200x675), configured in `data/site-config.json`
+(`featured_essay_image`: image, alt, link, label). Clicking the image opens the blog home; the title and
+English/日本語 links still point to the current article. RSS refreshes never touch this file or image.
+Per-article `og:image` is still fetched and used elsewhere (e.g. as fallback if the key/file is removed).
+Re-capture manually (not part of the daily job; on failure the old image stays):
+```
+npm i --no-save playwright   # once
+node scripts/capture_blog_homepage.js   # needs cwebp; PLAYWRIGHT_CHROMIUM=/path optional
+```
+
 ## Selection rule (per slot)
 Only `published` items inside `featured_from..featured_until` qualify. Ranking: **pinned → featured →
 priority → newest**. The book slot only shows pinned/featured books (books are never auto-fetched).

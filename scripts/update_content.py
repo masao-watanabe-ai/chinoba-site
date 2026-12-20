@@ -488,7 +488,24 @@ def pick_text(it, base, ja_only=False):
     return it.get("short_description") or it.get("description") or it.get("description_ja") or ""
 
 
+def site_config():
+    """data/site-config.json; the Featured Essay shared image (None if missing/invalid/file absent)."""
+    try:
+        c = json.loads((DATA / "site-config.json").read_text(encoding="utf-8"))["featured_essay_image"]
+        ok = (safe_url(c["image"]) and safe_url(c["link"]) and c["alt"] and c["label"]
+              and (c["image"].startswith("http") or (ROOT / c["image"].lstrip("/")).is_file()))
+        return c if ok else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
 def card_media(it, href):
+    if it["type"] == "essay":
+        c = site_config()
+        if c:   # shared image: never overwritten by RSS/og:image; click goes to the blog home
+            return ('<a class="wn-media wn-shot" href="%s"%s aria-label="%s"><img src="%s" alt="%s" '
+                    'loading="lazy" width="1200" height="675"></a>'
+                    % (E(c["link"]), ext(c["link"]), E(c["label"]), E(c["image"]), E(c["alt"])))
     typ = it["type"]
     cls = "wn-media wn-" + ("video" if typ == "video" else "cover" if typ == "book" else "essay")
     if it.get("image"):

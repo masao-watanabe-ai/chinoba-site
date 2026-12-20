@@ -1,0 +1,9 @@
+{
+  "_comment": "Homepage settings (manual). featured_essay_image is shown on the Featured Essay card instead of per-article og:image; refresh it with scripts/capture_blog_homepage.js. Remove this key to fall back to the article image.",
+  "featured_essay_image": {
+    "image": "/assets/topics/blog-homepage-en.webp",
+    "alt": "Deus Ex Machina — Research Blog",
+    "link": "https://deus-ex-machina-ism.com/en/",
+    "label": "Visit the Deus Ex Machina research blog (English), opens in a new tab"
+  }
+}
