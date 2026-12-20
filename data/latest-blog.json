@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T04:23:23Z",
+  "fetched_at": "2026-12-20T04:47:21Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
     {
@@ -9,7 +9,12 @@
       "title_ja": "AIの因果意味論とChinoba──「意味を理解するAI」から「判断が成立する理由を扱うAI」へ",
       "description": "Generative AI has become capable of understanding linguistic meaning, connecting multiple sources of information, and generating answers to complex questions. However, the ability to explain an event is not necessarily…",
       "description_ja": "生成AIは、言葉の意味を理解し、複数の情報を関連付け、複雑な問いに対して回答を生成できるようになった。しかし、AIがある事象について説明できることと、その事象がなぜ生じたのかを理解していることは、必ずしも同じではない。",
-      "published_at": "2026-12-19",
+      "published_at": "2026-12-20",
+      "published_ts": "2026-12-19T20:16:40Z",
+      "yt_refs": {
+        "en": "Causal Semantics and AI: From Prediction to Decision, Action, and Learning | Asterion Platform Demo",
+        "ja": "因果意味論とAI ― 予測から意思決定・介入・学習へ｜Asterion Causal Operations Platform 実演デモ"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/causal-semantics-ai-chinoba/",
@@ -26,6 +31,18 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": [
+        "decision-trace-model",
+        "foundational-ai-technologies",
+        "knowledge-flow"
+      ],
+      "weekly_related_links": [
+        {
+          "label": "Case Study: Asterion Causal Operations Platform",
+          "url": "/research/case-study/#demos"
+        }
+      ],
       "display_title": "Causal Semantics and AI",
       "display_title_ja": null,
       "short_description": "Why explaining an event is not the same as knowing what caused it, and what that means for AI that supports decisions.",
@@ -38,7 +55,12 @@
       "title_ja": "Decision Trace FabricにおけるJoin Integrity Receipt──AIの判断を支えた「結合の健全性」を証明する",
       "description": "Sales reporting, customer analysis, demand forecasting, inventory optimization, and credit decisions. Many business systems and AI applications can produce meaningful answers only by joining multiple datasets.",
       "description_ja": "売上集計、顧客分析、需要予測、在庫最適化、与信判断。多くの業務システムとAIは、複数のデータを結合して初めて意味のある答えを出す。",
-      "published_at": "2026-12-18",
+      "published_at": "2026-12-19",
+      "published_ts": "2026-12-18T19:34:10Z",
+      "yt_refs": {
+        "en": "The SQL Ran. Can You Trust the Result? — Join Integrity Receipts and Decision Trace Fabric",
+        "ja": "SQLが成功しても、売上集計は正しいとは限らない ── 結合整合性レシート（Join Integrity Receipt）とDecision Trace Fabric"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/10/cover-6.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/join-integrity-receipt-decision-trace-fabric/",
@@ -55,9 +77,14 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": [
+        "decision-trace-model"
+      ],
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
-      "short_description": null,
+      "short_description": "Proving the integrity of the data joins behind an AI decision, because a SQL query that runs is not proof that the result is right.",
       "short_description_ja": null
     },
     {
@@ -67,7 +94,12 @@
       "title_ja": "AI Agent向けSemantic Join Gate──AIが「関係を勝手に結ぶ」前に、意味と根拠を検証する",
       "description": "Semantic Join Gate: What Should AI Agents Be Allowed to Join?",
       "description_ja": "AI Agentが業務データに接続されるとき、期待されるのは単なる対話ではない。AgentはSQLを発行し、RAGで文書を検索し、Knowledge Graphをたどり、複数の業務ツールを呼び出して、答えや提案を組み立てるようになる。",
-      "published_at": "2026-12-10",
+      "published_at": "2026-12-11",
+      "published_ts": "2026-12-10T19:49:22Z",
+      "yt_refs": {
+        "en": "Semantic Join Gate: What Should AI Agents Be Allowed to Join?",
+        "ja": "AIエージェントは何と何を結び付けてよいのか？｜Semantic Join Gate入門"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/09/cover-21.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/semantic-join-gate-for-ai-agents/",
@@ -84,6 +116,9 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -96,7 +131,12 @@
       "title_ja": "Evidence Interaction Graph──結論を支えた根拠だけでなく、根拠どうしを結んだ関係を証跡化する",
       "description": "When we review a conclusion that AI has reached in a business workflow, we often ask for evidence.",
       "description_ja": "なぜなら結論は、個々の根拠が存在するだけで生まれるのではないからだ。売上記録と顧客マスタを結んだから「顧客別売上」が生まれる。設備ログとLot履歴を結んだから「このLotはこの設備の影響を受けた可能性がある」と言える。規程文書と契約条件を結んだから「この操作には承認が必要だ」と判断できる。",
-      "published_at": "2026-12-09",
+      "published_at": "2026-12-10",
+      "published_ts": "2026-12-09T19:51:40Z",
+      "yt_refs": {
+        "en": "How Correct Data Leads to Wrong AI Decisions | Evidence Interaction Graph",
+        "ja": "なぜ正しいデータから誤った結論が出るのか？｜Evidence Interaction Graphで追うAI判断の根拠"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/07/cover-5.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/evidence-interaction-graph/",
@@ -113,6 +153,9 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -125,7 +168,12 @@
       "title_ja": "Operational Ontology：オントロジーをAgentの実行前提条件へ接続する 「意味を説明するモデル」から「実行を止められるモデル」へ",
       "description": "Companies build ontologies and Knowledge Graphs to standardize terminology and make information easier to find and analyze. Their broader purpose is to represent what exists in a business domain, what state each entity…",
       "description_ja": "企業でオントロジーやKnowledge Graphを整備する目的は、用語を統一し、検索や分析をしやすくすることだけではない。",
-      "published_at": "2026-12-08",
+      "published_at": "2026-12-09",
+      "published_ts": "2026-12-08T18:52:47Z",
+      "yt_refs": {
+        "en": "Operational Ontology: How AI Agents Decide When to Act, Ask, or Stop",
+        "ja": "Operational Ontology｜AIエージェントの実行を止められるオントロジー"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/07/cover-5.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/operational-ontology-agent-execution-constraints/",
@@ -142,6 +190,9 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -154,7 +205,12 @@
       "title_ja": "ドメイン特化ローカルLLMの作り方｜どこまで任せられ、他のAIとどう組み合わせるか",
       "description": "Suppose a design engineer submits this change request. Slotted holes would allow the bracket’s position to be adjusted during assembly. A general-purpose LLM could explain that the change warrants a review of the…",
       "description_ja": "設計者から、こんな変更依頼が届いたとする。長穴にすれば組立時に位置を調整できる。一般的なLLMでも、締結面積や寸法公差、強度、検査への影響を確認すべきだと説明できる。",
-      "published_at": "2026-12-07",
+      "published_at": "2026-12-08",
+      "published_ts": "2026-12-07T19:35:31Z",
+      "yt_refs": {
+        "en": "Can We Switch in the Next Lot? A Domain-Specific Local LLM for Engineering Change Review",
+        "ja": "「次のロット から 切り替え ら れます か？」 製造業 の 設計 変更を 支える ドメイン 特 化 ローカル LLM"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/11/book-pic-en.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/domain-specific-local-llm-workflows/",
@@ -170,6 +226,9 @@
       "categories": [
         "Uncategorized"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -182,7 +241,12 @@
       "title_ja": "AIはビットコインの暗号を破ったのか？ 暗号解読の仕組みと日本の光量子コンピューター",
       "description": "Based on publicly available information as of December 6, 2026, Japan Standard Time.",
       "description_ja": "ビットコインが急落したとき、売り手は「すでに誰かが他人のコインを動かせる」と判断したのだろうか。それとも「安全な方式に切り替えるまでの時間が、思っていたより短い」と見積もり直したのだろうか。どちらでも売りは起こり得るが、技術的な意味は大きく違う。",
-      "published_at": "2026-12-06",
+      "published_at": "2026-12-07",
+      "published_ts": "2026-12-06T19:30:13Z",
+      "yt_refs": {
+        "en": "Bitcoin’s Price Drop Explained | AI, Quantum Computing, and the Race to Upgrade",
+        "ja": "ビットコイン急落と暗号の未来｜AI・量子コンピューター・耐量子暗号を解説"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/08/cover-13.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/ai-cryptanalysis-bitcoin-photonic-quantum/",
@@ -200,6 +264,9 @@
         "セキュリティ",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -212,7 +279,12 @@
       "title_ja": "P≠NP予想は、AIに「答えを出せるか」ではなく「判断をどう支えるか」を問いかける",
       "description": "Recently, an AI-assisted proposed proof of the Riemann Hypothesis has attracted significant attention.",
       "description_ja": "AIが探索や形式検証を支援し、長年の未解決問題に新たな道筋を与える可能性は、数学だけでなく、AIが複雑な業務判断をどこまで担えるのかという期待にもつながる。",
-      "published_at": "2026-12-05",
+      "published_at": "2026-12-06",
+      "published_ts": "2026-12-05T19:48:38Z",
+      "yt_refs": {
+        "en": "Can AI Solve Hard Problems? P vs NP, Verification, and Decision-Making",
+        "ja": "AIは難問を解けるのか？ P vs NPから考える、探索・検証・意思決定"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/10/5335d85b62cde6f496e004e521ef3a1a.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/p-vs-np-ai-decision-support-chinoba/",
@@ -230,6 +302,9 @@
         "人工知能:Artificial Intelligence",
         "数学:Mathematics"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -242,7 +317,12 @@
       "title_ja": "AIエージェントが買い物をする経済へ――Meta Museから考える、売り手の競争と取引の信頼",
       "description": "Suppose an AI agent can take that request, search for flights and hotels, check the options against the traveler’s requirements, and book the trip once the traveler approves. The traveler states a goal and the…",
       "description_ja": "こう頼むだけで、AIが航空券と宿を調べ、条件を照合し、承認を受けて予約まで進めるとする。利用者は検索語よりも、自分の目的と譲れない条件を伝える。売り手は、人がサイトを訪れる前に、エージェントが商品を見つけ、条件を正しく理解し、取引先として選べるかを問われる。",
-      "published_at": "2026-12-04",
+      "published_at": "2026-12-05",
+      "published_ts": "2026-12-04T19:31:00Z",
+      "yt_refs": {
+        "en": "When AI Agents Shop for Us | Meta Muse, Seller Competition, and Trust",
+        "ja": "AIエージェントが買い物をする経済へ｜Meta Museから考える、売り手の競争と取引の信頼"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/08/cover-13.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/agentic-commerce-muse-trust/",
@@ -259,6 +339,9 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,
@@ -271,7 +354,12 @@
       "title_ja": "オントロジーとMCPサーバー｜AI Agentを業務につなぎ、操作の意味と条件を定める",
       "description": "Which version should be shared? Is the recipient participating in the project? Should they have view-only access? How long should that access remain valid? Who has the authority to approve the share?",
       "description_ja": "AI Agentに社内文書を検索する機能を持たせると、「この資料を探して」に応えられる。業務システムを操作する機能を持たせると、「この資料を取引先に共有して」という依頼にも対応できるようになる。",
-      "published_at": "2026-12-03",
+      "published_at": "2026-12-04",
+      "published_ts": "2026-12-03T20:05:34Z",
+      "yt_refs": {
+        "en": "Ontology and MCP Servers | How AI Agents Decide Whether to Share a Document",
+        "ja": "オントロジーとMCPサーバー｜AI Agentによる文書共有をどう判断するか"
+      },
       "updated_at": null,
       "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/05/cover-3.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/ontology-mcp-server/",
@@ -288,6 +376,9 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": null,
       "display_title_ja": null,
       "short_description": null,

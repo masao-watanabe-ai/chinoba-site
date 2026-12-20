@@ -27,6 +27,11 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+try:
+    from zoneinfo import ZoneInfo
+    JST = ZoneInfo("Asia/Tokyo")
+except Exception:                      # tzdata missing: Japan has no DST, fixed offset is exact
+    JST = dt.timezone(dt.timedelta(hours=9), "JST")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 log = logging.getLogger("update_content")
@@ -39,7 +44,7 @@ YT_CHANNEL_ID = "UCN9bCGioO2W6wzgVmmpmOzg"
 YT_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + YT_CHANNEL_ID
 BLOG_HOSTS = {"deus-ex-machina-ism.com"}
 YT_HOSTS = {"www.youtube.com", "youtube.com", "youtu.be"}
-MAX_STORED = 40
+MAX_STORED = 400   # keep history: the archive must not lose items that left the RSS window
 USER_AGENT = "chinoba.org-content-updater/1.0"
 
 # Research areas (slug -> label); used to map blog categories/tags to research pages.
@@ -120,7 +125,7 @@ def validate_item(it, where):
         if it.get(k) is not None and not isinstance(it[k], str): e("'%s' must be string" % k)
     rt = it.get("research_topics", [])
     if not isinstance(rt, list) or any(not isinstance(x, str) for x in rt): e("'research_topics' must be list of strings")
-    for rl in it.get("related_links", []) or []:
+    for rl in (it.get("related_links") or []) + (it.get("weekly_related_links") or []):
         if not (isinstance(rl, dict) and isinstance(rl.get("label"), str) and safe_url(rl.get("url"))):
             e("invalid related_links entry %r" % (rl,))
     if it.get("status") == "published":
@@ -200,6 +205,15 @@ def summarize(content_html, fallback_html, limit=220):
     return t[:limit]
 
 
+def yt_title_ref(content_html):
+    """Title of the YouTube version the post itself announces ("🎥 ..." line + next paragraph)."""
+    paras = [strip_html(p) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", content_html or "")[:6]]
+    for i, t in enumerate(paras[:-1]):
+        if t[:1] == "🎥" and paras[i + 1] and len(paras[i + 1]) > 10 and paras[i + 1][-1] not in "：:":
+            return paras[i + 1]
+    return None
+
+
 def parse_blog_feed(xml_bytes, lang):
     ns = {"c": "http://purl.org/rss/1.0/modules/content/"}
     out = []
@@ -211,10 +225,11 @@ def parse_blog_feed(xml_bytes, lang):
             log.warning("skip malformed blog item: %r", link)
             continue
         when = email.utils.parsedate_to_datetime(pub).astimezone(dt.timezone.utc)
+        content = it.findtext("c:encoded", namespaces=ns)
         slug = urllib.parse.unquote(urllib.parse.urlparse(link).path.rstrip("/").split("/")[-1])
         cats = [strip_html(c.text or "") for c in it.findall("category")]
         out.append({"lang": lang, "slug": slug, "title": title, "url": link, "when": when,
-                    "desc": summarize(it.findtext("c:encoded", namespaces=ns), it.findtext("description")),
+                    "desc": summarize(content, it.findtext("description")), "yt": yt_title_ref(content),
                     "cats": [c for c in cats if c]})
     return out
 
@@ -266,7 +281,9 @@ def one_blog(a, b):
           "title_ja": b["title"] if b else None,
           "description": a["desc"] if a else None,
           "description_ja": b["desc"] if b else None,
-          "published_at": min(x["when"] for x in (a, b) if x).strftime("%Y-%m-%d"),
+          "published_at": min(x["when"] for x in (a, b) if x).astimezone(JST).strftime("%Y-%m-%d"),
+          "published_ts": min(x["when"] for x in (a, b) if x).strftime("%Y-%m-%dT%H:%M:%SZ"),
+          "yt_refs": {k: x["yt"] for k, x in (("en", a), ("ja", b)) if x and x.get("yt")},
           "updated_at": None, "image": None,
           "url_en": a["url"] if a else None, "url_ja": b["url"] if b else None,
           "research_topics": topics, "related_links": [],
@@ -284,12 +301,18 @@ def parse_youtube(xml_bytes):
     for e in ET.fromstring(xml_bytes).findall("a:entry", ns):
         vid = (e.findtext("y:videoId", namespaces=ns) or "").strip()
         title = strip_html(e.findtext("a:title", namespaces=ns) or "")
-        pub = (e.findtext("a:published", namespaces=ns) or "")[:10]
+        raw = (e.findtext("a:published", namespaces=ns) or "")
+        try:
+            ts = dt.datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        except ValueError:
+            ts = None
+        pub = ts.astimezone(JST).strftime("%Y-%m-%d") if ts else ""
         if not (re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) and title and _is_date(pub)):
             log.warning("skip malformed video entry %r", vid)
             continue
         lang = "ja" if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", title) else "en"
-        vids.append({"id": vid, "title": title, "date": pub, "lang": lang})
+        vids.append({"id": vid, "title": title, "date": pub, "lang": lang, "ts": ts.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "udate": ts.strftime("%Y-%m-%d") if ts else pub})
     return vids
 
 
@@ -302,6 +325,7 @@ def video_item(en=None, ja=None):
             "title_ja": ja["title"] if ja else None,
             "description": None, "description_ja": None,
             "published_at": min(v["date"] for v in (en, ja) if v), "updated_at": None,
+            "published_ts": min(v["ts"] for v in (en, ja) if v and v.get("ts")) if any(v.get("ts") for v in (en, ja) if v) else None,
             "image": thumb,
             "url_en": "https://www.youtube.com/watch?v=" + en["id"] if en else None,
             "url_ja": "https://www.youtube.com/watch?v=" + ja["id"] if ja else None,
@@ -311,12 +335,22 @@ def video_item(en=None, ja=None):
             "featured_from": None, "featured_until": None}
 
 
-def build_video_items(vids):
-    """Pair only when a date holds exactly one EN and one JA video; never guess otherwise."""
+def build_video_items(vids, blog_items=()):
+    """Pair EN/JA videos only on formal evidence:
+    1. an EN+JA blog post pair announcing both videos by exact title ("YouTube version" line);
+    2. otherwise a UTC day holding exactly one EN and one JA video.  Never guess beyond that."""
+    by_title = {_norm_title(v["title"]): v for v in vids}
+    used, items = set(), []
+    for b in blog_items:
+        refs = b.get("yt_refs") or {}
+        en, ja = by_title.get(_norm_title(refs.get("en"))), by_title.get(_norm_title(refs.get("ja")))
+        if en and ja and en["lang"] == "en" and ja["lang"] == "ja" and not ({en["id"], ja["id"]} & used):
+            used |= {en["id"], ja["id"]}
+            items.append(video_item(en, ja))
     by_date = {}
     for v in vids:
-        by_date.setdefault(v["date"], []).append(v)
-    items = []
+        if v["id"] not in used:
+            by_date.setdefault(v.get("udate", v["date"]), []).append(v)
     for d, vs in by_date.items():
         en = [v for v in vs if v["lang"] == "en"]
         ja = [v for v in vs if v["lang"] == "ja"]
@@ -341,7 +375,7 @@ def merge(existing, fresh, key_ids):
             for f in ("url_en", "url_ja", "title_ja", "description", "description_ja", "image"):
                 if not it.get(f) and old.get(f):
                     it[f] = old[f]
-            for f in ("display_title", "display_title_ja", "short_description", "short_description_ja",
+            for f in ("topic_id", "weekly_research_topics", "weekly_related_links", "display_title", "display_title_ja", "short_description", "short_description_ja",
                       "featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
                 it[f] = old.get(f, it.get(f))   # manual overrides applied in-file survive refresh
             it["research_topics"] = sorted(set(it.get("research_topics", [])) | set(old.get("research_topics", [])))
@@ -405,6 +439,7 @@ def cmd_fetch(args):
         failures += 1
         log.error("blog: keeping existing data (%d items)", len(existing))
     # ---- youtube
+    blog_for_pairing = json.loads((DATA / "latest-blog.json").read_text(encoding="utf-8"))["items"]
     path = DATA / "latest-videos.json"
     existing = json.loads(path.read_text(encoding="utf-8"))["items"]
     try:
@@ -412,7 +447,7 @@ def cmd_fetch(args):
         if not vids:
             raise RuntimeError("empty YouTube feed")
         write_json(path, {"fetched_at": now, "source": "https://www.youtube.com/channel/" + YT_CHANNEL_ID,
-                          "items": merge(existing, build_video_items(vids), video_keys)}, args.dry_run)
+                          "items": merge(existing, build_video_items(vids, blog_for_pairing), video_keys)}, args.dry_run)
     except (RuntimeError, ET.ParseError) as ex:
         failures += 1
         log.error("YouTube: keeping existing data (%d items): %s", len(existing), ex)
@@ -426,7 +461,8 @@ def in_window(it, today):
 
 
 def rank(it):
-    return (bool(it.get("pinned")), bool(it.get("featured")), it.get("priority", 0), it.get("published_at") or "")
+    return (bool(it.get("pinned")), bool(it.get("featured")), it.get("priority", 0), it.get("published_at") or "",
+            it.get("published_ts") or "")
 
 
 def select_home(items, today):
@@ -488,14 +524,21 @@ def pick_text(it, base, ja_only=False):
     return it.get("short_description") or it.get("description") or it.get("description_ja") or ""
 
 
-def site_config():
-    """data/site-config.json; the Featured Essay shared image (None if missing/invalid/file absent)."""
+def load_site():
     try:
-        c = json.loads((DATA / "site-config.json").read_text(encoding="utf-8"))["featured_essay_image"]
+        return json.loads((DATA / "site-config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def site_config():
+    """Featured Essay shared image config (None if missing/invalid/file absent)."""
+    try:
+        c = load_site()["featured_essay_image"]
         ok = (safe_url(c["image"]) and safe_url(c["link"]) and c["alt"] and c["label"]
               and (c["image"].startswith("http") or (ROOT / c["image"].lstrip("/")).is_file()))
         return c if ok else None
-    except (OSError, ValueError, KeyError, TypeError):
+    except (KeyError, TypeError):
         return None
 
 
@@ -549,18 +592,237 @@ def render_card(it):
     return "\n".join(h)
 
 
-def render_section(items, today, updated_on=None):
+WEEKLY_DEFAULTS = {"enabled": True, "days": 7, "max_topics": 7, "title": "This Week at Chinoba",
+                   "timezone": "Asia/Tokyo"}
+WEEK_TYPE_ORDER = ["essay", "video", "book", "research_update", "demo", "talk", "technical_note", "open_source"]
+WEEK_LABEL = {"essay": "Essay", "video": "Video", "book": "Publication", "research_update": "Research update",
+              "demo": "Demo", "talk": "Talk", "technical_note": "Technical note", "open_source": "Open source"}
+
+
+def weekly_cfg():
+    cfg = dict(WEEKLY_DEFAULTS)
+    cfg.update({k.replace("weekly_summary_", ""): v for k, v in (load_site().get("weekly") or {}).items()})
+    return cfg
+
+
+def jst_today():
+    return dt.datetime.now(JST).date().isoformat()
+
+
+def week_window(today, days):
+    end = dt.date.fromisoformat(today)
+    return end - dt.timedelta(days=days - 1), end
+
+
+def fmt_period(start, end):
+    if start.year == end.year and start.month == end.month:
+        return "%s %d\u2013%d, %d" % (end.strftime("%B"), start.day, end.day, end.year)
+    if start.year == end.year:
+        return "%s %d \u2013 %s %d, %d" % (start.strftime("%B"), start.day, end.strftime("%B"), end.day, end.year)
+    return "%s %d, %d \u2013 %s %d, %d" % (start.strftime("%B"), start.day, start.year, end.strftime("%B"), end.day, end.year)
+
+
+def _norm_title(t):
+    return re.sub(r"[\W_]+", "", (t or "").lower())
+
+
+def auto_short_title(title):
+    first = re.split(r"\s+[\u2014\u2013|\uff5c]\s+|\s*[\u2014\uff5c]\s*|\uff5c", title)[0].strip()
+    return first if len(first) >= 12 else title
+
+
+def short_sentences(text, limit=200):
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    m = list(re.finditer(r"[.!?\u3002]\s", cut))
+    return cut[: m[-1].end()].strip() if m else cut.rsplit(" ", 1)[0].rstrip(",.;:") + "\u2026"
+
+
+def group_week(items, start, end):
+    """Group published items of the window into topics.
+    Link priority: explicit topic_id -> the post's own announced YouTube title (formal correspondence).
+    Never grouped by date proximity."""
+    cand = [i for i in items if i["status"] == "published" and i.get("group") != "introductory"
+            and i.get("published_at") and start.isoformat() <= i["published_at"][:10] <= end.isoformat()]
+    parent = {i["id"]: i["id"] for i in cand}
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    def union(a, b):
+        parent[find(a)] = find(b)
+    by_tid = {}
+    for i in cand:
+        if i.get("topic_id"):
+            by_tid.setdefault(i["topic_id"], []).append(i["id"])
+    for ids in by_tid.values():
+        for x in ids[1:]:
+            union(ids[0], x)
+    vids = {}
+    for i in cand:
+        if i["type"] == "video":
+            for t in (i["title"], i.get("title_ja")):
+                if t:
+                    vids[_norm_title(t)] = i["id"]
+    for i in cand:
+        for t in (i.get("yt_refs") or {}).values():
+            if _norm_title(t) in vids:
+                union(i["id"], vids[_norm_title(t)])
+    groups = {}
+    for i in cand:
+        groups.setdefault(find(i["id"]), []).append(i)
+    return list(groups.values())
+
+
+def week_topic(members):
+    members = sorted(members, key=lambda m: (WEEK_TYPE_ORDER.index(m["type"]) if m["type"] in WEEK_TYPE_ORDER else 99, m["id"]))
+    lead = members[0]
+    title = next((m["display_title"] for m in members if m.get("display_title")), None) or auto_short_title(lead["title"])
+    summ = next((m["short_description"] for m in members if m.get("short_description")), None) or \
+        next((short_sentences(m["description"]) for m in members if m.get("description")), "")
+    areas = []
+    for m in members:
+        areas += [a for a in (m.get("weekly_research_topics") or m.get("research_topics") or []) if a in AREAS and a not in areas]
+    links = []
+    def add(label, url, ja=False):
+        if url:
+            links.append((label, url, ja))
+    for m in members:
+        t = m["type"]
+        if t == "essay":
+            add("Read in English", m.get("url_en")); add("\u65e5\u672c\u8a9e\u3067\u8aad\u3080", m.get("url_ja"), True)
+        elif t == "video":
+            add("Watch in English", m.get("url_en")); add("\u65e5\u672c\u8a9e\u3067\u898b\u308b", m.get("url_ja"), True)
+        elif t == "book":
+            add("View Publication", m.get("url_en")); add("\u65e5\u672c\u8a9e\u7248", m.get("url_ja"), True)
+        else:
+            add("View update", m.get("url_en")); add("\u65e5\u672c\u8a9e\u3067\u8aad\u3080", m.get("url_ja"), True)
+    if areas:
+        add("Related Research", "/research/%s/" % areas[0])
+    seen = {u for _, u, _ in links}
+    for m in members:
+        for rl in (m.get("weekly_related_links") or m.get("related_links") or []):
+            if rl["url"] not in seen:
+                seen.add(rl["url"])
+                add("View Case Study" if "/case-study/" in rl["url"] else rl["label"], rl["url"])
+    return {"date": max(m["published_at"][:10] for m in members), "types": [m["type"] for m in members],
+            "title": title, "summary": summ, "links": links, "areas": areas,
+            "ids": [m["id"] for m in members] + [m["topic_id"] for m in members if m.get("topic_id")]}
+
+
+def week_topics(items, today, cfg):
+    start, end = week_window(today, int(cfg["days"]))
+    topics = [week_topic(g) for g in group_week(items, start, end)]
+    return sorted(topics, key=lambda t: (t["date"], t["title"]), reverse=True)
+
+
+def load_manual_summary():
+    try:
+        return json.loads((DATA / "weekly-summary.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def week_overview(topics, today):
+    m = load_manual_summary()
+    if m and m.get("overview_en") and m.get("period_start", "") <= today <= m.get("period_end", ""):
+        return m["overview_en"]
+    if not topics:
+        return ""
+    n = {}
+    for t in topics:
+        for ty in set(t["types"]):
+            n[ty] = n.get(ty, 0) + sum(1 for x in t["types"] if x == ty)
+    parts = []
+    for ty, noun in (("essay", "essay"), ("video", "video"), ("book", "publication")):
+        if n.get(ty):
+            parts.append("%d %s%s" % (n[ty], noun, "" if n[ty] == 1 else "s"))
+    rest = sum(v for k, v in n.items() if k not in ("essay", "video", "book"))
+    if rest:
+        parts.append("%d other update%s" % (rest, "" if rest == 1 else "s"))
+    areas = {}
+    for t in topics:
+        for a in t["areas"]:
+            areas[a] = areas.get(a, 0) + 1
+    top = [AREAS[a] for a, _ in sorted(areas.items(), key=lambda kv: (-kv[1], kv[0]))[:3]]
+    s1 = "In the past seven days Chinoba published %s" % " and ".join([", ".join(parts[:-1]), parts[-1]] if len(parts) > 1 else parts)
+    s1 += (", touching on %s." % ", ".join(top)) if top else "."
+    return s1 + " Topics: " + "; ".join(t["title"] for t in topics[:3]) + "."
+
+
+def order_by_manual(topics, today):
+    m = load_manual_summary()
+    if m and m.get("featured_topic_ids") and m.get("period_start", "") <= today <= m.get("period_end", ""):
+        want = set(m["featured_topic_ids"])
+        return sorted(topics, key=lambda t: 0 if want & set(t["ids"]) else 1)   # stable: date order kept inside
+    return topics
+
+
+def render_week_item(t):
+    links = "".join('<a href="%s"%s%s>%s</a>' % (E(u), ext(u), ' lang="ja"' if ja else "", E(l)) for l, u, ja in t["links"])
+    types = " \u00b7 ".join(WEEK_LABEL[x] for x in dict.fromkeys(t["types"]))
+    return ('<li><div class="wn-wk-meta"><time datetime="%s">%s</time><span class="wn-wk-type">%s</span></div>'
+            '<div class="wn-wk-main"><h5%s>%s</h5>%s%s</div></li>'
+            % (E(t["date"]), E(dt.date.fromisoformat(t["date"]).strftime("%b %-d")), E(types),
+               ' lang="ja"' if has_cjk(t["title"]) else "", E(t["title"]),
+               ('<p>%s</p>' % E(t["summary"])) if t["summary"] else "",
+               ('<div class="wn-wk-links">%s</div>' % links) if links else ""))
+
+
+def render_week(items, today, fresh=True, for_hash=False):
+    cfg = weekly_cfg()
+    if not cfg.get("enabled"):
+        return ""
+    start, end = week_window(today, int(cfg["days"]))
+    topics = order_by_manual(week_topics(items, today, cfg), today)
+    shown, extra = topics[: int(cfg["max_topics"])], max(0, len(topics) - int(cfg["max_topics"]))
+    period = "" if for_hash else '<span class="wn-period">%s</span>' % E(fmt_period(start, end))
+    out = ['  <section class="wn-week" aria-labelledby="wn-week-title">',
+           '    <div class="wn-week-head"><h4 id="wn-week-title">%s</h4>%s</div>' % (E(cfg["title"]), period)]
+    if shown:
+        out.append('    <p class="wn-overview">%s</p>' % E(week_overview(topics, today)))
+        out.append('    <ol class="wn-week-list">\n%s\n    </ol>' % "\n".join(render_week_item(t) for t in shown))
+        if extra:
+            out.append('    <p class="wn-week-extra"><a href="/updates/">%d more this week in Updates \u2192</a></p>' % extra)
+    else:
+        out.append('    <p class="wn-overview">%s <a href="/updates/">Browse the archive \u2192</a></p>' % (
+            "No new essays, videos or publications in the past seven days." if fresh
+            else "Recent updates are available in the archive."))
+    out.append("  </section>")
+    return "\n".join(out)
+
+
+def feeds_fresh(today):
+    """False if the stored feed data is stale (fetching has been failing), so 'nothing new' is not claimed."""
+    ok = False
+    for name in AUTO:
+        try:
+            f = json.loads((DATA / name).read_text(encoding="utf-8")).get("fetched_at")
+            if f and (dt.date.fromisoformat(today) - dt.date.fromisoformat(f[:10])).days <= 3:
+                ok = True
+        except (OSError, ValueError):
+            pass
+    return ok
+
+
+def render_section(items, today, updated_on=None, fresh=True, for_hash=False):
     cards = select_home(items, today)
     stamp = ('<span class="wn-updated">Updated <time datetime="%s">%s</time></span>'
              % (E(updated_on), E(fmt_date(updated_on)))) if updated_on else ""
     out = ['<div class="whats-new" aria-labelledby="whats-new-label">',
            '  <div class="wn-head"><h3 class="further-reading-title" id="whats-new-label">What\'s New at Chinoba</h3>%s</div>' % stamp,
            '  <p class="further-reading-desc">Explore our latest ideas, publications, and experiments in intelligence, decision-making, and AI.</p>',
-           '  <div class="wn-grid">', "\n".join(render_card(c) for c in cards), "  </div>",
-           '  <div class="wn-more">',
-           '    <a href="/library/">Explore All Publications →</a>',
-           '    <a href="#research">Explore More Research →</a>',
-           '    <a href="/updates/">View All Updates →</a>', "  </div>", "</div>"]
+           '  <div class="wn-grid">', "\n".join(render_card(c) for c in cards), "  </div>"]
+    wk = render_week(items, today, fresh, for_hash)
+    if wk:
+        out.append(wk)
+    out += ['  <div class="wn-more">',
+            '    <a href="/updates/">View All Updates \u2192</a>',
+            '    <a href="/library/">Explore All Publications \u2192</a>',
+            '    <a href="#research">Explore More Research \u2192</a>', "  </div>", "</div>"]
     return "\n".join(out)
 
 
@@ -612,8 +874,9 @@ STATE = DATA / "whats-new-state.json"
 def cmd_render(args):
     import hashlib
     items, _ = load_all()
-    today = args.today or dt.date.today().isoformat()
-    body = render_section(items, today)                    # without the date
+    today = args.today or jst_today()
+    fresh = feeds_fresh(today)
+    body = render_section(items, today, None, fresh, for_hash=True)   # without dates/period
     digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     if state.get("hash") != digest:                        # content really changed
@@ -621,7 +884,7 @@ def cmd_render(args):
         if not args.dry_run:
             STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
         log.info("What's New content changed; updated_on=%s", today)
-    section = render_section(items, today, state["updated_on"])
+    section = render_section(items, today, state["updated_on"], fresh)
     idx = ROOT / "index.html"
     new = splice(idx.read_text(encoding="utf-8"), START, END, section)
     arc = ROOT / "updates" / "index.html"
@@ -637,8 +900,26 @@ def cmd_render(args):
     return 0
 
 
+def validate_weekly():
+    errs = []
+    m = load_manual_summary()
+    if (DATA / "weekly-summary.json").exists() and m is None:
+        errs.append("weekly-summary.json: cannot parse")
+    elif m:
+        for k in ("period_start", "period_end"):
+            if not _is_date(m.get(k)):
+                errs.append("weekly-summary.json: '%s' must be a date" % k)
+        if not isinstance(m.get("overview_en", ""), str):
+            errs.append("weekly-summary.json: overview_en must be a string")
+    cfg = weekly_cfg()
+    if not (isinstance(cfg["days"], int) and 1 <= cfg["days"] <= 31 and isinstance(cfg["max_topics"], int) and cfg["max_topics"] >= 1):
+        errs.append("site-config.json: weekly days (1-31) / max_topics (>=1) invalid")
+    return errs
+
+
 def cmd_validate(args):
     _, errs = load_all(strict=False)
+    errs += validate_weekly()
     for e in errs:
         print("ERROR", e)
     print("validation: %s" % ("FAILED (%d)" % len(errs) if errs else "ok"))

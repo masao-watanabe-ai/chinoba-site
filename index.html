@@ -1354,6 +1354,28 @@
       .wn-media.wn-video img, .wn-media.wn-shot img { inset: 0; width: 100%; height: 100%; }
     }
 
+    /* ---- This Week at Chinoba (weekly summary) ---- */
+    .wn-week { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 22px; }
+    .wn-week-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; }
+    .wn-week-head h4 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: 0.3px; }
+    .wn-period { font-size: 12px; color: var(--fg-dim); letter-spacing: 0.5px; }
+    .wn-overview { color: var(--fg-mute); font-size: 14px; line-height: 1.75; margin: 10px 0 8px; max-width: 760px; }
+    .wn-week-list { list-style: none; margin: 0; padding: 0; }
+    .wn-week-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 24px;
+      padding: 16px 0; border-top: 1px solid var(--line); }
+    .wn-wk-meta { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--fg-dim); padding-top: 3px; }
+    .wn-wk-type { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--fg-faint); }
+    .wn-wk-main { min-width: 0; }
+    .wn-week-list h5 { font-size: 15px; font-weight: 600; margin: 0 0 4px; line-height: 1.45; overflow-wrap: anywhere; }
+    .wn-week-list p { color: var(--fg-mute); font-size: 14px; line-height: 1.65; margin: 0 0 8px; max-width: 760px; overflow-wrap: anywhere; }
+    .wn-wk-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+    .wn-wk-links a, .wn-week-extra a, .wn-overview a { color: var(--accent); }
+    .wn-week-extra { margin: 4px 0 0; font-size: 13px; border-top: 1px solid var(--line); padding-top: 12px; }
+    @media (max-width: 640px) {
+      .wn-week-list li { grid-template-columns: 1fr; gap: 6px; }
+      .wn-wk-meta { flex-direction: row; gap: 10px; align-items: baseline; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .book-card,
       .book-card .arrow { transition: none; }
@@ -1438,7 +1460,7 @@
 <div class="kicker">Featured Essay</div>
 <h3>Causal Semantics and AI</h3>
 <p class="wn-desc">Why explaining an event is not the same as knowing what caused it, and what that means for AI that supports decisions.</p>
-<div class="wn-meta"><time datetime="2026-12-19">Dec 19, 2026</time></div>
+<div class="wn-meta"><time datetime="2026-12-20">Dec 20, 2026</time></div>
 <div class="wn-links"><a href="https://deus-ex-machina-ism.com/en/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer">English</a><a href="https://deus-ex-machina-ism.com/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer" lang="ja">日本語</a></div>
 </div></article>
 <article class="card wn-card wn-video">
@@ -1460,10 +1482,18 @@
 <div class="wn-links"><a href="https://www.amazon.co.jp/dp/B0HWX26B71" target="_blank" rel="noopener noreferrer">English edition</a><a href="https://www.amazon.co.jp/dp/B0HWTGMS9F" target="_blank" rel="noopener noreferrer" lang="ja">日本語版</a><a href="/research/case-study/#demos">Case Study</a></div>
 </div></article>
   </div>
+  <section class="wn-week" aria-labelledby="wn-week-title">
+    <div class="wn-week-head"><h4 id="wn-week-title">This Week at Chinoba</h4><span class="wn-period">December 14–20, 2026</span></div>
+    <p class="wn-overview">This week asks what makes an AI decision valid. One essay and demo look at causal semantics, which reasons about why an outcome happened, while another looks at join integrity receipts, which check that the data joins beneath a decision can be trusted.</p>
+    <ol class="wn-week-list">
+<li><div class="wn-wk-meta"><time datetime="2026-12-20">Dec 20</time><span class="wn-wk-type">Essay · Video</span></div><div class="wn-wk-main"><h5>Causal Semantics and AI</h5><p>Why explaining an event is not the same as knowing what caused it, and what that means for AI that supports decisions.</p><div class="wn-wk-links"><a href="https://deus-ex-machina-ism.com/en/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer">Read in English</a><a href="https://deus-ex-machina-ism.com/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer" lang="ja">日本語で読む</a><a href="https://www.youtube.com/watch?v=8bZ1vLRCLNM" target="_blank" rel="noopener noreferrer">Watch in English</a><a href="https://www.youtube.com/watch?v=ETetMsCySSg" target="_blank" rel="noopener noreferrer" lang="ja">日本語で見る</a><a href="/research/decision-trace-model/">Related Research</a><a href="/research/case-study/#demos">View Case Study</a></div></div></li>
+<li><div class="wn-wk-meta"><time datetime="2026-12-19">Dec 19</time><span class="wn-wk-type">Essay · Video</span></div><div class="wn-wk-main"><h5>Join Integrity Receipts in Decision Trace Fabric</h5><p>Proving the integrity of the data joins behind an AI decision, because a SQL query that runs is not proof that the result is right.</p><div class="wn-wk-links"><a href="https://deus-ex-machina-ism.com/en/join-integrity-receipt-decision-trace-fabric/" target="_blank" rel="noopener noreferrer">Read in English</a><a href="https://deus-ex-machina-ism.com/join-integrity-receipt-decision-trace-fabric/" target="_blank" rel="noopener noreferrer" lang="ja">日本語で読む</a><a href="https://www.youtube.com/watch?v=EQFHNgIgl0I" target="_blank" rel="noopener noreferrer">Watch in English</a><a href="https://www.youtube.com/watch?v=sMD9fyJtn5s" target="_blank" rel="noopener noreferrer" lang="ja">日本語で見る</a><a href="/research/decision-trace-model/">Related Research</a></div></div></li>
+    </ol>
+  </section>
   <div class="wn-more">
+    <a href="/updates/">View All Updates →</a>
     <a href="/library/">Explore All Publications →</a>
     <a href="#research">Explore More Research →</a>
-    <a href="/updates/">View All Updates →</a>
   </div>
 </div>
 <!-- WHATS-NEW:END -->

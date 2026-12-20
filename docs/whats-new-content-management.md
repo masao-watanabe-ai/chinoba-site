@@ -44,6 +44,25 @@ npm i --no-save playwright   # once
 node scripts/capture_blog_homepage.js   # needs cwebp; PLAYWRIGHT_CHROMIUM=/path optional
 ```
 
+## This Week at Chinoba (weekly summary)
+Rendered under the three cards. Window = rolling last 7 days **in Asia/Tokyo**, ending today (e.g. December 14-20, 2026);
+all auto-fetched dates (`published_at`) are therefore JST dates (`published_ts` keeps the UTC timestamp).
+Settings in `data/site-config.json` -> `weekly`: `weekly_summary_enabled`, `_days`, `_max_topics` (default 7; extra topics become a
+"N more this week" link to `/updates/`), `_title`, `_timezone`.
+- Only `published` items dated inside the window are listed; drafts and `group: introductory` books never are. A pinned
+  book without `published_at` is not listed; give a book a `published_at` (its release date) to list it in that week.
+- **Grouping into one topic** (never by date proximity): 1) the same explicit `topic_id` on items (any data file);
+  2) a blog post's own "YouTube version" line naming a video by exact title (formal correspondence; also used to pair EN/JA videos);
+  3) existing rules (same slug EN/JA posts; exactly one EN+one JA video per UTC day). Otherwise items stay separate.
+- Topic title = `display_title` (else text before " — " / "｜" of the title); summary = `short_description` (else first sentences of the description).
+  Optional `weekly_research_topics` / `weekly_related_links` feed "Related Research" / "View Case Study" links **without** changing the cards.
+- **Overview**: manual text in `data/weekly-summary.json` (`overview_en`, `overview_ja`, `period_start`, `period_end`, `featured_topic_ids`)
+  is used only while today (JST) is inside the period; afterwards an automatic overview (counts + research areas + titles) is generated. No AI API.
+- Empty week: "No new essays..." + archive link; if feeds are stale (>3 days since last good fetch) it only points to the archive.
+- History: items are never dropped when they leave the RSS window (up to 400 kept), so `/updates/` keeps everything.
+- Daily workflow: the period label changes every day, so the refresh PR will normally contain a regenerated `index.html`.
+  The "Updated" date next to the main heading changes only when cards/topics/overview change.
+
 ## Selection rule (per slot)
 Only `published` items inside `featured_from..featured_until` qualify. Ranking: **pinned → featured →
 priority → newest**. The book slot only shows pinned/featured books (books are never auto-fetched).

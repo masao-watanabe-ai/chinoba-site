@@ -1,0 +1,9 @@
+{
+  "_comment": "Optional manual overview for the 'This Week at Chinoba' block. Shown only while period_start <= today (JST) <= period_end; afterwards an automatic overview is generated. featured_topic_ids (item ids or topic_ids) are listed first.",
+  "period_start": "2026-12-14",
+  "period_end": "2026-12-20",
+  "overview_en": "This week asks what makes an AI decision valid. One essay and demo look at causal semantics, which reasons about why an outcome happened, while another looks at join integrity receipts, which check that the data joins beneath a decision can be trusted.",
+  "overview_ja": "今週のテーマは「AIの判断が成り立つ条件」です。因果意味論は「なぜその結果が起きたのか」を扱い、Join Integrity Receiptは判断の土台となるデータ結合が信頼できるかを確かめます。",
+  "featured_topic_ids": [],
+  "updated_at": "2026-12-20"
+}

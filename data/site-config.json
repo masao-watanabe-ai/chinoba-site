@@ -5,5 +5,12 @@
     "alt": "Deus Ex Machina — Research Blog",
     "link": "https://deus-ex-machina-ism.com/en/",
     "label": "Visit the Deus Ex Machina research blog (English), opens in a new tab"
+  },
+  "weekly": {
+    "weekly_summary_enabled": true,
+    "weekly_summary_days": 7,
+    "weekly_summary_max_topics": 7,
+    "weekly_summary_title": "This Week at Chinoba",
+    "weekly_summary_timezone": "Asia/Tokyo"
   }
 }
