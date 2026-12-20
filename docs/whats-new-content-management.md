@@ -3,7 +3,7 @@
 ## Design
 The homepage section **What's New at Chinoba** (replacing "Further Reading") shows three slots:
 Featured Essay, Latest Video, New Publication. The former four introductory books sit
-under it as "Introductory books". All books remain in `/library/`; past items in `/updates/`.
+is no longer repeated on the homepage; all books (including the four introductory ones) are in `/library/`; past items in `/updates/`.
 
 The site is static (Cloudflare Workers assets, no build step), so the section is **pre-rendered**
 into `index.html` and `updates/index.html` between generated markers by `scripts/update_content.py`.
@@ -23,6 +23,14 @@ url_en, url_ja, research_topics, related_links, featured, pinned, priority, stat
 featured_until` (+ optional `subtitle, author, facts, group, notes`). `type`: essay, video, book,
 research_update, demo, talk, technical_note, open_source. `status`: draft | published | archived.
 `research_topics` are slugs of `/research/<slug>/`. A missing `url_en`/`url_ja` simply hides that link.
+
+## Homepage display fields
+Optional `display_title`, `display_title_ja`, `short_description`, `short_description_ja` override the
+official title/description on the homepage only (official titles are never changed). They survive
+automatic refreshes of `latest-*.json`. Images: blog `og:image` is fetched automatically (resized via the
+site image CDN), YouTube uses the video thumbnail with a play overlay, books use `image` (portrait cover,
+centered, never cropped). "Updated <date>" next to the heading is stored in `data/whats-new-state.json`
+and only changes when the rendered section content changes.
 
 ## Selection rule (per slot)
 Only `published` items inside `featured_from..featured_until` qualify. Ranking: **pinned → featured →

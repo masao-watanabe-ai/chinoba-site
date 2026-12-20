@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T04:14:08Z",
+  "fetched_at": "2026-12-20T04:23:23Z",
   "source": "https://www.youtube.com/channel/UCN9bCGioO2W6wzgVmmpmOzg",
   "items": [
     {
@@ -25,7 +25,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": "Causal Intelligence in Action",
+      "display_title_ja": null,
+      "short_description": "A live Asterion platform demo: from prediction to decision, action, and learning with causal semantics.",
+      "short_description_ja": null
     },
     {
       "id": "video:EQFHNgIgl0I",
@@ -50,7 +54,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:pKJ8TamgNvw",
@@ -75,7 +83,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:NqaKNK-h8XE",
@@ -100,7 +112,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:2VNhsvxoyu4",
@@ -125,7 +141,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:gA4g-dIZ6ek",
@@ -150,7 +170,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:KBDayk3OKkM",
@@ -175,7 +199,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:8XZZMfs7rzI",
@@ -200,7 +228,11 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     }
   ]
 }

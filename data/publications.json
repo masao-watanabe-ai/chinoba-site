@@ -10,15 +10,26 @@
       "author": "Masao Watanabe",
       "description": "A comprehensive framework for engineering AI systems that connect causal semantics, knowledge flow, decision traces, trust, and runtime governance.",
       "description_ja": null,
-      "facts": ["8 Parts", "32 Chapters", "145 Figures", "English and Japanese editions"],
+      "facts": [
+        "8 Parts",
+        "32 Chapters",
+        "145 Figures"
+      ],
       "published_at": null,
-      "image": null,
+      "image": "/assets/publications/causal-intelligence-engineering-en.jpg",
       "url_en": "https://www.amazon.co.jp/dp/B0HWX26B71",
       "url_ja": "https://www.amazon.co.jp/dp/B0HWTGMS9F",
-      "research_topics": ["decision-trace-model", "knowledge-flow", "trust-infrastructure", "governance-boundary-systems"],
+      "research_topics": [
+        "decision-trace-model",
+        "knowledge-flow",
+        "trust-infrastructure",
+        "governance-boundary-systems"
+      ],
       "related_links": [
-        {"label": "Case Study: Asterion Causal Operations Platform", "url": "/research/case-study/#demos"},
-        {"label": "Library", "url": "/library/"}
+        {
+          "label": "Case Study",
+          "url": "/research/case-study/#demos"
+        }
       ],
       "featured": true,
       "pinned": true,
@@ -26,43 +37,67 @@
       "status": "published",
       "featured_from": null,
       "featured_until": null,
-      "notes": "Links: EN = B0HWX26B71, which the author's own EN blog post (causal-semantics-ai-chinoba) links as Causal Intelligence Engineering; JA = B0HWTGMS9F, where the supplied link.amazon/B0i0u2zm5 short link redirects (JA title 因果意味論とAI──予測から意思決定へ). Amazon served a CAPTCHA to automated checks on 2026-12-20, so product-page titles/availability were not machine-verified; confirm in a browser. Tracking parameters were removed."
+      "notes": "Links: EN = B0HWX26B71, which the author's own EN blog post (causal-semantics-ai-chinoba) links as Causal Intelligence Engineering; JA = B0HWTGMS9F, where the supplied link.amazon/B0i0u2zm5 short link redirects (JA title 因果意味論とAI──予測から意思決定へ). Amazon served a CAPTCHA to automated checks on 2026-12-20, so product-page titles/availability were not machine-verified; confirm in a browser. Tracking parameters were removed. Cover: https://deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg (the cover used on the author's blog), resized copy in assets/publications/.",
+      "display_title": "Causal Intelligence Engineering",
+      "short_description": "A framework for engineering AI systems that connect causal semantics, knowledge flow, decision traces, trust, and runtime governance."
     },
     {
       "id": "book-intelligence-field-economics",
-      "type": "book", "group": "introductory",
+      "type": "book",
+      "group": "introductory",
       "title": "Intelligence Field Economics",
       "subtitle": "Trust, Knowledge and Coordination in the AI Era",
       "description": "Trust, Knowledge and Coordination in the AI Era",
-      "url_en": "https://amzn.to/4y2H8ED", "url_ja": null,
-      "featured": false, "pinned": false, "priority": 40, "status": "published"
+      "url_en": "https://amzn.to/4y2H8ED",
+      "url_ja": null,
+      "featured": false,
+      "pinned": false,
+      "priority": 40,
+      "status": "published"
     },
     {
       "id": "book-chinouba-ja",
-      "type": "book", "group": "introductory",
-      "title": "知能場", "title_ja": "知能場",
+      "type": "book",
+      "group": "introductory",
+      "title": "知能場",
+      "title_ja": "知能場",
       "subtitle": "Chinouba — Intelligence as Relationship",
       "description": "Chinouba — Intelligence as Relationship",
-      "url_en": null, "url_ja": "https://amzn.to/4h05jgS",
-      "featured": false, "pinned": false, "priority": 30, "status": "published"
+      "url_en": null,
+      "url_ja": "https://amzn.to/4h05jgS",
+      "featured": false,
+      "pinned": false,
+      "priority": 30,
+      "status": "published"
     },
     {
       "id": "book-building-intelligence-fields",
-      "type": "book", "group": "introductory",
+      "type": "book",
+      "group": "introductory",
       "title": "Building Intelligence Fields",
       "subtitle": "Toward a Society Where Humans, AI, and Organizations Learn and Evolve Together",
       "description": "Toward a Society Where Humans, AI, and Organizations Learn and Evolve Together",
-      "url_en": "https://amzn.to/4ghHWiI", "url_ja": null,
-      "featured": false, "pinned": false, "priority": 20, "status": "published"
+      "url_en": "https://amzn.to/4ghHWiI",
+      "url_ja": null,
+      "featured": false,
+      "pinned": false,
+      "priority": 20,
+      "status": "published"
     },
     {
       "id": "book-chinouba-wo-tsukuru-ja",
-      "type": "book", "group": "introductory",
-      "title": "知能場をつくる", "title_ja": "知能場をつくる",
+      "type": "book",
+      "group": "introductory",
+      "title": "知能場をつくる",
+      "title_ja": "知能場をつくる",
       "subtitle": "人間とAIが共創するオープンソース基盤",
       "description": "人間とAIが共創するオープンソース基盤",
-      "url_en": null, "url_ja": "https://amzn.to/4gEYp0L",
-      "featured": false, "pinned": false, "priority": 10, "status": "published"
+      "url_en": null,
+      "url_ja": "https://amzn.to/4gEYp0L",
+      "featured": false,
+      "pinned": false,
+      "priority": 10,
+      "status": "published"
     }
   ]
 }

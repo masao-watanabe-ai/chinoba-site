@@ -1289,49 +1289,69 @@
 
 
     /* ---- What's New at Chinoba ---- */
+    .wn-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+    .wn-head .further-reading-title { margin: 0 0 8px; }
+    .wn-updated { font-size: 12px; color: var(--fg-dim); letter-spacing: 0.5px; }
     .wn-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
       gap: 1px;
       background: var(--line);
       border: 1px solid var(--line);
     }
-    .wn-card { min-height: 0; padding: 0 0 22px; min-width: 0; }
-    .wn-card > :not(.wn-media) { margin-left: 22px; margin-right: 22px; }
-    .wn-card .kicker { margin-top: 18px; }
-    .wn-card h3 { overflow-wrap: anywhere; }
-    .wn-card .wn-sub { color: var(--fg); margin-bottom: 8px; }
-    .wn-card p { overflow-wrap: anywhere; }
+    .wn-card { min-height: 0; padding: 0; min-width: 0; }
+    .wn-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 18px; min-width: 0; }
+    .wn-card .kicker { margin-bottom: 6px; }
+    .wn-card h3 {
+      font-size: 17px; line-height: 1.4; margin: 0 0 8px; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+    }
+    .wn-card .wn-desc {
+      font-size: 14px; line-height: 1.65; margin: 0 0 12px; overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+    }
     .wn-media {
-      aspect-ratio: 16 / 9; background: var(--bg-elev);
-      border-bottom: 1px solid var(--line); overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      aspect-ratio: 16 / 9; background: var(--bg-elev); border-bottom: 1px solid var(--line);
+      overflow: hidden; text-decoration: none;
     }
-    .wn-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .wn-media.wn-cover img { object-fit: contain; }
-    .wn-noimg span {
-      color: var(--fg-faint); font-size: 12px; letter-spacing: 2px;
-      text-transform: uppercase; text-align: center; padding: 16px;
+    .wn-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .wn-media.wn-video img { object-fit: cover; }
+    .wn-media.wn-cover { background: #0e0e0e; }
+    .wn-media.wn-cover img, .wn-media.wn-essay img { width: auto; max-width: 100%; padding: 8px 0; }
+    .wn-media.wn-cover img { box-shadow: 0 2px 14px rgba(0, 0, 0, 0.6); padding: 0; height: calc(100% - 20px); }
+    .wn-fallback {
+      color: var(--fg-faint); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      text-align: center; padding: 16px; border: 1px solid var(--line-strong); margin: 14px;
     }
-    .wn-cover.wn-noimg span {
-      font-size: 15px; letter-spacing: 0.5px; text-transform: none; color: var(--fg-mute);
-      border: 1px solid var(--line-strong); padding: 14px 18px; max-width: 70%;
+    .wn-media.wn-noimg { display: flex; }
+    .wn-play {
+      position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px;
+      border-radius: 50%; background: rgba(11, 11, 11, 0.72); border: 1px solid rgba(255, 255, 255, 0.55);
+      pointer-events: none;
     }
-    .wn-facts { list-style: none; margin: 0 22px 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px;
-      font-size: 12px; color: var(--fg-dim); }
-    .wn-meta { font-size: 12px; color: var(--fg-dim); margin-bottom: 12px; line-height: 1.7; }
+    .wn-play::after {
+      content: ""; position: absolute; left: 21px; top: 15px;
+      border-left: 16px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+    }
+    .wn-media.wn-video:hover .wn-play { background: rgba(125, 183, 255, 0.85); }
+    .wn-meta { font-size: 12px; color: var(--fg-dim); margin-bottom: 12px; line-height: 1.6; }
     .wn-meta a { color: var(--fg-mute); }
-    .wn-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+    .wn-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
     .wn-links a { color: var(--accent); }
-    .wn-more { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 18px 0 8px; font-size: 14px; }
-    .wn-subhead { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-faint);
-      font-weight: 500; margin: 36px 0 12px; }
-    @media (max-width: 900px) { .wn-grid { grid-template-columns: 1fr; } }
-    @media (min-width: 640px) and (max-width: 900px) {
-      .wn-card { display: grid; grid-template-columns: 240px 1fr; column-gap: 0; padding-bottom: 0; }
-      .wn-card .wn-media { grid-row: 1 / span 8; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-right: 1px solid var(--line); }
-      .wn-card > :not(.wn-media) { grid-column: 2; }
-      .wn-card .wn-links { padding-bottom: 20px; }
+    .wn-more { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 16px 0 0; font-size: 14px; }
+    @media (max-width: 900px) {
+      .wn-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    }
+    @media (min-width: 560px) and (max-width: 900px) {
+      .wn-card { flex-direction: row; }
+      .wn-card { min-height: 190px; }
+      .wn-media { width: 220px; flex: none; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+      .wn-media img, .wn-media.wn-cover img, .wn-media.wn-essay img {
+        position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); max-width: none; padding: 0;
+      }
+      .wn-media.wn-video img { inset: 0; width: 100%; height: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1409,66 +1429,41 @@
     <div class="further-reading" id="whats-new">
     <!-- WHATS-NEW:START (generated by scripts/update_content.py; do not edit by hand) -->
 <div class="whats-new" aria-labelledby="whats-new-label">
-  <h3 class="further-reading-title" id="whats-new-label">What's New at Chinoba</h3>
+  <div class="wn-head"><h3 class="further-reading-title" id="whats-new-label">What's New at Chinoba</h3><span class="wn-updated">Updated <time datetime="2026-12-20">Dec 20, 2026</time></span></div>
   <p class="further-reading-desc">Explore our latest ideas, publications, and experiments in intelligence, decision-making, and AI.</p>
   <div class="wn-grid">
 <article class="card wn-card wn-essay">
-<div class="wn-media wn-noimg" aria-hidden="true"><span>Featured Essay</span></div>
+<div class="wn-media wn-essay" aria-hidden="true"><img src="https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg?w=640&amp;ssl=1" alt="" loading="lazy" width="480" height="270" onerror="this.parentNode.classList.add('wn-noimg');this.remove()"></div>
+<div class="wn-body">
 <div class="kicker">Featured Essay</div>
-<h3>Causal Semantics in AI and Chinoba — From Understanding Meaning to Reasoning About What Makes Decisions Valid</h3>
-<p>Generative AI has become capable of understanding linguistic meaning, connecting multiple sources of information, and generating answers to complex questions. However, the ability to explain an event is not necessarily…</p>
+<h3>Causal Semantics and AI</h3>
+<p class="wn-desc">Why explaining an event is not the same as knowing what caused it, and what that means for AI that supports decisions.</p>
 <div class="wn-meta"><time datetime="2026-12-19">Dec 19, 2026</time></div>
 <div class="wn-links"><a href="https://deus-ex-machina-ism.com/en/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer">English</a><a href="https://deus-ex-machina-ism.com/causal-semantics-ai-chinoba/" target="_blank" rel="noopener noreferrer" lang="ja">日本語</a></div>
-</article>
+</div></article>
 <article class="card wn-card wn-video">
-<div class="wn-media wn-video"><img src="https://img.youtube.com/vi/8bZ1vLRCLNM/hqdefault.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('wn-noimg');this.remove()"></div>
+<a class="wn-media wn-video" href="https://www.youtube.com/watch?v=8bZ1vLRCLNM" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true"><img src="https://img.youtube.com/vi/8bZ1vLRCLNM/hqdefault.jpg" alt="" loading="lazy" width="480" height="270" onerror="this.parentNode.classList.add('wn-noimg');this.remove()"><span class="wn-play" aria-hidden="true"></span></a>
+<div class="wn-body">
 <div class="kicker">Latest Video</div>
-<h3>Causal Semantics and AI: From Prediction to Decision, Action, and Learning | Asterion Platform Demo</h3>
+<h3>Causal Intelligence in Action</h3>
+<p class="wn-desc">A live Asterion platform demo: from prediction to decision, action, and learning with causal semantics.</p>
 <div class="wn-meta"><time datetime="2026-12-19">Dec 19, 2026</time></div>
 <div class="wn-links"><a href="https://www.youtube.com/watch?v=8bZ1vLRCLNM" target="_blank" rel="noopener noreferrer">English</a><a href="https://www.youtube.com/watch?v=ETetMsCySSg" target="_blank" rel="noopener noreferrer" lang="ja">日本語</a></div>
-</article>
+</div></article>
 <article class="card wn-card wn-book">
-<div class="wn-media wn-cover wn-noimg" aria-hidden="true"><span>Causal Intelligence Engineering</span></div>
+<div class="wn-media wn-cover" aria-hidden="true"><img src="/assets/publications/causal-intelligence-engineering-en.jpg" alt="Cover of Causal Intelligence Engineering" loading="lazy" width="320" height="512" onerror="this.parentNode.classList.add('wn-noimg');this.remove()"></div>
+<div class="wn-body">
 <div class="kicker">New Publication</div>
 <h3>Causal Intelligence Engineering</h3>
-<p class="wn-sub">AI is not prediction. It is decision.</p>
-<p>A comprehensive framework for engineering AI systems that connect causal semantics, knowledge flow, decision traces, trust, and runtime governance.</p>
-<ul class="wn-facts"><li>8 Parts</li><li>32 Chapters</li><li>145 Figures</li><li>English and Japanese editions</li></ul>
-<div class="wn-meta"><a href="/research/decision-trace-model/">Decision Trace Model</a> <span aria-hidden="true">·</span> <a href="/research/knowledge-flow/">Knowledge Flow</a> <span aria-hidden="true">·</span> <a href="/research/trust-infrastructure/">Trust Infrastructure</a></div>
-<div class="wn-links"><a href="https://www.amazon.co.jp/dp/B0HWX26B71" target="_blank" rel="noopener noreferrer">English edition</a><a href="https://www.amazon.co.jp/dp/B0HWTGMS9F" target="_blank" rel="noopener noreferrer" lang="ja">日本語版</a><a href="/research/case-study/#demos">Case Study: Asterion Causal Operations Platform</a><a href="/library/">Library</a></div>
-</article>
+<p class="wn-desc">A framework for engineering AI systems that connect causal semantics, knowledge flow, decision traces, trust, and runtime governance.</p>
+<div class="wn-meta">8 Parts · 32 Chapters · 145 Figures <span aria-hidden="true">·</span> <a href="/research/decision-trace-model/">Decision Trace Model</a> <span aria-hidden="true">·</span> <a href="/research/knowledge-flow/">Knowledge Flow</a></div>
+<div class="wn-links"><a href="https://www.amazon.co.jp/dp/B0HWX26B71" target="_blank" rel="noopener noreferrer">English edition</a><a href="https://www.amazon.co.jp/dp/B0HWTGMS9F" target="_blank" rel="noopener noreferrer" lang="ja">日本語版</a><a href="/research/case-study/#demos">Case Study</a></div>
+</div></article>
   </div>
   <div class="wn-more">
     <a href="/library/">Explore All Publications →</a>
     <a href="#research">Explore More Research →</a>
     <a href="/updates/">View All Updates →</a>
-  </div>
-  <h4 class="wn-subhead" id="intro-books-label">Introductory books</h4>
-  <div class="cards" aria-labelledby="intro-books-label">
-<a class="card book-card" href="https://amzn.to/4y2H8ED" target="_blank" rel="noopener noreferrer"
-   aria-label="Read Intelligence Field Economics on Amazon (opens in a new tab)">
-  <h3>Intelligence Field Economics</h3>
-  <p>Trust, Knowledge and Coordination in the AI Era</p>
-  <span class="meta">Read on Amazon <span class="arrow" aria-hidden="true">→</span></span>
-</a>
-<a class="card book-card" href="https://amzn.to/4h05jgS" target="_blank" rel="noopener noreferrer"
-   aria-label="知能場をAmazonで読む（新しいタブで開きます）">
-  <h3>知能場</h3>
-  <p>Chinouba — Intelligence as Relationship</p>
-  <span class="meta">Amazonで読む <span class="arrow" aria-hidden="true">→</span></span>
-</a>
-<a class="card book-card" href="https://amzn.to/4ghHWiI" target="_blank" rel="noopener noreferrer"
-   aria-label="Read Building Intelligence Fields on Amazon (opens in a new tab)">
-  <h3>Building Intelligence Fields</h3>
-  <p>Toward a Society Where Humans, AI, and Organizations Learn and Evolve Together</p>
-  <span class="meta">Read on Amazon <span class="arrow" aria-hidden="true">→</span></span>
-</a>
-<a class="card book-card" href="https://amzn.to/4gEYp0L" target="_blank" rel="noopener noreferrer"
-   aria-label="知能場をつくるをAmazonで読む（新しいタブで開きます）">
-  <h3>知能場をつくる</h3>
-  <p>人間とAIが共創するオープンソース基盤</p>
-  <span class="meta">Amazonで読む <span class="arrow" aria-hidden="true">→</span></span>
-</a>
   </div>
 </div>
 <!-- WHATS-NEW:END -->

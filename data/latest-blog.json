@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T04:15:12Z",
+  "fetched_at": "2026-12-20T04:23:23Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
     {
@@ -11,7 +11,7 @@
       "description_ja": "生成AIは、言葉の意味を理解し、複数の情報を関連付け、複雑な問いに対して回答を生成できるようになった。しかし、AIがある事象について説明できることと、その事象がなぜ生じたのかを理解していることは、必ずしも同じではない。",
       "published_at": "2026-12-19",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/causal-semantics-ai-chinoba/",
       "url_ja": "https://deus-ex-machina-ism.com/causal-semantics-ai-chinoba/",
       "research_topics": [],
@@ -25,7 +25,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": "Causal Semantics and AI",
+      "display_title_ja": null,
+      "short_description": "Why explaining an event is not the same as knowing what caused it, and what that means for AI that supports decisions.",
+      "short_description_ja": null
     },
     {
       "id": "blog:join-integrity-receipt-decision-trace-fabric",
@@ -36,7 +40,7 @@
       "description_ja": "売上集計、顧客分析、需要予測、在庫最適化、与信判断。多くの業務システムとAIは、複数のデータを結合して初めて意味のある答えを出す。",
       "published_at": "2026-12-18",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/10/cover-6.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/join-integrity-receipt-decision-trace-fabric/",
       "url_ja": "https://deus-ex-machina-ism.com/join-integrity-receipt-decision-trace-fabric/",
       "research_topics": [],
@@ -50,7 +54,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:semantic-join-gate-for-ai-agents",
@@ -61,7 +69,7 @@
       "description_ja": "AI Agentが業務データに接続されるとき、期待されるのは単なる対話ではない。AgentはSQLを発行し、RAGで文書を検索し、Knowledge Graphをたどり、複数の業務ツールを呼び出して、答えや提案を組み立てるようになる。",
       "published_at": "2026-12-10",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/09/cover-21.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/semantic-join-gate-for-ai-agents/",
       "url_ja": "https://deus-ex-machina-ism.com/semantic-join-gate-for-ai-agents/",
       "research_topics": [],
@@ -75,7 +83,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:evidence-interaction-graph",
@@ -86,7 +98,7 @@
       "description_ja": "なぜなら結論は、個々の根拠が存在するだけで生まれるのではないからだ。売上記録と顧客マスタを結んだから「顧客別売上」が生まれる。設備ログとLot履歴を結んだから「このLotはこの設備の影響を受けた可能性がある」と言える。規程文書と契約条件を結んだから「この操作には承認が必要だ」と判断できる。",
       "published_at": "2026-12-09",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/07/cover-5.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/evidence-interaction-graph/",
       "url_ja": "https://deus-ex-machina-ism.com/evidence-interaction-graph/",
       "research_topics": [],
@@ -100,7 +112,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:operational-ontology-agent-execution-constraints",
@@ -111,7 +127,7 @@
       "description_ja": "企業でオントロジーやKnowledge Graphを整備する目的は、用語を統一し、検索や分析をしやすくすることだけではない。",
       "published_at": "2026-12-08",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/07/cover-5.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/operational-ontology-agent-execution-constraints/",
       "url_ja": "https://deus-ex-machina-ism.com/operational-ontology-agent-execution-constraints/",
       "research_topics": [],
@@ -125,7 +141,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:domain-specific-local-llm-workflows",
@@ -136,7 +156,7 @@
       "description_ja": "設計者から、こんな変更依頼が届いたとする。長穴にすれば組立時に位置を調整できる。一般的なLLMでも、締結面積や寸法公差、強度、検査への影響を確認すべきだと説明できる。",
       "published_at": "2026-12-07",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/11/book-pic-en.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/domain-specific-local-llm-workflows/",
       "url_ja": "https://deus-ex-machina-ism.com/domain-specific-local-llm-workflows/",
       "research_topics": [],
@@ -149,7 +169,11 @@
       "featured_until": null,
       "categories": [
         "Uncategorized"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:ai-cryptanalysis-bitcoin-photonic-quantum",
@@ -160,7 +184,7 @@
       "description_ja": "ビットコインが急落したとき、売り手は「すでに誰かが他人のコインを動かせる」と判断したのだろうか。それとも「安全な方式に切り替えるまでの時間が、思っていたより短い」と見積もり直したのだろうか。どちらでも売りは起こり得るが、技術的な意味は大きく違う。",
       "published_at": "2026-12-06",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/08/cover-13.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/ai-cryptanalysis-bitcoin-photonic-quantum/",
       "url_ja": "https://deus-ex-machina-ism.com/ai-cryptanalysis-bitcoin-photonic-quantum/",
       "research_topics": [],
@@ -175,7 +199,11 @@
         "ICT技術:ICT Technology",
         "セキュリティ",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:p-vs-np-ai-decision-support-chinoba",
@@ -186,7 +214,7 @@
       "description_ja": "AIが探索や形式検証を支援し、長年の未解決問題に新たな道筋を与える可能性は、数学だけでなく、AIが複雑な業務判断をどこまで担えるのかという期待にもつながる。",
       "published_at": "2026-12-05",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/10/5335d85b62cde6f496e004e521ef3a1a.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/p-vs-np-ai-decision-support-chinoba/",
       "url_ja": "https://deus-ex-machina-ism.com/p-vs-np-ai-decision-support-chinoba/",
       "research_topics": [],
@@ -201,7 +229,11 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence",
         "数学:Mathematics"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:agentic-commerce-muse-trust",
@@ -212,7 +244,7 @@
       "description_ja": "こう頼むだけで、AIが航空券と宿を調べ、条件を照合し、承認を受けて予約まで進めるとする。利用者は検索語よりも、自分の目的と譲れない条件を伝える。売り手は、人がサイトを訪れる前に、エージェントが商品を見つけ、条件を正しく理解し、取引先として選べるかを問われる。",
       "published_at": "2026-12-04",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/08/cover-13.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/agentic-commerce-muse-trust/",
       "url_ja": "https://deus-ex-machina-ism.com/agentic-commerce-muse-trust/",
       "research_topics": [],
@@ -226,7 +258,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "blog:ontology-mcp-server",
@@ -237,7 +273,7 @@
       "description_ja": "AI Agentに社内文書を検索する機能を持たせると、「この資料を探して」に応えられる。業務システムを操作する機能を持たせると、「この資料を取引先に共有して」という依頼にも対応できるようになる。",
       "published_at": "2026-12-03",
       "updated_at": null,
-      "image": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/05/cover-3.png?w=640&ssl=1",
       "url_en": "https://deus-ex-machina-ism.com/en/ontology-mcp-server/",
       "url_ja": "https://deus-ex-machina-ism.com/ontology-mcp-server/",
       "research_topics": [],
@@ -251,7 +287,11 @@
       "categories": [
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
-      ]
+      ],
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     }
   ]
 }

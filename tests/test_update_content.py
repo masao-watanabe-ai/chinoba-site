@@ -97,6 +97,23 @@ class Render(unittest.TestCase):
     def test_both_langs(self):
         self.assertIn("日本語", uc.render_card(item(url_ja="https://deus-ex-machina-ism.com/x/")))
 
+class Display(unittest.TestCase):
+    def test_display_overrides_and_fallback(self):
+        h = uc.render_card(item(title="Long official title", display_title="Short", short_description="Brief", description="Full"))
+        self.assertIn("<h3>Short</h3>", h); self.assertIn("Brief", h); self.assertNotIn("Long official", h)
+        h = uc.render_card(item(title="Long official title", description="Full"))
+        self.assertIn("Long official title", h); self.assertIn("Full", h)
+    def test_video_has_play_overlay_and_image_fallback(self):
+        v = uc.render_card(item(type="video", image="https://img.youtube.com/vi/AAAAAAAAAAA/hqdefault.jpg"))
+        self.assertIn("wn-play", v)
+        self.assertIn("wn-fallback", uc.render_card(item(image=None)))
+    def test_updated_date_only_on_change(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            a = uc.render_section([item()], "2026-02-01", "2026-02-01")
+            self.assertIn("Updated", a)
+            self.assertEqual(uc.render_section([item()], "2026-02-01"), uc.render_section([item()], "2026-03-01"))
+
 class Safety(unittest.TestCase):
     def test_empty_or_failed_feed_keeps_existing(self):
         with tempfile.TemporaryDirectory() as d:

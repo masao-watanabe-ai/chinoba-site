@@ -115,7 +115,8 @@ def validate_item(it, where):
         e("'priority' must be integer")
     for k in ("url_en", "url_ja", "image"):
         if it.get(k) is not None and not safe_url(it[k]): e("'%s' is not a safe URL: %r" % (k, it[k]))
-    for k in ("title_ja", "description", "description_ja"):
+    for k in ("title_ja", "description", "description_ja", "display_title", "display_title_ja",
+              "short_description", "short_description_ja"):
         if it.get(k) is not None and not isinstance(it[k], str): e("'%s' must be string" % k)
     rt = it.get("research_topics", [])
     if not isinstance(rt, list) or any(not isinstance(x, str) for x in rt): e("'research_topics' must be list of strings")
@@ -218,6 +219,25 @@ def parse_blog_feed(xml_bytes, lang):
     return out
 
 
+def fetch_og_image(page_url):
+    """Featured (og:image) image of a blog post; None on any problem."""
+    try:
+        t = http_get(page_url, timeout=15, retries=2).decode("utf-8", "ignore")
+    except RuntimeError:
+        return None
+    m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', t)
+    if not m:
+        return None
+    u = html.unescape(m.group(1))
+    u = re.sub(r"-\d+x\d+(\.\w+)$", r"\1", u)   # full-size instead of WP thumbnail
+    if not (safe_url(u, BLOG_HOSTS | {"i0.wp.com"}) and u.startswith("https://")):
+        return None
+    pu = urllib.parse.urlparse(u)
+    if pu.hostname in BLOG_HOSTS and not pu.query:       # resized copy via the site's image CDN
+        u = "https://i0.wp.com/%s%s?w=640&ssl=1" % (pu.hostname, pu.path)
+    return u
+
+
 def topics_from(cats):
     return [AREA_BY_NAME[_NORM(c)] for c in cats if _NORM(c) in AREA_BY_NAME]
 
@@ -318,11 +338,12 @@ def merge(existing, fresh, key_ids):
         hit = next((owner[k] for k in key_ids(it) if k in owner), None)
         if hit:
             old = merged.pop(hit)
-            for f in ("url_en", "url_ja", "title_ja", "description", "description_ja"):
+            for f in ("url_en", "url_ja", "title_ja", "description", "description_ja", "image"):
                 if not it.get(f) and old.get(f):
                     it[f] = old[f]
-            for f in ("featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
-                it[f] = old.get(f, it[f])   # manual overrides applied in-file survive refresh
+            for f in ("display_title", "display_title_ja", "short_description", "short_description_ja",
+                      "featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
+                it[f] = old.get(f, it.get(f))   # manual overrides applied in-file survive refresh
             it["research_topics"] = sorted(set(it.get("research_topics", [])) | set(old.get("research_topics", [])))
         merged[it["id"]] = it
         for k in key_ids(it):
@@ -372,8 +393,14 @@ def cmd_fetch(args):
     path = DATA / "latest-blog.json"
     existing = json.loads(path.read_text(encoding="utf-8"))["items"]
     if ok == len(BLOG_FEEDS) and entries:
+        fresh = build_blog_items(entries)
+        have = {i["id"]: i.get("image") for i in existing}
+        for it in fresh[:12]:
+            if not have.get(it["id"]):
+                src = it.get("url_en") or it.get("url_ja")
+                it["image"] = fetch_og_image(src)
         write_json(path, {"fetched_at": now, "source": "https://deus-ex-machina-ism.com/",
-                          "items": merge(existing, build_blog_items(entries), blog_keys)}, args.dry_run)
+                          "items": merge(existing, fresh, blog_keys)}, args.dry_run)
     else:
         failures += 1
         log.error("blog: keeping existing data (%d items)", len(existing))
@@ -451,76 +478,72 @@ def topic_links(it, limit=3):
     return out
 
 
-def card_media(it):
+def pick_text(it, base, ja_only=False):
+    """display_* / short_* override the official title/description on the homepage only."""
+    if ja_only:
+        return it.get("display_title_ja" if base == "title" else "short_description_ja") or \
+            it.get("title_ja" if base == "title" else "description_ja") or ""
+    if base == "title":
+        return it.get("display_title") or it["title"]
+    return it.get("short_description") or it.get("description") or it.get("description_ja") or ""
+
+
+def card_media(it, href):
+    typ = it["type"]
+    cls = "wn-media wn-" + ("video" if typ == "video" else "cover" if typ == "book" else "essay")
     if it.get("image"):
-        return ('<div class="wn-media wn-%s"><img src="%s" alt="" loading="lazy" '
-                'onerror="this.parentNode.classList.add(\'wn-noimg\');this.remove()"></div>'
-                % ("video" if it["type"] == "video" else "cover", E(it["image"])))
-    if it["type"] == "book":
-        return ('<div class="wn-media wn-cover wn-noimg" aria-hidden="true"><span>%s</span></div>' % E(it["title"]))
-    return '<div class="wn-media wn-noimg" aria-hidden="true"><span>%s</span></div>' % E(TYPE_LABEL[it["type"]])
+        inner = ('<img src="%s" alt="%s" loading="lazy" width="%d" height="%d" '
+                 'onerror="this.parentNode.classList.add(\'wn-noimg\');this.remove()">'
+                 % (E(it["image"]), E(("Cover of " + it["title"]) if typ == "book" else ""),
+                    320 if typ == "book" else 480, 512 if typ == "book" else 270))
+    else:
+        inner = '<span class="wn-fallback" aria-hidden="true">%s</span>' % E(pick_text(it, "title")
+                                                                           if typ == "book" else TYPE_LABEL[typ])
+    if typ == "video":
+        inner += '<span class="wn-play" aria-hidden="true"></span>'
+    if href:
+        return ('<a class="%s" href="%s"%s tabindex="-1" aria-hidden="true">%s</a>' % (cls, E(href), ext(href), inner))
+    return '<div class="%s" aria-hidden="true">%s</div>' % (cls, inner)
 
 
 def render_card(it):
     ja_only = not it.get("url_en") and it.get("url_ja") and it["type"] != "book"
-    title = it["title_ja"] if ja_only and it.get("title_ja") else it["title"]
-    desc = it.get("description") or it.get("description_ja") or ""
-    lang_attr = ' lang="ja"' if has_cjk(title) else ""
-    h = ['<article class="card wn-card wn-%s">' % it["type"], card_media(it),
-         '<div class="kicker">%s</div>' % E(TYPE_LABEL[it["type"]]),
-         '<h3%s>%s</h3>' % (lang_attr, E(title))]
-    if it.get("subtitle") and it["type"] == "book":
-        h.append('<p class="wn-sub">%s</p>' % E(it["subtitle"]))
+    title = pick_text(it, "title", ja_only)
+    desc = (it.get("short_description_ja") or it.get("description_ja") or "") if ja_only else \
+        (it.get("short_description") or it.get("description") or it.get("description_ja") or "")
+    href = it.get("url_en") or it.get("url_ja")
+    h = ['<article class="card wn-card wn-%s">' % it["type"], card_media(it, href if it["type"] == "video" else None),
+         '<div class="wn-body">', '<div class="kicker">%s</div>' % E(TYPE_LABEL[it["type"]]),
+         '<h3%s>%s</h3>' % (' lang="ja"' if has_cjk(title) else "", E(title))]
     if desc:
-        h.append('<p%s>%s</p>' % (' lang="ja"' if has_cjk(desc) else "", E(desc)))
-    if it.get("facts"):
-        h.append('<ul class="wn-facts">%s</ul>' % "".join("<li>%s</li>" % E(f) for f in it["facts"]))
+        h.append('<p class="wn-desc"%s>%s</p>' % (' lang="ja"' if has_cjk(desc) else "", E(desc)))
     meta = []
     if it.get("published_at"):
         meta.append('<time datetime="%s">%s</time>' % (E(it["published_at"][:10]), E(fmt_date(it["published_at"]))))
-    meta += topic_links(it)
+    if it.get("facts"):
+        meta.append(" · ".join(E(f) for f in it["facts"][:3]))
+    meta += topic_links(it, 2)
     if meta:
         h.append('<div class="wn-meta">%s</div>' % ' <span aria-hidden="true">·</span> '.join(meta))
     links = link_row(it)
     if links:
         h.append('<div class="wn-links">%s</div>' % "".join(links))
-    h.append("</article>")
+    h.append("</div></article>")
     return "\n".join(h)
 
 
-def render_intro_book(it):
-    en = bool(it.get("url_en"))
-    url = it["url_en"] if en else it["url_ja"]
-    name = it["title"]
-    if en:
-        aria = "Read %s on Amazon (opens in a new tab)" % name
-        cta = "Read on Amazon"
-    else:
-        aria = "%sをAmazonで読む（新しいタブで開きます）" % name
-        cta = "Amazonで読む"
-    return ('<a class="card book-card" href="%s" target="_blank" rel="noopener noreferrer"\n'
-            '   aria-label="%s">\n  <h3>%s</h3>\n  <p>%s</p>\n'
-            '  <span class="meta">%s <span class="arrow" aria-hidden="true">→</span></span>\n</a>'
-            % (E(url), E(aria), E(name), E(it.get("subtitle") or it.get("description") or ""), E(cta)))
-
-
-def render_section(items, today):
+def render_section(items, today, updated_on=None):
     cards = select_home(items, today)
-    intro = sorted([i for i in items if i.get("group") == "introductory" and i["status"] == "published"],
-                   key=lambda i: -i.get("priority", 0))
+    stamp = ('<span class="wn-updated">Updated <time datetime="%s">%s</time></span>'
+             % (E(updated_on), E(fmt_date(updated_on)))) if updated_on else ""
     out = ['<div class="whats-new" aria-labelledby="whats-new-label">',
-           '  <h3 class="further-reading-title" id="whats-new-label">What\'s New at Chinoba</h3>',
+           '  <div class="wn-head"><h3 class="further-reading-title" id="whats-new-label">What\'s New at Chinoba</h3>%s</div>' % stamp,
            '  <p class="further-reading-desc">Explore our latest ideas, publications, and experiments in intelligence, decision-making, and AI.</p>',
            '  <div class="wn-grid">', "\n".join(render_card(c) for c in cards), "  </div>",
            '  <div class="wn-more">',
            '    <a href="/library/">Explore All Publications →</a>',
            '    <a href="#research">Explore More Research →</a>',
-           '    <a href="/updates/">View All Updates →</a>', "  </div>"]
-    if intro:
-        out += ['  <h4 class="wn-subhead" id="intro-books-label">Introductory books</h4>',
-                '  <div class="cards" aria-labelledby="intro-books-label">',
-                "\n".join(render_intro_book(b) for b in intro), "  </div>"]
-    out.append("</div>")
+           '    <a href="/updates/">View All Updates →</a>', "  </div>", "</div>"]
     return "\n".join(out)
 
 
@@ -566,11 +589,24 @@ def render_archive(items):
     return "\n".join(out)
 
 
+STATE = DATA / "whats-new-state.json"
+
+
 def cmd_render(args):
+    import hashlib
     items, _ = load_all()
     today = args.today or dt.date.today().isoformat()
+    body = render_section(items, today)                    # without the date
+    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()[:16]
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    if state.get("hash") != digest:                        # content really changed
+        state = {"hash": digest, "updated_on": today}
+        if not args.dry_run:
+            STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+        log.info("What's New content changed; updated_on=%s", today)
+    section = render_section(items, today, state["updated_on"])
     idx = ROOT / "index.html"
-    new = splice(idx.read_text(encoding="utf-8"), START, END, render_section(items, today))
+    new = splice(idx.read_text(encoding="utf-8"), START, END, section)
     arc = ROOT / "updates" / "index.html"
     new_arc = splice(arc.read_text(encoding="utf-8"), A_START, A_END, render_archive(items))
     for p, txt in ((idx, new), (arc, new_arc)):
