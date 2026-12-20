@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""Content pipeline for "What's New at Chinoba" (stdlib only, Python 3.9+).
+
+Subcommands
+  fetch     Pull blog (WordPress RSS, EN+JA) and YouTube (channel RSS) into
+            data/latest-blog.json and data/latest-videos.json.
+  validate  Validate every data/*.json file.
+  render    Regenerate the What's New section in index.html and updates/index.html.
+  all       fetch -> validate -> render.
+
+Only latest-blog.json / latest-videos.json are ever written by `fetch`.
+Manual files (featured-topics.json, publications.json) are never modified.
+Use --dry-run to print a diff summary without writing anything.
+"""
+import argparse
+import datetime as dt
+import email.utils
+import html
+import json
+import logging
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+log = logging.getLogger("update_content")
+
+BLOG_FEEDS = {
+    "en": "https://deus-ex-machina-ism.com/en/feed/",
+    "ja": "https://deus-ex-machina-ism.com/feed/",
+}
+YT_CHANNEL_ID = "UCN9bCGioO2W6wzgVmmpmOzg"
+YT_FEED = "https://www.youtube.com/feeds/videos.xml?channel_id=" + YT_CHANNEL_ID
+BLOG_HOSTS = {"deus-ex-machina-ism.com"}
+YT_HOSTS = {"www.youtube.com", "youtube.com", "youtu.be"}
+MAX_STORED = 40
+USER_AGENT = "chinoba.org-content-updater/1.0"
+
+# Research areas (slug -> label); used to map blog categories/tags to research pages.
+AREAS = {
+    "philosophy-of-ai": "Philosophy of AI",
+    "decision-trace-model": "Decision Trace Model",
+    "knowledge-flow": "Knowledge Flow",
+    "trust-infrastructure": "Trust Infrastructure",
+    "runtime-society": "Runtime Society",
+    "ai-coordination": "AI Coordination",
+    "multi-agent-systems": "Multi-Agent Systems",
+    "governance-boundary-systems": "Governance & Boundary Systems",
+    "foundational-ai-technologies": "Foundational AI Technologies",
+    "graph-intelligence-relational-systems": "Graph Intelligence & Relational Systems",
+    "emergent-distributed-intelligence": "Emergent & Distributed Intelligence",
+    "physical-ai-cyber-physical-systems": "Physical AI & Cyber-Physical Systems",
+    "public-ai-algorithmic-governance": "Public AI & Algorithmic Governance",
+    "ai-economics-intelligence-field-economics": "AI Economics & Intelligence Field Economics",
+    "ai-infrastructure-hardware": "AI Infrastructure & Hardware",
+    "case-study": "Case Study",
+}
+_NORM = lambda s: re.sub(r"[^a-z0-9]+", "", s.lower())
+AREA_BY_NAME = {_NORM(v): k for k, v in AREAS.items()}
+
+TYPES = {"essay", "video", "book", "research_update", "demo", "talk",
+         "technical_note", "open_source"}
+STATUSES = {"draft", "published", "archived"}
+TYPE_LABEL = {"essay": "Featured Essay", "video": "Latest Video", "book": "New Publication",
+              "research_update": "Research Update", "demo": "Interactive Demonstration",
+              "talk": "Conference & Talk", "technical_note": "Technical Note",
+              "open_source": "Open Source Release"}
+ARCHIVE_LABEL = {"essay": "Essay", "video": "Video", "book": "Book",
+                 "research_update": "Research", "demo": "Demo", "talk": "Talk",
+                 "technical_note": "Technical note", "open_source": "Open source"}
+
+
+# ----------------------------------------------------------------- validation
+def _is_date(v):
+    try:
+        dt.date.fromisoformat(v[:10])
+        return len(v) >= 10
+    except (TypeError, ValueError):
+        return False
+
+
+def safe_url(u, hosts=None):
+    """http(s) URL (optionally host-restricted) or a site-relative path."""
+    if not isinstance(u, str) or not u or any(c in u for c in " \t\r\n<>\"'`\\"):
+        return False
+    if u.startswith("/") and not u.startswith("//"):
+        return True
+    p = urllib.parse.urlparse(u)
+    if p.scheme not in ("http", "https") or not p.netloc:
+        return False
+    return hosts is None or p.hostname in hosts
+
+
+def validate_item(it, where):
+    errs = []
+    def e(msg): errs.append("%s: %s" % (where, msg))
+    if not isinstance(it, dict):
+        return ["%s: item is not an object" % where]
+    for k in ("id", "type", "title", "status"):
+        if not isinstance(it.get(k), str) or not it.get(k):
+            e("missing/invalid '%s'" % k)
+    if it.get("type") not in TYPES: e("type must be one of %s" % sorted(TYPES))
+    if it.get("status") not in STATUSES: e("status must be one of %s" % sorted(STATUSES))
+    for k in ("published_at", "updated_at", "featured_from", "featured_until"):
+        if it.get(k) is not None and not _is_date(it[k]): e("'%s' must be ISO date or null" % k)
+    for k in ("featured", "pinned"):
+        if k in it and not isinstance(it[k], bool): e("'%s' must be boolean" % k)
+    if "priority" in it and (not isinstance(it["priority"], int) or isinstance(it["priority"], bool)):
+        e("'priority' must be integer")
+    for k in ("url_en", "url_ja", "image"):
+        if it.get(k) is not None and not safe_url(it[k]): e("'%s' is not a safe URL: %r" % (k, it[k]))
+    for k in ("title_ja", "description", "description_ja"):
+        if it.get(k) is not None and not isinstance(it[k], str): e("'%s' must be string" % k)
+    rt = it.get("research_topics", [])
+    if not isinstance(rt, list) or any(not isinstance(x, str) for x in rt): e("'research_topics' must be list of strings")
+    for rl in it.get("related_links", []) or []:
+        if not (isinstance(rl, dict) and isinstance(rl.get("label"), str) and safe_url(rl.get("url"))):
+            e("invalid related_links entry %r" % (rl,))
+    if it.get("status") == "published":
+        if not (it.get("url_en") or it.get("url_ja")) and it.get("type") != "book":
+            e("published non-book items need url_en or url_ja")
+        if it.get("type") in ("essay", "video") and not it.get("published_at"):
+            e("published essay/video needs published_at")
+    return errs
+
+
+def validate_file(path, auto=False):
+    errs = []
+    try:
+        doc = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        return ["%s: cannot read/parse: %s" % (path, ex)], []
+    items = doc.get("items") if isinstance(doc, dict) else None
+    if not isinstance(items, list):
+        return ["%s: top-level 'items' list required" % path], []
+    ids = set()
+    for i, it in enumerate(items):
+        w = "%s[%d]" % (Path(path).name, i)
+        errs += validate_item(it, w)
+        if isinstance(it, dict):
+            if it.get("id") in ids: errs.append("%s: duplicate id %r" % (w, it.get("id")))
+            ids.add(it.get("id"))
+    return errs, items
+
+
+MANUAL = ["featured-topics.json", "publications.json"]
+AUTO = ["latest-blog.json", "latest-videos.json"]
+
+
+def load_all(strict=True):
+    errs, items = [], []
+    for name in MANUAL + AUTO:
+        er, its = validate_file(DATA / name)
+        errs += er
+        items += its
+    all_ids = [i.get("id") for i in items if isinstance(i, dict)]
+    for d in {x for x in all_ids if all_ids.count(x) > 1}:
+        errs.append("id %r is used in more than one data file" % d)
+    if errs and strict:
+        raise SystemExit("Validation failed:\n  " + "\n  ".join(errs))
+    return items, errs
+
+
+# ------------------------------------------------------------------ fetching
+def http_get(url, timeout=20, retries=3):
+    last = None
+    for n in range(retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read(5_000_000)
+        except (urllib.error.URLError, TimeoutError, OSError) as ex:
+            last = ex
+            log.warning("GET %s failed (%s), attempt %d/%d", url, ex, n + 1, retries)
+            time.sleep(min(2 ** n, 8))
+    raise RuntimeError("giving up on %s: %s" % (url, last))
+
+
+def strip_html(s):
+    s = re.sub(r"(?is)<(script|style).*?</\1>", " ", s or "")
+    s = re.sub(r"(?s)<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def summarize(content_html, fallback_html, limit=220):
+    """First real paragraph; skips the '🎥 YouTube version…' boilerplate line."""
+    for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", content_html or ""):
+        t = strip_html(p)
+        # real prose: long enough, ends like a sentence (video-title/"Books:" lines do not)
+        if len(t) >= 60 and t[-1] in ".。!?！？" and t[:1] not in "🎥📺▶🎬" and not t.startswith(("Books", "書籍")):
+            return t if len(t) <= limit else t[:limit].rsplit(" ", 1)[0].rstrip(",.;:、。") + "…"
+    t = strip_html(fallback_html)
+    return t[:limit]
+
+
+def parse_blog_feed(xml_bytes, lang):
+    ns = {"c": "http://purl.org/rss/1.0/modules/content/"}
+    out = []
+    for it in ET.fromstring(xml_bytes).iter("item"):
+        link = (it.findtext("link") or "").strip()
+        title = strip_html(it.findtext("title") or "")
+        pub = it.findtext("pubDate")
+        if not (safe_url(link, BLOG_HOSTS) and title and pub):
+            log.warning("skip malformed blog item: %r", link)
+            continue
+        when = email.utils.parsedate_to_datetime(pub).astimezone(dt.timezone.utc)
+        slug = urllib.parse.unquote(urllib.parse.urlparse(link).path.rstrip("/").split("/")[-1])
+        cats = [strip_html(c.text or "") for c in it.findall("category")]
+        out.append({"lang": lang, "slug": slug, "title": title, "url": link, "when": when,
+                    "desc": summarize(it.findtext("c:encoded", namespaces=ns), it.findtext("description")),
+                    "cats": [c for c in cats if c]})
+    return out
+
+
+def topics_from(cats):
+    return [AREA_BY_NAME[_NORM(c)] for c in cats if _NORM(c) in AREA_BY_NAME]
+
+
+def build_blog_items(entries):
+    """Pair EN/JA only when slugs are identical and published within one hour."""
+    en = {e["slug"]: e for e in entries if e["lang"] == "en"}
+    ja = {e["slug"]: e for e in entries if e["lang"] == "ja"}
+    items = []
+    for slug in sorted(set(en) | set(ja)):
+        a, b = en.get(slug), ja.get(slug)
+        if a and b and abs((a["when"] - b["when"]).total_seconds()) > 3600:
+            items += [one_blog(a, None), one_blog(None, b)]   # same slug but not provably same post
+            items[-1]["id"] = "blog:ja:" + slug
+            items[-2]["id"] = "blog:en:" + slug
+            continue
+        items.append(one_blog(a, b))
+    return items
+
+
+def one_blog(a, b):
+    base = a or b
+    topics = sorted(set(topics_from((a or {}).get("cats", []) + (b or {}).get("cats", []))))
+    it = {"id": "blog:" + base["slug"], "type": "essay",
+          "title": a["title"] if a else base["title"],
+          "title_ja": b["title"] if b else None,
+          "description": a["desc"] if a else None,
+          "description_ja": b["desc"] if b else None,
+          "published_at": min(x["when"] for x in (a, b) if x).strftime("%Y-%m-%d"),
+          "updated_at": None, "image": None,
+          "url_en": a["url"] if a else None, "url_ja": b["url"] if b else None,
+          "research_topics": topics, "related_links": [],
+          "featured": False, "pinned": False, "priority": 0, "status": "published",
+          "featured_from": None, "featured_until": None,
+          "categories": sorted(set((a or {}).get("cats", []) + (b or {}).get("cats", [])))}
+    if not a:  # Japanese-only: title is Japanese
+        it["title"], it["title_ja"], it["description"] = b["title"], b["title"], b["desc"]
+    return it
+
+
+def parse_youtube(xml_bytes):
+    ns = {"a": "http://www.w3.org/2005/Atom", "y": "http://www.youtube.com/xml/schemas/2015"}
+    vids = []
+    for e in ET.fromstring(xml_bytes).findall("a:entry", ns):
+        vid = (e.findtext("y:videoId", namespaces=ns) or "").strip()
+        title = strip_html(e.findtext("a:title", namespaces=ns) or "")
+        pub = (e.findtext("a:published", namespaces=ns) or "")[:10]
+        if not (re.fullmatch(r"[A-Za-z0-9_-]{11}", vid) and title and _is_date(pub)):
+            log.warning("skip malformed video entry %r", vid)
+            continue
+        lang = "ja" if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", title) else "en"
+        vids.append({"id": vid, "title": title, "date": pub, "lang": lang})
+    return vids
+
+
+def video_item(en=None, ja=None):
+    base = en or ja
+    ids = [v["id"] for v in (en, ja) if v]
+    thumb = "https://img.youtube.com/vi/%s/hqdefault.jpg" % (en or ja)["id"]
+    return {"id": "video:" + base["id"], "type": "video",
+            "title": en["title"] if en else ja["title"],
+            "title_ja": ja["title"] if ja else None,
+            "description": None, "description_ja": None,
+            "published_at": min(v["date"] for v in (en, ja) if v), "updated_at": None,
+            "image": thumb,
+            "url_en": "https://www.youtube.com/watch?v=" + en["id"] if en else None,
+            "url_ja": "https://www.youtube.com/watch?v=" + ja["id"] if ja else None,
+            "video_ids": {"en": en["id"] if en else None, "ja": ja["id"] if ja else None},
+            "research_topics": [], "related_links": [],
+            "featured": False, "pinned": False, "priority": 0, "status": "published",
+            "featured_from": None, "featured_until": None}
+
+
+def build_video_items(vids):
+    """Pair only when a date holds exactly one EN and one JA video; never guess otherwise."""
+    by_date = {}
+    for v in vids:
+        by_date.setdefault(v["date"], []).append(v)
+    items = []
+    for d, vs in by_date.items():
+        en = [v for v in vs if v["lang"] == "en"]
+        ja = [v for v in vs if v["lang"] == "ja"]
+        if len(en) == 1 and len(ja) == 1:
+            items.append(video_item(en[0], ja[0]))
+        else:
+            items += [video_item(en=v) for v in en] + [video_item(ja=v) for v in ja]
+    return items
+
+
+def merge(existing, fresh, key_ids):
+    """Idempotent merge: new data overrides, previously known items are retained."""
+    merged = {i["id"]: i for i in existing}
+    owner = {}
+    for it in merged.values():
+        for k in key_ids(it):
+            owner[k] = it["id"]
+    for it in fresh:
+        hit = next((owner[k] for k in key_ids(it) if k in owner), None)
+        if hit:
+            old = merged.pop(hit)
+            for f in ("url_en", "url_ja", "title_ja", "description", "description_ja"):
+                if not it.get(f) and old.get(f):
+                    it[f] = old[f]
+            for f in ("featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
+                it[f] = old.get(f, it[f])   # manual overrides applied in-file survive refresh
+            it["research_topics"] = sorted(set(it.get("research_topics", [])) | set(old.get("research_topics", [])))
+        merged[it["id"]] = it
+        for k in key_ids(it):
+            owner[k] = it["id"]
+    out = sorted(merged.values(), key=lambda x: (x["published_at"] or "", x["id"]), reverse=True)
+    return out[:MAX_STORED]
+
+
+def blog_keys(it):
+    return [it["id"]] + [u for u in (it.get("url_en"), it.get("url_ja")) if u]
+
+
+def video_keys(it):
+    return [v for v in (it.get("video_ids") or {}).values() if v] or [it["id"]]
+
+
+def write_json(path, doc, dry):
+    new = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+    old = path.read_text(encoding="utf-8") if path.exists() else ""
+    def strip(s):
+        return re.sub(r'"fetched_at": "[^"]*"', "", s)
+    if strip(old) == strip(new):
+        log.info("%s: no changes", path.name)
+        return False
+    old_ids = {i["id"] for i in json.loads(old or '{"items":[]}')["items"]}
+    new_ids = {i["id"] for i in doc["items"]}
+    log.info("%s: +%d new, -%d dropped, %d total%s", path.name, len(new_ids - old_ids),
+             len(old_ids - new_ids), len(new_ids), " (dry-run, not written)" if dry else "")
+    for i in sorted(new_ids - old_ids):
+        log.info("   + %s", i)
+    if not dry:
+        path.write_text(new, encoding="utf-8")
+    return True
+
+
+def cmd_fetch(args):
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    failures = 0
+    # ---- blog
+    entries, ok = [], 0
+    for lang, url in BLOG_FEEDS.items():
+        try:
+            entries += parse_blog_feed(http_get(url), lang)
+            ok += 1
+        except (RuntimeError, ET.ParseError, ValueError) as ex:
+            log.error("blog feed %s unavailable: %s", lang, ex)
+    path = DATA / "latest-blog.json"
+    existing = json.loads(path.read_text(encoding="utf-8"))["items"]
+    if ok == len(BLOG_FEEDS) and entries:
+        write_json(path, {"fetched_at": now, "source": "https://deus-ex-machina-ism.com/",
+                          "items": merge(existing, build_blog_items(entries), blog_keys)}, args.dry_run)
+    else:
+        failures += 1
+        log.error("blog: keeping existing data (%d items)", len(existing))
+    # ---- youtube
+    path = DATA / "latest-videos.json"
+    existing = json.loads(path.read_text(encoding="utf-8"))["items"]
+    try:
+        vids = parse_youtube(http_get(YT_FEED))
+        if not vids:
+            raise RuntimeError("empty YouTube feed")
+        write_json(path, {"fetched_at": now, "source": "https://www.youtube.com/channel/" + YT_CHANNEL_ID,
+                          "items": merge(existing, build_video_items(vids), video_keys)}, args.dry_run)
+    except (RuntimeError, ET.ParseError) as ex:
+        failures += 1
+        log.error("YouTube: keeping existing data (%d items): %s", len(existing), ex)
+    return 0  # never fail the pipeline because an external service is down
+
+
+# ----------------------------------------------------------------- selection
+def in_window(it, today):
+    f, u = it.get("featured_from"), it.get("featured_until")
+    return (not f or f[:10] <= today) and (not u or today <= u[:10])
+
+
+def rank(it):
+    return (bool(it.get("pinned")), bool(it.get("featured")), it.get("priority", 0), it.get("published_at") or "")
+
+
+def select_home(items, today):
+    live = [i for i in items if i["status"] == "published" and in_window(i, today)]
+    def pick(typ, manual_only=False):
+        c = [i for i in live if i["type"] == typ and i.get("group") != "introductory"]
+        if manual_only:
+            c = [i for i in c if i.get("pinned") or i.get("featured")]
+        return max(c, key=rank) if c else None
+    return [x for x in (pick("essay"), pick("video"), pick("book", True)) if x]
+
+
+# ----------------------------------------------------------------- rendering
+E = lambda s: html.escape(str(s), quote=True)
+
+
+def fmt_date(d):
+    if not d:
+        return ""
+    return dt.date.fromisoformat(d[:10]).strftime("%b %-d, %Y")
+
+
+def has_cjk(s):
+    return bool(re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", s or ""))
+
+
+def ext(u):
+    return ' target="_blank" rel="noopener noreferrer"' if u.startswith("http") else ""
+
+
+def link_row(it):
+    parts = []
+    if it.get("url_en"):
+        parts.append('<a href="%s"%s>%s</a>' % (E(it["url_en"]), ext(it["url_en"]),
+                     "English" if it["type"] != "book" else "English edition"))
+    if it.get("url_ja"):
+        parts.append('<a href="%s"%s lang="ja">%s</a>' % (E(it["url_ja"]), ext(it["url_ja"]),
+                     "日本語" if it["type"] != "book" else "日本語版"))
+    for rl in it.get("related_links") or []:
+        parts.append('<a href="%s"%s>%s</a>' % (E(rl["url"]), ext(rl["url"]), E(rl["label"])))
+    return parts
+
+
+def topic_links(it, limit=3):
+    out = []
+    for t in (it.get("research_topics") or [])[:limit]:
+        if t in AREAS:
+            out.append('<a href="/research/%s/">%s</a>' % (t, E(AREAS[t])))
+    return out
+
+
+def card_media(it):
+    if it.get("image"):
+        return ('<div class="wn-media wn-%s"><img src="%s" alt="" loading="lazy" '
+                'onerror="this.parentNode.classList.add(\'wn-noimg\');this.remove()"></div>'
+                % ("video" if it["type"] == "video" else "cover", E(it["image"])))
+    if it["type"] == "book":
+        return ('<div class="wn-media wn-cover wn-noimg" aria-hidden="true"><span>%s</span></div>' % E(it["title"]))
+    return '<div class="wn-media wn-noimg" aria-hidden="true"><span>%s</span></div>' % E(TYPE_LABEL[it["type"]])
+
+
+def render_card(it):
+    ja_only = not it.get("url_en") and it.get("url_ja") and it["type"] != "book"
+    title = it["title_ja"] if ja_only and it.get("title_ja") else it["title"]
+    desc = it.get("description") or it.get("description_ja") or ""
+    lang_attr = ' lang="ja"' if has_cjk(title) else ""
+    h = ['<article class="card wn-card wn-%s">' % it["type"], card_media(it),
+         '<div class="kicker">%s</div>' % E(TYPE_LABEL[it["type"]]),
+         '<h3%s>%s</h3>' % (lang_attr, E(title))]
+    if it.get("subtitle") and it["type"] == "book":
+        h.append('<p class="wn-sub">%s</p>' % E(it["subtitle"]))
+    if desc:
+        h.append('<p%s>%s</p>' % (' lang="ja"' if has_cjk(desc) else "", E(desc)))
+    if it.get("facts"):
+        h.append('<ul class="wn-facts">%s</ul>' % "".join("<li>%s</li>" % E(f) for f in it["facts"]))
+    meta = []
+    if it.get("published_at"):
+        meta.append('<time datetime="%s">%s</time>' % (E(it["published_at"][:10]), E(fmt_date(it["published_at"]))))
+    meta += topic_links(it)
+    if meta:
+        h.append('<div class="wn-meta">%s</div>' % ' <span aria-hidden="true">·</span> '.join(meta))
+    links = link_row(it)
+    if links:
+        h.append('<div class="wn-links">%s</div>' % "".join(links))
+    h.append("</article>")
+    return "\n".join(h)
+
+
+def render_intro_book(it):
+    en = bool(it.get("url_en"))
+    url = it["url_en"] if en else it["url_ja"]
+    name = it["title"]
+    if en:
+        aria = "Read %s on Amazon (opens in a new tab)" % name
+        cta = "Read on Amazon"
+    else:
+        aria = "%sをAmazonで読む（新しいタブで開きます）" % name
+        cta = "Amazonで読む"
+    return ('<a class="card book-card" href="%s" target="_blank" rel="noopener noreferrer"\n'
+            '   aria-label="%s">\n  <h3>%s</h3>\n  <p>%s</p>\n'
+            '  <span class="meta">%s <span class="arrow" aria-hidden="true">→</span></span>\n</a>'
+            % (E(url), E(aria), E(name), E(it.get("subtitle") or it.get("description") or ""), E(cta)))
+
+
+def render_section(items, today):
+    cards = select_home(items, today)
+    intro = sorted([i for i in items if i.get("group") == "introductory" and i["status"] == "published"],
+                   key=lambda i: -i.get("priority", 0))
+    out = ['<div class="whats-new" aria-labelledby="whats-new-label">',
+           '  <h3 class="further-reading-title" id="whats-new-label">What\'s New at Chinoba</h3>',
+           '  <p class="further-reading-desc">Explore our latest ideas, publications, and experiments in intelligence, decision-making, and AI.</p>',
+           '  <div class="wn-grid">', "\n".join(render_card(c) for c in cards), "  </div>",
+           '  <div class="wn-more">',
+           '    <a href="/library/">Explore All Publications →</a>',
+           '    <a href="#research">Explore More Research →</a>',
+           '    <a href="/updates/">View All Updates →</a>', "  </div>"]
+    if intro:
+        out += ['  <h4 class="wn-subhead" id="intro-books-label">Introductory books</h4>',
+                '  <div class="cards" aria-labelledby="intro-books-label">',
+                "\n".join(render_intro_book(b) for b in intro), "  </div>"]
+    out.append("</div>")
+    return "\n".join(out)
+
+
+START, END = "<!-- WHATS-NEW:START (generated by scripts/update_content.py; do not edit by hand) -->", "<!-- WHATS-NEW:END -->"
+A_START, A_END = START.replace("WHATS-NEW", "ARCHIVE"), END.replace("WHATS-NEW", "ARCHIVE")
+
+
+def splice(text, start, end, body):
+    pat = re.compile(re.escape(start.split(" (")[0]) + r".*?" + re.escape(end), re.S)
+    if not pat.search(text):
+        raise SystemExit("markers not found: " + start)
+    return pat.sub(lambda m: start + "\n" + body + "\n" + end, text, count=1)
+
+
+def render_archive(items):
+    rows = sorted([i for i in items if i["status"] in ("published", "archived")
+                   and i.get("published_at") and i.get("group") != "introductory"],
+                  key=lambda i: (i["published_at"], i["id"]), reverse=True)
+    books = [i for i in items if i["type"] == "book" and i["status"] == "published"]
+    out, month = [], None
+    for it in rows:
+        m = it["published_at"][:7]
+        if m != month:
+            if month: out.append("</ul></section>")
+            month = m
+            out.append('<section class="ar-month"><h2>%s</h2><ul>' % E(dt.date.fromisoformat(m + "-01").strftime("%B %Y")))
+        title = it["title"]
+        links = link_row(it)
+        tl = topic_links(it, 4)
+        out.append('<li><span class="ar-type">%s</span><div><div class="ar-title">%s</div>'
+                   '<div class="ar-meta"><time datetime="%s">%s</time>%s</div>'
+                   '<div class="ar-links">%s</div></div></li>'
+                   % (E(ARCHIVE_LABEL[it["type"]]), E(title), E(it["published_at"][:10]), E(fmt_date(it["published_at"])),
+                      "".join(' · ' + t for t in tl), "".join(links)))
+    if month: out.append("</ul></section>")
+    if books:
+        out.append('<section class="ar-month"><h2>Publications</h2><ul>')
+        for b in sorted(books, key=lambda i: -i.get("priority", 0)):
+            out.append('<li><span class="ar-type">Book</span><div><div class="ar-title">%s</div>'
+                       '<div class="ar-links">%s</div></div></li>' % (E(b["title"]), "".join(link_row(b)) or
+                       '<a href="/library/">Library</a>'))
+        out.append("</ul></section>")
+    return "\n".join(out)
+
+
+def cmd_render(args):
+    items, _ = load_all()
+    today = args.today or dt.date.today().isoformat()
+    idx = ROOT / "index.html"
+    new = splice(idx.read_text(encoding="utf-8"), START, END, render_section(items, today))
+    arc = ROOT / "updates" / "index.html"
+    new_arc = splice(arc.read_text(encoding="utf-8"), A_START, A_END, render_archive(items))
+    for p, txt in ((idx, new), (arc, new_arc)):
+        if p.read_text(encoding="utf-8") == txt:
+            log.info("%s: no changes", p.relative_to(ROOT))
+        elif args.dry_run:
+            log.info("%s: would change (dry-run)", p.relative_to(ROOT))
+        else:
+            p.write_text(txt, encoding="utf-8")
+            log.info("%s: updated", p.relative_to(ROOT))
+    return 0
+
+
+def cmd_validate(args):
+    _, errs = load_all(strict=False)
+    for e in errs:
+        print("ERROR", e)
+    print("validation: %s" % ("FAILED (%d)" % len(errs) if errs else "ok"))
+    return 1 if errs else 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["fetch", "validate", "render", "all"])
+    ap.add_argument("--dry-run", action="store_true", help="show what would change, write nothing")
+    ap.add_argument("--today", help="override today's date (YYYY-MM-DD) for featured windows")
+    ap.add_argument("-v", "--verbose", action="store_true")
+    a = ap.parse_args(argv)
+    logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO, format="%(levelname)s %(message)s")
+    rc = 0
+    if a.command in ("fetch", "all"):
+        rc |= cmd_fetch(a)
+    if a.command in ("validate", "all"):
+        rc |= cmd_validate(a)
+    if rc == 0 and a.command in ("render", "all"):
+        rc |= cmd_render(a)
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main())

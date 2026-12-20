@@ -1,0 +1,66 @@
+name: Content refresh
+
+# Daily: pull new blog posts / YouTube videos into data/latest-*.json, re-render the
+# generated What's New / Updates blocks, and open ONE pull request for review.
+# Never touches manual files (featured-topics.json, publications.json).
+on:
+  schedule:
+    - cron: "17 21 * * *"   # 21:17 UTC daily (06:17 JST)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report what would change (no branch / PR)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: content-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+      - name: Fetch, validate, render
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python scripts/update_content.py fetch --dry-run
+          else
+            python scripts/update_content.py all
+          fi
+      - name: Restrict changes to generated files
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          allowed='^(data/latest-blog\.json|data/latest-videos\.json|index\.html|updates/index\.html)$'
+          bad=$(git diff --name-only | grep -Ev "$allowed" || true)
+          if [ -n "$bad" ]; then echo "Unexpected changes:"; echo "$bad"; exit 1; fi
+      - name: Open / update pull request
+        if: ${{ inputs.dry_run != true }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          branch=automation/content-refresh
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add data/latest-blog.json data/latest-videos.json index.html updates/index.html
+          git commit -m "chore: refresh blog and YouTube content"
+          # the bot-owned branch is rebuilt from main each run, so a single PR is reused
+          git push --force origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')" ]; then
+            gh pr create --base main --head "$branch" \
+              --title "chore: refresh blog and YouTube content" \
+              --body "Automated daily refresh. Review data/latest-*.json and the regenerated What's New / Updates blocks before merging."
+          fi

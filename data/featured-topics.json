@@ -1,0 +1,45 @@
+{
+  "_comment": "Manually curated topics. Edit by hand; update_content.py never writes this file. status: draft | published | archived.",
+  "items": [
+    {
+      "id": "essay-confucius-nine-reflections",
+      "type": "essay",
+      "title": "Confucius' Nine Reflections in the Age of AI",
+      "title_ja": "孔子の九思とAI",
+      "description": "AI can see more and hear more than humans. But does that necessarily lead to better understanding and judgment? Revisiting Confucius' Nine Reflections offers a philosophical perspective on intelligence, reflection, and responsible AI.",
+      "published_at": null,
+      "image": null,
+      "url_en": null,
+      "url_ja": null,
+      "research_topics": ["philosophy-of-ai"],
+      "related_links": [{"label": "Philosophy of AI", "url": "/research/philosophy-of-ai/"}],
+      "featured": true,
+      "pinned": false,
+      "priority": 100,
+      "status": "draft",
+      "featured_from": null,
+      "featured_until": null,
+      "notes": "DRAFT placeholder. No published blog article was found on 2026-12-20. When the EN/JA articles are live: set url_en/url_ja/published_at, verify title, set status to published."
+    },
+    {
+      "id": "video-confucius-nine-reflections",
+      "type": "video",
+      "title": "Confucius' Nine Reflections and AI",
+      "title_ja": "孔子の九思とAI",
+      "description": "Exploring what ancient philosophical reflections can teach us about intelligence, judgment, and the responsible use of artificial intelligence.",
+      "published_at": null,
+      "image": null,
+      "url_en": null,
+      "url_ja": null,
+      "research_topics": ["philosophy-of-ai"],
+      "related_links": [{"label": "Philosophy of AI", "url": "/research/philosophy-of-ai/"}],
+      "featured": true,
+      "pinned": false,
+      "priority": 100,
+      "status": "draft",
+      "featured_from": null,
+      "featured_until": null,
+      "notes": "DRAFT placeholder. No published YouTube video found on 2026-12-20. Set url_en/url_ja, image, published_at and status=published once live."
+    }
+  ]
+}
