@@ -1,7 +1,134 @@
 {
-  "fetched_at": "2026-12-20T04:47:21Z",
+  "fetched_at": "2026-12-24T01:27:00Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
+    {
+      "id": "blog:knowledge-translation-validation-evolution",
+      "type": "essay",
+      "title": "Do Not Move Knowledge into a New AI Foundation. Translate It.",
+      "title_ja": "AI導入は「知識の移植」として設計できる Chinobaにおける現場知識の翻訳・検証・更新",
+      "description": "When introducing a new AI foundation, many organizations tend to oscillate between two extremes.",
+      "description_ja": "一つは、既存の手順書や熟練者の知見をそのまま新しいAIへ投入しようとすること。もう一つは、新しいモデルやツールに合わせて、過去の知識をほとんど使わずに設計し直そうとすることだ。",
+      "published_at": "2026-12-24",
+      "published_ts": "2026-12-23T19:54:53Z",
+      "yt_refs": {
+        "en": "Beyond Copying Knowledge: The Knowledge Translation Layer for Enterprise AI",
+        "ja": "知識をコピーしない。理由と境界を翻訳する ― 生成AI時代のKnowledge Translation Layer（知識翻訳層）"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/09/cover-23.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/knowledge-translation-validation-evolution/",
+      "url_ja": "https://deus-ex-machina-ism.com/knowledge-translation-validation-evolution/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "Uncategorized"
+      ],
+      "display_title": "Translate Knowledge, Don’t Copy It",
+      "short_description": "Why moving expertise into a new AI foundation means carrying over its reasons, conditions, and constraints, not just its wording."
+    },
+    {
+      "id": "blog:agent-ready-knowledge-infrastructure",
+      "type": "essay",
+      "title": "From Knowledge Infrastructure to Agent-Ready Knowledge Infrastructure",
+      "title_ja": "知能が安くなるほど、知識基盤の設計が重要になる Chinobaを「Agent-Ready Knowledge Infrastructure」へ拡張する",
+      "description": "As generative AI becomes more capable and its cost of use continues to decline, the challenge for enterprises will no longer be simply to introduce a single AI.",
+      "description_ja": "一つの業務依頼に対して、調査するAI、資料を読むAI、仮説を立てるAI、実装するAI、検証するAI、監査するAIが同時に動くことが当たり前になる。人は、すべての作業を一つずつ実行するのではなく、目的、制約、承認の境界を定め、AIの協働を設計する側へ移っていく。",
+      "published_at": "2026-12-23",
+      "published_ts": "2026-12-22T19:32:23Z",
+      "yt_refs": {
+        "en": "Agent-Ready Knowledge Infrastructure: Beyond RAG, Toward AI Collaboration and Decision-Making",
+        "ja": "AIエージェント時代の知識基盤とは？ ― 検索・探索・協調・意思決定を支える Agent-Ready Knowledge Infrastructure"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/08/cover-19.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/agent-ready-knowledge-infrastructure/",
+      "url_ja": "https://deus-ex-machina-ism.com/agent-ready-knowledge-infrastructure/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ],
+      "display_title": "Agent-Ready Knowledge Infrastructure",
+      "short_description": "A knowledge foundation that lets many AI agents work from the same evidence, learn from failure, and explain their results."
+    },
+    {
+      "id": "blog:ai-policy-enforcement-layer",
+      "type": "essay",
+      "title": "AI Policy Execution Layer: Implementing Policy as Boundaries for Data and Action, Not Just Documentation",
+      "title_ja": "AI利用ポリシーの実行レイヤ：文書ではなく、データと行動の境界として実装する",
+      "description": "Many organizations establish policies and guidelines for the use of generative AI.",
+      "description_ja": "しかし、ポリシーを文書として配布し、利用者の注意だけに委ねる運用には限界がある。忙しい現場では、情報の分類を見落とすこともある。AIエージェントが自動的に検索し、ツールを呼び出し、外部サービスへ情報を渡すようになれば、個人の注意だけで統制することはさらに難しくなる。",
+      "published_at": "2026-12-22",
+      "published_ts": "2026-12-21T19:15:55Z",
+      "yt_refs": {
+        "en": "Policy as an Execution Layer: From Written AI Rules to Runtime Governance",
+        "ja": "AI利用ポリシーを「読む規則」から「実行する仕組み」へ ― Policy as an Execution LayerとAIガバナンスの新しい設計"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/09/cover-7.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/ai-policy-enforcement-layer/",
+      "url_ja": "https://deus-ex-machina-ism.com/ai-policy-enforcement-layer/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ],
+      "display_title": "AI Policy as an Execution Layer",
+      "short_description": "Turning AI-use policies from documents people read into boundaries on data and action that systems evaluate and enforce."
+    },
+    {
+      "id": "blog:confucius-nine-reflections-ai-intelligence",
+      "type": "essay",
+      "title": "Seeing Clearly, Listening Deeply — Confucius’ Nine Reflections and the Nature of AI Intelligenceコピー",
+      "title_ja": "「視るは明を思い、聴くは聡を思う」──論語の九思から考えるAIと知性のあり方",
+      "description": "AI can see far more than we can. It can analyze vast numbers of images, compare millions of data points, and detect subtle changes that humans might overlook.",
+      "description_ja": "AIは、私たちよりもはるかに多くのものを見ることができる。膨大な画像を解析し、何百万件ものデータを比較し、人間が見落とすようなわずかな変化を検出する。",
+      "published_at": "2026-12-21",
+      "published_ts": "2026-12-20T19:19:18Z",
+      "yt_refs": {
+        "en": "Confucius’ Nine Reflections and AI — Rethinking the Nature of Intelligence and Decision-Making",
+        "ja": "孔子の「九思」とAI ── 視る・聴く・問うことから考える人工知能と意思決定の本質"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/confucius-nine-reflections-ai-intelligence/",
+      "url_ja": "https://deus-ex-machina-ism.com/confucius-nine-reflections-ai-intelligence/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ],
+      "display_title": "Confucius’ Nine Reflections and AI",
+      "short_description": "What a 2,500-year-old teaching on seeing clearly and listening deeply asks of AI intelligence."
+    },
     {
       "id": "blog:causal-semantics-ai-chinoba",
       "type": "essay",
