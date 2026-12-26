@@ -1,7 +1,68 @@
 {
-  "fetched_at": "2026-12-24T01:27:00Z",
+  "fetched_at": "2026-12-26T01:11:04Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
+    {
+      "id": "blog:taiheiki-and-the-ai-revolution",
+      "type": "essay",
+      "title": "The Taiheiki and the AI Revolution: Designing Order in the Gray",
+      "title_ja": "『太平記』から考えるAI革命──混沌の時代に、勝者ではなく新しい秩序をどうつくるか",
+      "description": "I have been reading Noboru Yasuda’s commentary on The Taiheiki .",
+      "description_ja": "太平記の時代は、鎌倉幕府の末期から室町幕府の成立、そして南北朝の長い緊張へと続く。後から見れば、足利尊氏が新しい武家政権をつくった「革命」の時代である。しかし、その中心にいる尊氏は、私たちが革命期のリーダーに期待しがちな、強靭で迷いのない英雄には見えない。",
+      "published_at": "2026-12-26",
+      "published_ts": "2026-12-25T19:32:35Z",
+      "yt_refs": {
+        "en": "The AI Revolution Through Taiheiki: Leadership, Governance, and Building a New Order",
+        "ja": "『太平記』から考えるAI革命 ― 混沌の時代を生き抜くリーダーシップと新しい判断の仕組み"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/11/book-pic-en.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/taiheiki-and-the-ai-revolution/",
+      "url_ja": "https://deus-ex-machina-ism.com/taiheiki-and-the-ai-revolution/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence",
+        "古典"
+      ]
+    },
+    {
+      "id": "blog:nothingness-and-ai-judgment",
+      "type": "essay",
+      "title": "What Is Nothingness? AI Decision-Making Through the Empty Set in Mathematics, the Vacuum in Physics, Nonexistence in Philosophy, and Mu in Zen",
+      "title_ja": "「無」とは何か――数学の空集合、物理学の真空、哲学の非存在、禅の「無」から考えるAIの判断",
+      "description": "When we say “there’s nothing,” what have we actually checked?",
+      "description_ja": "机の引き出しを開けて「何もない」と言うとき、引き出しも空気もそこにある。宇宙について「そもそも何も存在しないとはどういうことか」と問うなら、空っぽにする容器さえ前提にできるかが問題になる。禅では、ある問いに「無」と答えることが、問いの立て方そのものを見直す実践になる。",
+      "published_at": "2026-12-25",
+      "published_ts": "2026-12-24T19:07:48Z",
+      "yt_refs": {
+        "en": "What Is Nothingness? — Mathematics, Physics, Philosophy, Zen, and the Nature of AI Intelligence",
+        "ja": "「無」とは何か？ ― 数学・物理学・哲学・禅から考えるAIの知性と判断の本質"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/11/book-pic-en.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/nothingness-and-ai-judgment/",
+      "url_ja": "https://deus-ex-machina-ism.com/nothingness-and-ai-judgment/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ]
+    },
     {
       "id": "blog:knowledge-translation-validation-evolution",
       "type": "essay",
@@ -30,8 +91,13 @@
       "categories": [
         "Uncategorized"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": "Translate Knowledge, Don’t Copy It",
-      "short_description": "Why moving expertise into a new AI foundation means carrying over its reasons, conditions, and constraints, not just its wording."
+      "display_title_ja": null,
+      "short_description": "Why moving expertise into a new AI foundation means carrying over its reasons, conditions, and constraints, not just its wording.",
+      "short_description_ja": null
     },
     {
       "id": "blog:agent-ready-knowledge-infrastructure",
@@ -62,8 +128,13 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": "Agent-Ready Knowledge Infrastructure",
-      "short_description": "A knowledge foundation that lets many AI agents work from the same evidence, learn from failure, and explain their results."
+      "display_title_ja": null,
+      "short_description": "A knowledge foundation that lets many AI agents work from the same evidence, learn from failure, and explain their results.",
+      "short_description_ja": null
     },
     {
       "id": "blog:ai-policy-enforcement-layer",
@@ -94,8 +165,13 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": "AI Policy as an Execution Layer",
-      "short_description": "Turning AI-use policies from documents people read into boundaries on data and action that systems evaluate and enforce."
+      "display_title_ja": null,
+      "short_description": "Turning AI-use policies from documents people read into boundaries on data and action that systems evaluate and enforce.",
+      "short_description_ja": null
     },
     {
       "id": "blog:confucius-nine-reflections-ai-intelligence",
@@ -126,8 +202,13 @@
         "ICT技術:ICT Technology",
         "人工知能:Artificial Intelligence"
       ],
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": "Confucius’ Nine Reflections and AI",
-      "short_description": "What a 2,500-year-old teaching on seeing clearly and listening deeply asks of AI intelligence."
+      "display_title_ja": null,
+      "short_description": "What a 2,500-year-old teaching on seeing clearly and listening deeply asks of AI intelligence.",
+      "short_description_ja": null
     },
     {
       "id": "blog:causal-semantics-ai-chinoba",

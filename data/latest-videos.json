@@ -1,7 +1,59 @@
 {
-  "fetched_at": "2026-12-24T01:27:00Z",
+  "fetched_at": "2026-12-26T01:11:04Z",
   "source": "https://www.youtube.com/channel/UCN9bCGioO2W6wzgVmmpmOzg",
   "items": [
+    {
+      "id": "video:h-rnnWVe-aI",
+      "type": "video",
+      "title": "The AI Revolution Through Taiheiki: Leadership, Governance, and Building a New Order",
+      "title_ja": "『太平記』から考えるAI革命 ― 混沌の時代を生き抜くリーダーシップと新しい判断の仕組み",
+      "description": null,
+      "description_ja": null,
+      "published_at": "2026-12-26",
+      "updated_at": null,
+      "published_ts": "2026-12-25T19:27:08Z",
+      "image": "https://img.youtube.com/vi/h-rnnWVe-aI/hqdefault.jpg",
+      "url_en": "https://www.youtube.com/watch?v=h-rnnWVe-aI",
+      "url_ja": "https://www.youtube.com/watch?v=fhItrTNuSZ0",
+      "video_ids": {
+        "en": "h-rnnWVe-aI",
+        "ja": "fhItrTNuSZ0"
+      },
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null
+    },
+    {
+      "id": "video:YCjfklH22Bw",
+      "type": "video",
+      "title": "What Is Nothingness? — Mathematics, Physics, Philosophy, Zen, and the Nature of AI Intelligence",
+      "title_ja": "「無」とは何か？ ― 数学・物理学・哲学・禅から考えるAIの知性と判断の本質",
+      "description": null,
+      "description_ja": null,
+      "published_at": "2026-12-25",
+      "updated_at": null,
+      "published_ts": "2026-12-24T19:03:38Z",
+      "image": "https://img.youtube.com/vi/YCjfklH22Bw/hqdefault.jpg",
+      "url_en": "https://www.youtube.com/watch?v=YCjfklH22Bw",
+      "url_ja": "https://www.youtube.com/watch?v=upK1E4bcvYk",
+      "video_ids": {
+        "en": "YCjfklH22Bw",
+        "ja": "upK1E4bcvYk"
+      },
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null
+    },
     {
       "id": "video:TKyycnMfz5o",
       "type": "video",
@@ -27,8 +79,13 @@
       "status": "published",
       "featured_from": null,
       "featured_until": null,
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
       "display_title": "The Knowledge Translation Layer",
-      "short_description": "Beyond copying knowledge into enterprise AI: translating its reasons and boundaries."
+      "display_title_ja": null,
+      "short_description": "Beyond copying knowledge into enterprise AI: translating its reasons and boundaries.",
+      "short_description_ja": null
     },
     {
       "id": "video:oD88Xbf9zAo",
@@ -54,7 +111,14 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:k8FPsocpDsI",
@@ -80,7 +144,14 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:3Uk2mOGIDN0",
@@ -106,7 +177,14 @@
       "priority": 0,
       "status": "published",
       "featured_from": null,
-      "featured_until": null
+      "featured_until": null,
+      "topic_id": null,
+      "weekly_research_topics": null,
+      "weekly_related_links": null,
+      "display_title": null,
+      "display_title_ja": null,
+      "short_description": null,
+      "short_description_ja": null
     },
     {
       "id": "video:EQFHNgIgl0I",
@@ -117,13 +195,13 @@
       "description_ja": null,
       "published_at": "2026-12-19",
       "updated_at": null,
-      "published_ts": "2026-12-18T19:28:56Z",
+      "published_ts": "2026-12-18T19:32:08Z",
       "image": "https://img.youtube.com/vi/EQFHNgIgl0I/hqdefault.jpg",
       "url_en": "https://www.youtube.com/watch?v=EQFHNgIgl0I",
       "url_ja": "https://www.youtube.com/watch?v=sMD9fyJtn5s",
       "video_ids": {
         "en": "EQFHNgIgl0I",
-        "ja": "sMD9fyJtn5s"
+        "ja": null
       },
       "research_topics": [],
       "related_links": [],
