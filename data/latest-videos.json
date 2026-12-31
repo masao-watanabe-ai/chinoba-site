@@ -193,13 +193,13 @@
       "description_ja": null,
       "published_at": "2026-12-24",
       "updated_at": null,
-      "published_ts": "2026-12-23T19:53:49Z",
+      "published_ts": "2026-12-23T19:50:53Z",
       "image": "https://img.youtube.com/vi/TKyycnMfz5o/hqdefault.jpg",
       "url_en": "https://www.youtube.com/watch?v=TKyycnMfz5o",
       "url_ja": "https://www.youtube.com/watch?v=nNks12WR9U8",
       "video_ids": {
         "en": "TKyycnMfz5o",
-        "ja": null
+        "ja": "nNks12WR9U8"
       },
       "research_topics": [],
       "related_links": [],
