@@ -40,3 +40,10 @@ The workflow commits to `main` daily: run `git pull` first.
 - The blog feed lists 10 posts, the YouTube feed 15 videos. A stop of about a week or more can lose items.
 - Each data file keeps 400 items. Beyond that the guard blocks publishing, so raise `MAX_STORED` before then.
 - Changing a post's URL after publication adds a second entry.
+
+## Follow-ups (recorded 2026-12-31, not started)
+
+- Backfill the videos announced by the 4-7 December 2026 posts (published before the first import).
+- Some `i0.wp.com` image URLs in the blog data return 404 (originals respond; not shown on the pages).
+- Move `actions/checkout` and `actions/setup-python` off the deprecated Node.js 20 runtime.
+- Raise the 400-item cap (`MAX_STORED`) before the video data reaches it, in about a year.
