@@ -1,4 +1,4 @@
-import argparse, datetime as dt, email.utils, json, os, shutil, subprocess, sys, tempfile, unittest
+import argparse, contextlib, datetime as dt, email.utils, io, json, os, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -261,6 +261,11 @@ class Publish(unittest.TestCase):
 
 
 class Deploy(unittest.TestCase):
+    def setUp(self):    # the checker prints "::error::" lines, which Actions would show as real errors
+        quiet = contextlib.redirect_stdout(io.StringIO())
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
+
     WANT = {p: ("<a>%s%s%s</a>" % (guard.PAGES[p][0], p, guard.PAGES[p][1]) if p in guard.PAGES else p).encode()
             for p in verify_deploy.FILES}
 
