@@ -16,6 +16,7 @@ import argparse
 import datetime as dt
 import email.utils
 import html
+import http.client
 import json
 import logging
 import re
@@ -181,7 +182,7 @@ def http_get(url, timeout=20, retries=3):
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read(5_000_000)
-        except (urllib.error.URLError, TimeoutError, OSError) as ex:
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, OSError) as ex:
             last = ex
             log.warning("GET %s failed (%s), attempt %d/%d", url, ex, n + 1, retries)
             time.sleep(min(2 ** n, 8))
@@ -335,12 +336,33 @@ def video_item(en=None, ja=None):
             "featured_from": None, "featured_until": None}
 
 
-def build_video_items(vids, blog_items=()):
+def video_ids_of(it):
+    """{'en': id, 'ja': id} of a stored item; falls back to the URL when video_ids lost a language."""
+    ids = {}
+    for lang in ("en", "ja"):
+        vid = (it.get("video_ids") or {}).get(lang)
+        if not vid:
+            m = re.search(r"[?&]v=([A-Za-z0-9_-]{11})", it.get("url_" + lang) or "")
+            vid = m.group(1) if m else None
+        ids[lang] = vid
+    return ids
+
+
+def build_video_items(vids, blog_items=(), existing=()):
     """Pair EN/JA videos only on formal evidence:
     1. an EN+JA blog post pair announcing both videos by exact title ("YouTube version" line);
     2. otherwise a UTC day holding exactly one EN and one JA video.  Never guess beyond that."""
     by_title = {_norm_title(v["title"]): v for v in vids}
     used, items = set(), []
+    # 0. a pair already stored is authoritative, also when only one half is still in the feed
+    by_id = {v["id"]: v for v in vids}
+    for old in existing:
+        ids = video_ids_of(old)
+        if ids["en"] and ids["ja"]:
+            en, ja = by_id.get(ids["en"]), by_id.get(ids["ja"])
+            if (en or ja) and not ({ids["en"], ids["ja"]} & used):
+                used |= {ids["en"], ids["ja"]}
+                items.append(video_item(en, ja))
     for b in blog_items:
         refs = b.get("yt_refs") or {}
         en, ja = by_title.get(_norm_title(refs.get("en"))), by_title.get(_norm_title(refs.get("ja")))
@@ -361,24 +383,57 @@ def build_video_items(vids, blog_items=()):
     return items
 
 
+def keep_stored(old, new):
+    """Fill `new` from `old` so that a shorter or one-language feed never erases stored information."""
+    lost_en = bool(old.get("url_en")) and not new.get("url_en")
+    lost_ja = bool(old.get("url_ja")) and not new.get("url_ja")
+    topics = sorted(set(new.get("research_topics") or []) | set(old.get("research_topics") or []))
+    categories = sorted(set(new.get("categories") or []) | set(old.get("categories") or []))
+    refs = {**(old.get("yt_refs") or {}), **{k: v for k, v in (new.get("yt_refs") or {}).items() if v}}
+    ids = None
+    if "video" in (old.get("type"), new.get("type")):
+        ids = video_ids_of(old)
+        ids.update({k: v for k, v in video_ids_of(new).items() if v})
+    for k, v in old.items():
+        if new.get(k) in (None, "", [], {}):
+            new[k] = v
+    if lost_en:    # what is left in the feed is Japanese: keep the English-facing fields
+        for k in ("title", "description", "image"):
+            if old.get(k):
+                new[k] = old[k]
+    if lost_en or lost_ja:
+        for k in ("published_at", "published_ts", "updated_at"):
+            if old.get(k):
+                new[k] = old[k]
+    for f in ("topic_id", "weekly_research_topics", "weekly_related_links", "display_title", "display_title_ja", "short_description", "short_description_ja",
+              "featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
+        if f in old or f in new:
+            new[f] = old.get(f, new.get(f))   # manual overrides applied in-file survive refresh
+    new["research_topics"] = topics
+    if categories:
+        new["categories"] = categories
+    if refs:
+        new["yt_refs"] = refs
+    if ids:
+        new["video_ids"] = ids
+    new["id"] = old["id"]   # ids stay stable once published
+
+
 def merge(existing, fresh, key_ids):
-    """Idempotent merge: new data overrides, previously known items are retained."""
+    """Idempotent merge: new data updates, previously known information is retained."""
     merged = {i["id"]: i for i in existing}
     owner = {}
     for it in merged.values():
         for k in key_ids(it):
             owner[k] = it["id"]
     for it in fresh:
-        hit = next((owner[k] for k in key_ids(it) if k in owner), None)
-        if hit:
-            old = merged.pop(hit)
-            for f in ("url_en", "url_ja", "title_ja", "description", "description_ja", "image"):
-                if not it.get(f) and old.get(f):
-                    it[f] = old[f]
-            for f in ("topic_id", "weekly_research_topics", "weekly_related_links", "display_title", "display_title_ja", "short_description", "short_description_ja",
-                      "featured", "pinned", "priority", "featured_from", "featured_until", "status", "related_links"):
-                it[f] = old.get(f, it.get(f))   # manual overrides applied in-file survive refresh
-            it["research_topics"] = sorted(set(it.get("research_topics", [])) | set(old.get("research_topics", [])))
+        wanted = it["id"]
+        hits = []
+        for k in key_ids(it):
+            if owner.get(k) in merged and owner[k] not in hits:
+                hits.append(owner[k])
+        for hit in sorted(hits, key=lambda h: h == wanted):   # two stored halves collapse into one
+            keep_stored(merged.pop(hit), it)
         merged[it["id"]] = it
         for k in key_ids(it):
             owner[k] = it["id"]
@@ -391,7 +446,7 @@ def blog_keys(it):
 
 
 def video_keys(it):
-    return [v for v in (it.get("video_ids") or {}).values() if v] or [it["id"]]
+    return [v for v in video_ids_of(it).values() if v] or [it["id"]]
 
 
 def write_json(path, doc, dry):
@@ -415,18 +470,24 @@ def write_json(path, doc, dry):
 
 def cmd_fetch(args):
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    failures = 0
-    # ---- blog
-    entries, ok = [], 0
-    for lang, url in BLOG_FEEDS.items():
-        try:
-            entries += parse_blog_feed(http_get(url), lang)
-            ok += 1
-        except (RuntimeError, ET.ParseError, ValueError) as ex:
-            log.error("blog feed %s unavailable: %s", lang, ex)
+    problems = []   # published data stays safe; these only make the scheduled run report a failure
+    # ---- blog: each language is independent; a failed one keeps its stored data
     path = DATA / "latest-blog.json"
     existing = json.loads(path.read_text(encoding="utf-8"))["items"]
-    if ok == len(BLOG_FEEDS) and entries:
+    entries = []
+    for lang, url in BLOG_FEEDS.items():
+        try:
+            got = parse_blog_feed(http_get(url), lang)
+            if not got:
+                raise RuntimeError("no usable items in feed")
+        except (RuntimeError, ET.ParseError, ValueError) as ex:
+            problems.append("blog feed %s unavailable: %s" % (lang, ex))
+            continue
+        known = {i.get("url_" + lang) for i in existing} - {None}
+        if known and not known & {e["url"] for e in got}:
+            problems.append("possible missed items: blog %s feed shares nothing with stored data" % lang)
+        entries += got
+    if entries:
         fresh = build_blog_items(entries)
         have = {i["id"]: i.get("image") for i in existing}
         for it in fresh[:12]:
@@ -435,23 +496,28 @@ def cmd_fetch(args):
                 it["image"] = fetch_og_image(src)
         write_json(path, {"fetched_at": now, "source": "https://deus-ex-machina-ism.com/",
                           "items": merge(existing, fresh, blog_keys)}, args.dry_run)
-    else:
-        failures += 1
-        log.error("blog: keeping existing data (%d items)", len(existing))
     # ---- youtube
-    blog_for_pairing = json.loads((DATA / "latest-blog.json").read_text(encoding="utf-8"))["items"]
+    blog_for_pairing = json.loads(path.read_text(encoding="utf-8"))["items"]
     path = DATA / "latest-videos.json"
     existing = json.loads(path.read_text(encoding="utf-8"))["items"]
     try:
         vids = parse_youtube(http_get(YT_FEED))
         if not vids:
             raise RuntimeError("empty YouTube feed")
+        known = {v for i in existing for v in video_ids_of(i).values() if v}
+        if known and not known & {v["id"] for v in vids}:
+            problems.append("possible missed items: YouTube feed shares nothing with stored data")
         write_json(path, {"fetched_at": now, "source": "https://www.youtube.com/channel/" + YT_CHANNEL_ID,
-                          "items": merge(existing, build_video_items(vids, blog_for_pairing), video_keys)}, args.dry_run)
+                          "items": merge(existing, build_video_items(vids, blog_for_pairing, existing), video_keys)},
+                   args.dry_run)
     except (RuntimeError, ET.ParseError) as ex:
-        failures += 1
-        log.error("YouTube: keeping existing data (%d items): %s", len(existing), ex)
-    return 0  # never fail the pipeline because an external service is down
+        problems.append("YouTube feed unavailable: %s" % ex)
+    for msg in problems:
+        log.error(msg)
+    report = getattr(args, "report", None)
+    if report:
+        Path(report).write_text("".join(m.replace("\n", " ") + "\n" for m in problems), encoding="utf-8")
+    return 0  # publish what was fetched; the workflow reports the problems afterwards
 
 
 # ----------------------------------------------------------------- selection
@@ -930,6 +996,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["fetch", "validate", "render", "all"])
     ap.add_argument("--dry-run", action="store_true", help="show what would change, write nothing")
+    ap.add_argument("--report", help="write fetch problems to this file (empty when all is well)")
     ap.add_argument("--today", help="override today's date (YYYY-MM-DD) for featured windows")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args(argv)
