@@ -60,7 +60,7 @@ Settings in `data/site-config.json` -> `weekly`: `weekly_summary_enabled`, `_day
   is used only while today (JST) is inside the period; afterwards an automatic overview (counts + research areas + titles) is generated. No AI API.
 - Empty week: "No new essays..." + archive link; if feeds are stale (>3 days since last good fetch) it only points to the archive.
 - History: items are never dropped when they leave the RSS window (up to 400 kept), so `/updates/` keeps everything.
-- Daily workflow: the period label changes every day, so the refresh PR will normally contain a regenerated `index.html`.
+- Daily workflow: the period label changes every day, so the daily refresh will normally commit a regenerated `index.html`.
   The "Updated" date next to the main heading changes only when cards/topics/overview change.
 
 ## Selection rule (per slot)
@@ -90,14 +90,8 @@ python3 scripts/update_content.py validate | render [--today YYYY-MM-DD]
 python3 -m unittest discover -s tests               # tests
 python3 -m http.server 8000                         # local preview
 ```
-Re-running is idempotent. Feed failure/empty response ⇒ existing data kept, exit code 0.
+Re-running is idempotent. Feed failure/empty response ⇒ existing data kept; the problem is reported (see content-automation.md).
 
-## Automation
-`.github/workflows/content-refresh.yml` runs daily (and via *Run workflow*), runs tests, fetches,
-validates, renders, checks only generated files changed, and opens/updates one PR
-(`automation/content-refresh`). Needs repo setting *Actions → General → Allow GitHub Actions to create
-pull requests*. No secrets are used. Merging to `main` triggers the existing deployment.
-
-## Outage / rollback
-Feed outage: nothing to do; the last stored data stays live. Rollback: `git revert <commit>`
-(data and generated HTML are committed together).
+## Automation, outage and rollback
+The daily workflow publishes to `main` without review once all checks pass.
+See [content-automation.md](content-automation.md).

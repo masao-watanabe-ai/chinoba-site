@@ -1,7 +1,8 @@
 name: Content refresh
 
 # Daily: pull new blog posts / YouTube videos into data/latest-*.json, re-render the
-# generated What's New / Updates blocks, and open ONE pull request for review.
+# generated What's New / Updates blocks, and push to main when every check passes.
+# Cloudflare deploys from main. A failed run is the alert; see docs/content-automation.md.
 # Never touches manual files (featured-topics.json, publications.json).
 on:
   schedule:
@@ -9,13 +10,12 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Only report what would change (no branch / PR)"
+        description: "Run fetch and checks only (no commit, no push)"
         type: boolean
         default: false
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: content-refresh
@@ -24,43 +24,33 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ inputs.dry_run == true }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Publishing is allowed from main only
+        if: env.DRY_RUN != 'true' && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Run from main, or use dry_run."; exit 1
       - name: Unit tests
-        run: python -m unittest discover -s tests
-      - name: Fetch, validate, render
-        run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            python scripts/update_content.py fetch --dry-run
-          else
-            python scripts/update_content.py all
-          fi
-      - name: Restrict changes to generated files
-        if: ${{ inputs.dry_run != true }}
-        run: |
-          allowed='^(data/latest-blog\.json|data/latest-videos\.json|data/whats-new-state\.json|index\.html|updates/index\.html)$'
-          bad=$(git diff --name-only | grep -Ev "$allowed" || true)
-          if [ -n "$bad" ]; then echo "Unexpected changes:"; echo "$bad"; exit 1; fi
-      - name: Open / update pull request
-        if: ${{ inputs.dry_run != true }}
+        run: python -B -m unittest discover -s tests
+      - name: Fetch, check, publish
         env:
-          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ runner.temp }}/content-problems.txt
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: bash scripts/publish_content.sh
+      - name: Confirm the deployment
+        if: env.DRY_RUN != 'true'
+        run: python3 -B scripts/verify_deploy.py
+      - name: Report fetch problems
+        env:
+          REPORT: ${{ runner.temp }}/content-problems.txt
         run: |
-          if git diff --quiet; then echo "No changes."; exit 0; fi
-          branch=automation/content-refresh
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
-          git add data/latest-blog.json data/latest-videos.json data/whats-new-state.json index.html updates/index.html
-          git commit -m "chore: refresh blog and YouTube content"
-          # the bot-owned branch is rebuilt from main each run, so a single PR is reused
-          git push --force origin "$branch"
-          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')" ]; then
-            gh pr create --base main --head "$branch" \
-              --title "chore: refresh blog and YouTube content" \
-              --body "Automated daily refresh. Review data/latest-*.json and the regenerated What's New / Updates blocks before merging."
+          if [ -s "$REPORT" ]; then
+            while IFS= read -r line; do echo "::error::$line"; done < "$REPORT"
+            exit 1
           fi
