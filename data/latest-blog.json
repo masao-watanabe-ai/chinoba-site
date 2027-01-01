@@ -1,7 +1,37 @@
 {
-  "fetched_at": "2026-12-31T01:43:37Z",
+  "fetched_at": "2027-01-01T01:54:53Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
+    {
+      "id": "blog:evolution-ai-chinoba-evolving-intelligence",
+      "type": "essay",
+      "title": "Evolution, AI, and Chinoba — How Does Intelligence Evolve?",
+      "title_ja": "進化論とAIの進化、そしてChinoba ― 知能はどのように進化するのか",
+      "description": "At the beginning of 2027, I would like to consider the evolution of AI from a somewhat longer-term perspective.",
+      "description_ja": "生成AIの能力は急速に向上している。文章を生成するAIから、推論するAIへ、さらに自律的に計画を立て、ツールを使い、他のAIと協働するAI Agentへと、その可能性は広がっている。",
+      "published_at": "2027-01-01",
+      "published_ts": "2026-12-31T20:11:57Z",
+      "yt_refs": {
+        "en": "Evolution, AI, and Chinoba — How Does Intelligence Evolve?",
+        "ja": "進化論とAIの進化、そしてChinoba ― 知能はどのように進化するのか"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2027/01/featured-evolution-ai-chinoba-en.png?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/evolution-ai-chinoba-evolving-intelligence/",
+      "url_ja": "https://deus-ex-machina-ism.com/evolution-ai-chinoba-evolving-intelligence/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ]
+    },
     {
       "id": "blog:ontology-blast-radius-report-2",
       "type": "essay",

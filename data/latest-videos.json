@@ -1,7 +1,33 @@
 {
-  "fetched_at": "2026-12-31T01:43:37Z",
+  "fetched_at": "2027-01-01T01:54:53Z",
   "source": "https://www.youtube.com/channel/UCN9bCGioO2W6wzgVmmpmOzg",
   "items": [
+    {
+      "id": "video:vHV0mSX5kPc",
+      "type": "video",
+      "title": "Evolution, AI, and Chinoba — How Does Intelligence Evolve?",
+      "title_ja": "進化論とAIの進化、そしてChinoba ― 知能はどのように進化するのか",
+      "description": null,
+      "description_ja": null,
+      "published_at": "2027-01-01",
+      "updated_at": null,
+      "published_ts": "2026-12-31T20:08:08Z",
+      "image": "https://img.youtube.com/vi/vHV0mSX5kPc/hqdefault.jpg",
+      "url_en": "https://www.youtube.com/watch?v=vHV0mSX5kPc",
+      "url_ja": "https://www.youtube.com/watch?v=4CSV1fzIQ0I",
+      "video_ids": {
+        "en": "vHV0mSX5kPc",
+        "ja": "4CSV1fzIQ0I"
+      },
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null
+    },
     {
       "id": "video:elOY-UOx-SY",
       "type": "video",
