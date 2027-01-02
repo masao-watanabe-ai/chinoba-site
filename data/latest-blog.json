@@ -1,7 +1,37 @@
 {
-  "fetched_at": "2027-01-01T01:54:53Z",
+  "fetched_at": "2027-01-02T01:59:09Z",
   "source": "https://deus-ex-machina-ism.com/",
   "items": [
+    {
+      "id": "blog:long-term-optimization-ai-adaptive-intelligence",
+      "type": "essay",
+      "title": "Long-Term Optimization and AI — From Finding Optimal Solutions to Rethinking What Should Be Optimized",
+      "title_ja": "長期最適化問題とAI ― 最適解を求める知性から、最適化の目的を更新する知性へ",
+      "description": "As generative AI becomes more capable, optimization is becoming possible across a wide range of business activities.",
+      "description_ja": "需要予測、在庫管理、生産計画、人員配置、研究開発、経営戦略。膨大な情報を分析し、複数の選択肢を比較し、より良い行動を提案するAIは、組織の意思決定能力を大きく拡張する可能性を持っている。",
+      "published_at": "2027-01-02",
+      "published_ts": "2027-01-01T19:20:34Z",
+      "yt_refs": {
+        "en": "Long-Term Optimization and AI — Beyond Short-Term Rationality: Adaptive Intelligence and Chinoba",
+        "ja": "長期最適化とAI ― 短期的な合理性を超え、変化する世界に適応する知性とChinoba"
+      },
+      "updated_at": null,
+      "image": "https://i0.wp.com/deus-ex-machina-ism.com/wp-content/uploads/2026/12/cover_en.jpg?w=640&ssl=1",
+      "url_en": "https://deus-ex-machina-ism.com/en/long-term-optimization-ai-adaptive-intelligence/",
+      "url_ja": "https://deus-ex-machina-ism.com/long-term-optimization-ai-adaptive-intelligence/",
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null,
+      "categories": [
+        "ICT技術:ICT Technology",
+        "人工知能:Artificial Intelligence"
+      ]
+    },
     {
       "id": "blog:evolution-ai-chinoba-evolving-intelligence",
       "type": "essay",

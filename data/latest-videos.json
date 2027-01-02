@@ -1,7 +1,33 @@
 {
-  "fetched_at": "2027-01-01T01:54:53Z",
+  "fetched_at": "2027-01-02T01:59:09Z",
   "source": "https://www.youtube.com/channel/UCN9bCGioO2W6wzgVmmpmOzg",
   "items": [
+    {
+      "id": "video:XMvQcUg8F1M",
+      "type": "video",
+      "title": "Long-Term Optimization and AI — Beyond Short-Term Rationality: Adaptive Intelligence and Chinoba",
+      "title_ja": "長期最適化とAI ― 短期的な合理性を超え、変化する世界に適応する知性とChinoba",
+      "description": null,
+      "description_ja": null,
+      "published_at": "2027-01-02",
+      "updated_at": null,
+      "published_ts": "2027-01-01T19:15:54Z",
+      "image": "https://img.youtube.com/vi/XMvQcUg8F1M/hqdefault.jpg",
+      "url_en": "https://www.youtube.com/watch?v=XMvQcUg8F1M",
+      "url_ja": "https://www.youtube.com/watch?v=Jn-C_QZZcUM",
+      "video_ids": {
+        "en": "XMvQcUg8F1M",
+        "ja": "Jn-C_QZZcUM"
+      },
+      "research_topics": [],
+      "related_links": [],
+      "featured": false,
+      "pinned": false,
+      "priority": 0,
+      "status": "published",
+      "featured_from": null,
+      "featured_until": null
+    },
     {
       "id": "video:vHV0mSX5kPc",
       "type": "video",
